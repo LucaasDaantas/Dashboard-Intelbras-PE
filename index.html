@@ -1,0 +1,3746 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Intelbras PE — Dashboard de Preços · KGM LAN</title>
+<style>
+:root {
+  --bg: #0d1017;
+  --surface: #151922;
+  --surface2: #1c2230;
+  --surface3: #242b3d;
+  --border: #2a3248;
+  --border-light: #36405c;
+  --accent: #38bdf8;
+  --accent-dim: rgba(56, 189, 248, 0.14);
+  --text: #eef1f7;
+  --text-sec: #b4bdd1;
+  --text-dim: #7f8aa3;
+  --chip-bg: #202738;
+  --price-pp: #fbbf24;
+  --price-pp-bg: rgba(251, 191, 36, 0.12);
+  --price-psd: #34d399;
+  --price-pscf: #fb7185;
+  --price-pmp: #c084fc;
+  --price-pmp-bg: rgba(192, 132, 252, 0.14);
+  --price-sc: #2dd4bf;
+  --price-sc-bg: rgba(45, 212, 191, 0.14);
+  --row-hover: #1c2536;
+  --row-open: #192234;
+  --danger: #f87171;
+  --warn: #fbbf24;
+  --ok: #34d399;
+  --font-sans: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  --font-mono: 'Cascadia Mono', 'Consolas', 'Courier New', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+/* TOP BAR */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 175px;
+}
+
+.brand-title {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--accent);
+  letter-spacing: 0.06em;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.brand-meta {
+  font-size: 11px;
+  color: var(--text-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 245px;
+}
+
+.search-wrap {
+  flex: 1;
+  min-width: 220px;
+  max-width: 500px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.search-box {
+  flex: 1;
+  position: relative;
+}
+
+.search-box input {
+  width: 100%;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  padding: 6px 30px 6px 30px;
+  border-radius: 7px;
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+
+.search-box input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.18);
+}
+
+.search-box input::placeholder { color: var(--text-dim); }
+
+.search-icon {
+  position: absolute;
+  left: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-dim);
+  pointer-events: none;
+  font-size: 13px;
+}
+
+.search-clear {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--text-dim);
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  padding: 3px 5px;
+  border-radius: 4px;
+  display: none;
+}
+
+.search-clear.visible { display: inline-flex; }
+.search-clear:hover { color: var(--text); background: var(--surface3); }
+
+.toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface2);
+  color: var(--text-sec);
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+  transition: all .15s;
+}
+
+.toggle-btn:hover { border-color: var(--border-light); color: var(--text); }
+.toggle-btn.active {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+  color: #e0f2fe;
+  font-weight: 600;
+}
+
+.toggle-btn.active-ok {
+  background: rgba(52, 211, 153, 0.16);
+  border-color: var(--ok);
+  color: #d1fae5;
+  font-weight: 600;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface2);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all .15s;
+}
+
+.btn:hover { background: var(--surface3); border-color: var(--border-light); }
+
+.btn-primary {
+  background: #0284c7;
+  border-color: #0ea5e9;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.btn-primary:hover { background: #0369a1; border-color: #38bdf8; }
+
+.btn-filter.has-active {
+  border-color: var(--accent);
+  background: var(--accent-dim);
+  color: #e0f2fe;
+}
+
+.btn-tech.has-active {
+  border-color: #a78bfa;
+  background: rgba(167, 139, 250, 0.18);
+  color: #ede9fe;
+  font-weight: 600;
+}
+
+/* TECH LINE SELECTOR & TAGS */
+.tech-section {
+  background: rgba(167, 139, 250, 0.06);
+  border: 1px solid rgba(167, 139, 250, 0.28);
+  border-radius: 8px;
+  padding: 9px;
+  margin-bottom: 14px;
+}
+
+.tech-section-title {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #c4b5fd;
+  margin-bottom: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tech-line-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tech-line-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 6px 9px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface2);
+  color: var(--text-sec);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all .12s;
+  text-align: left;
+}
+
+.tech-line-btn:hover { color: var(--text); border-color: var(--border-light); background: var(--surface3); }
+.tech-line-btn.active {
+  background: rgba(167, 139, 250, 0.24);
+  border-color: #a78bfa;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.tech-line-cnt {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-sec);
+}
+
+.tech-line-btn.active .tech-line-cnt {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+.chip.tech-chip.active {
+  background: #a78bfa;
+  border-color: #a78bfa;
+  color: #0f0a1e;
+}
+
+.tech-tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 3px;
+}
+
+.tech-mini-tag {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  background: rgba(167, 139, 250, 0.14);
+  border: 1px solid rgba(167, 139, 250, 0.32);
+  color: #ddd6fe;
+  white-space: nowrap;
+}
+
+.detail-tech-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.detail-tech-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 5px;
+  font-size: 11px;
+  background: rgba(167, 139, 250, 0.14);
+  border: 1px solid rgba(167, 139, 250, 0.35);
+  color: #ede9fe;
+}
+
+.detail-tech-badge strong {
+  color: #c4b5fd;
+  font-weight: 600;
+}
+
+.badge-count {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--text-sec);
+  white-space: nowrap;
+}
+
+.badge-count strong { color: var(--accent); font-weight: 700; }
+
+/* SEGMENT TABS */
+.tabs-bar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  flex-shrink: 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.seg-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  color: var(--text-sec);
+  background: transparent;
+  font-family: inherit;
+  transition: all .15s;
+}
+
+.seg-tab:hover {
+  color: var(--text);
+  background: var(--surface2);
+  border-color: var(--border);
+}
+
+.seg-tab.active {
+  color: #ffffff;
+  font-weight: 700;
+  background: var(--tab-bg, rgba(56, 189, 248, 0.22));
+  border-color: var(--tab-color, var(--accent));
+  box-shadow: inset 0 -2px 0 var(--tab-color, var(--accent));
+}
+
+.seg-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.seg-count {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-sec);
+}
+
+.seg-tab.active .seg-count {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+.seg-tab.has-global-hit .seg-count {
+  background: var(--accent);
+  color: #0b1120;
+  font-weight: 700;
+}
+
+/* MAIN AREA */
+.main {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+/* COLLAPSIBLE FILTER SIDEBAR */
+.filter-panel {
+  width: 264px;
+  min-width: 264px;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: width .18s ease, min-width .18s ease;
+  flex-shrink: 0;
+}
+
+.filter-panel.collapsed {
+  width: 0;
+  min-width: 0;
+  border-right: none;
+}
+
+.filter-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.filter-panel-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-sec);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-size: 11.5px;
+  cursor: pointer;
+  font-family: inherit;
+  padding: 2px 5px;
+}
+
+.link-btn:hover { text-decoration: underline; }
+
+.filter-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.filter-group { margin-bottom: 14px; }
+
+.filter-group-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+  margin-bottom: 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.filter-select {
+  width: 100%;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 12px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  outline: none;
+}
+
+.filter-select:focus { border-color: var(--accent); }
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.chip {
+  padding: 4px 9px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  background: var(--chip-bg);
+  color: var(--text-sec);
+  border: 1px solid var(--border);
+  font-family: inherit;
+  transition: all .12s;
+  white-space: nowrap;
+}
+
+.chip:hover { color: var(--text); border-color: var(--border-light); }
+
+.chip.active {
+  background: var(--accent);
+  color: #0b1120;
+  font-weight: 700;
+  border-color: var(--accent);
+}
+
+/* CONTENT / TABLE WRAP */
+.content-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.active-bar {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--text-sec);
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.active-bar.visible { display: flex; }
+
+.active-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-dim);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #e0f2fe;
+}
+
+.active-pill button {
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.table-area {
+  flex: 1;
+  overflow: auto;
+  min-height: 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-light) transparent;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  table-layout: auto;
+}
+
+thead {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+th {
+  background: var(--surface2);
+  padding: 8px 10px;
+  text-align: left;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-sec);
+  border-bottom: 2px solid var(--border);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+}
+
+th:hover { color: var(--text); background: var(--surface3); }
+th.no-sort { cursor: default; }
+th.no-sort:hover { background: var(--surface2); color: var(--text-sec); }
+th.num { text-align: right; }
+th .sort-icon { margin-left: 4px; opacity: 0.45; font-size: 10px; }
+th.sorted .sort-icon { opacity: 1; color: var(--accent); }
+th.col-pp { color: var(--price-pp); }
+th.col-psd { color: var(--price-psd); }
+th.col-pscf { color: var(--price-pscf); }
+
+td {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+  color: var(--text);
+}
+
+tr.data-row:hover td { background: var(--row-hover); }
+tr.data-row.expanded td { background: var(--row-open); border-bottom-color: transparent; }
+
+/* CÓDIGO CLICÁVEL (1-CLIQUE PARA COPIAR) */
+.td-code {
+  white-space: nowrap;
+  width: 1%;
+}
+
+.copy-code-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  padding: 3px 6px;
+  margin: -3px -6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+  transition: all .12s;
+}
+
+.copy-code-btn:hover {
+  background: var(--accent-dim);
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
+.copy-code-btn .mini-ic {
+  font-size: 10px;
+  opacity: 0;
+  transition: opacity .12s;
+}
+
+.copy-code-btn:hover .mini-ic { opacity: 0.85; }
+
+/* COLUNA PRODUTO COMBINADA (RESUMO + DESCRIÇÃO SEM SCROLL HORIZONTAL) */
+.td-prod {
+  max-width: 0;
+  width: 44%;
+  min-width: 210px;
+  cursor: pointer;
+}
+
+.prod-resumo {
+  font-weight: 600;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.prod-resumo-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.prod-desc-sub {
+  font-size: 11.5px;
+  color: var(--text-dim);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-top: 2px;
+}
+
+.expand-caret {
+  font-size: 10px;
+  color: var(--text-dim);
+  flex-shrink: 0;
+  transition: transform .15s, color .15s;
+}
+
+tr.data-row:hover .expand-caret { color: var(--accent); }
+tr.data-row.expanded .expand-caret { transform: rotate(180deg); color: var(--accent); }
+
+/* PREÇOS CLICÁVEIS (1-CLIQUE PARA COPIAR) */
+.td-price {
+  white-space: nowrap;
+  text-align: right;
+  width: 1%;
+}
+
+.price-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  padding: 3px 6px;
+  margin: -3px -6px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .12s;
+}
+
+.price-btn:hover { background: rgba(255, 255, 255, 0.07); border-color: var(--border-light); }
+.price-btn.pp { color: var(--price-pp); }
+.price-btn.psd { color: var(--price-psd); }
+.price-btn.pscf { color: var(--price-pscf); }
+
+.price-btn.pp-highlight {
+  background: var(--price-pp-bg);
+  border-color: rgba(251, 191, 36, 0.4);
+}
+
+.price-empty {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-dim);
+  padding-right: 2px;
+}
+
+/* REGRA DE PREÇO REFERÊNCIA (ETAPA 3) */
+.td-ref {
+  white-space: nowrap;
+  width: 1%;
+}
+
+.ref-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ref-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.ref-pill.ref-psd {
+  background: var(--surface2);
+  border-color: var(--border);
+  color: var(--text-dim);
+  font-weight: 600;
+}
+
+.ref-pill.ref-pp {
+  background: var(--price-pp-bg);
+  border-color: rgba(251, 191, 36, 0.55);
+  color: #fde68a;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all .12s;
+}
+
+.ref-pill.ref-pp:hover {
+  background: rgba(251, 191, 36, 0.24);
+  border-color: var(--price-pp);
+}
+
+.ref-pill.ref-pp .calc-val {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #ffffff;
+  background: rgba(251, 191, 36, 0.28);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.ref-pill.ref-pmp {
+  background: var(--price-pmp-bg);
+  border-color: rgba(192, 132, 252, 0.55);
+  color: #e9d5ff;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.ref-pill.ref-pmp:hover {
+  background: rgba(192, 132, 252, 0.25);
+  border-color: var(--price-pmp);
+}
+
+.ref-pill.ref-pmp .pmp-val {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: #ffffff;
+  background: rgba(192, 132, 252, 0.3);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.ref-hint-pp {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  background: rgba(251, 191, 36, 0.16);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  color: #fde68a;
+  white-space: nowrap;
+}
+
+.ref-pill.ref-sc {
+  background: var(--price-sc-bg);
+  border-color: rgba(45, 212, 191, 0.5);
+  color: #99f6e4;
+}
+
+.ref-hint-sc {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  background: rgba(52, 211, 153, 0.14);
+  border: 1px solid rgba(52, 211, 153, 0.42);
+  color: #a7f3d0;
+  white-space: nowrap;
+}
+
+/* BOTÃO CÓPIA RÁPIDA NA LINHA */
+.td-actions {
+  white-space: nowrap;
+  width: 1%;
+  text-align: right;
+}
+
+.icon-action {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text-sec);
+  border-radius: 5px;
+  padding: 4px 7px;
+  font-size: 11px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all .12s;
+}
+
+.icon-action:hover {
+  background: var(--surface3);
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+/* LINHA EXPANDIDA DE DETALHES (DESCRIÇÃO COMPLETA + CÓPIA WHATSAPP + INFO DISCRETA) */
+tr.detail-row td {
+  background: #131926;
+  border-bottom: 1px solid var(--border-light);
+  padding: 12px 16px 14px 16px;
+}
+
+.detail-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.detail-desc-box {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 9px 12px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text);
+  user-select: text;
+}
+
+.detail-desc-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-dim);
+  margin-bottom: 4px;
+}
+
+.detail-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.detail-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border-light);
+  background: var(--surface2);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .12s;
+}
+
+.detail-copy-btn:hover { background: var(--surface3); border-color: var(--accent); }
+.detail-copy-btn.psd-btn:hover { border-color: var(--price-psd); color: #a7f3d0; }
+.detail-copy-btn.pscf-btn:hover { border-color: var(--price-pscf); color: #fecdd3; }
+.detail-copy-btn.pp-btn:hover { border-color: var(--price-pp); color: #fde68a; }
+
+.detail-meta-strip {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 11.5px;
+  color: var(--text-sec);
+}
+
+.detail-meta-strip strong { color: var(--text-dim); font-weight: 600; margin-right: 4px; }
+
+.obs-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: 5px;
+  background: rgba(251, 191, 36, 0.14);
+  border: 1px solid rgba(251, 191, 36, 0.4);
+  color: #fde68a;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.fiscal-details {
+  font-size: 11.5px;
+  color: var(--text-dim);
+}
+
+.fiscal-details summary {
+  cursor: pointer;
+  color: var(--text-dim);
+  user-select: none;
+  display: inline-block;
+}
+
+.fiscal-details summary:hover { color: var(--text-sec); }
+
+.fiscal-grid {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 7px;
+  padding: 7px 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-sec);
+}
+
+.td-tab-tag {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  background: var(--surface2);
+  color: var(--text-sec);
+  border: 1px solid var(--border);
+}
+
+.td-sub {
+  font-size: 11.5px;
+  color: var(--text-sec);
+  max-width: 260px;
+}
+
+.td-sub-inner {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.td-sub-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.td-sub.has-val .td-sub-text { color: #86efac; }
+
+.jump-sub-btn {
+  flex-shrink: 0;
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  background: var(--accent-dim);
+  color: #bae6fd;
+  font-size: 10.5px;
+  font-weight: 600;
+  font-family: var(--font-mono);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.jump-sub-btn:hover { background: rgba(56, 189, 248, 0.28); color: #ffffff; }
+
+/* PAGINATION FOOTER */
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 16px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text-sec);
+  flex-shrink: 0;
+  gap: 10px;
+}
+
+.pager-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pager button {
+  padding: 4px 10px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background: var(--surface2);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.pager button:hover:not(:disabled) { background: var(--surface3); border-color: var(--border-light); }
+.pager button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.pager select {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 4px 6px;
+  border-radius: 5px;
+  font-size: 12px;
+}
+
+/* EMPTY / WELCOME STATE */
+.empty-state {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 56px 24px;
+  text-align: center;
+  color: var(--text-sec);
+  gap: 12px;
+  height: 100%;
+}
+
+.empty-state.visible { display: flex; }
+
+.welcome-card {
+  max-width: 540px;
+  width: 100%;
+  background: var(--surface);
+  border: 2px dashed var(--border-light);
+  border-radius: 14px;
+  padding: 36px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.welcome-title { font-size: 17px; font-weight: 700; color: var(--text); }
+.welcome-desc { font-size: 13px; color: var(--text-sec); line-height: 1.5; }
+.welcome-hint { font-size: 11.5px; color: var(--text-dim); }
+
+/* DRAG OVERLAY */
+.drop-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(13, 16, 23, 0.88);
+  z-index: 900;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.drop-overlay.visible { display: flex; }
+
+.drop-overlay-box {
+  border: 2px dashed var(--accent);
+  background: var(--surface);
+  border-radius: 14px;
+  padding: 38px 54px;
+  text-align: center;
+  color: var(--text);
+}
+
+.drop-overlay-box h2 { color: var(--accent); margin-bottom: 8px; font-size: 18px; }
+
+/* PROGRESS MODAL */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(7, 10, 16, 0.78);
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-backdrop.visible { display: flex; }
+
+.progress-card {
+  width: 100%;
+  max-width: 460px;
+  background: var(--surface);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.progress-title { font-size: 15px; font-weight: 700; color: var(--text); }
+.progress-status { font-size: 12.5px; color: var(--text-sec); }
+
+.progress-track {
+  width: 100%;
+  height: 10px;
+  background: var(--surface2);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #0284c7, #38bdf8);
+  transition: width .12s linear;
+}
+
+.progress-sub {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-dim);
+  display: flex;
+  justify-content: space-between;
+}
+
+/* TOAST */
+.toast {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  background: var(--surface2);
+  border: 1px solid var(--border-light);
+  color: var(--text);
+  padding: 9px 15px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+  z-index: 1100;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity .18s, transform .18s;
+}
+
+.toast.visible { opacity: 1; transform: translateY(0); }
+.toast.ok { border-color: var(--ok); }
+.toast.err { border-color: var(--danger); }
+
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-light); border-radius: 4px; }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-title"><span>&#x2B21;</span> INTELBRAS PE · KGM LAN</div>
+      <div class="brand-meta" id="metaInfo">Nenhuma tabela carregada</div>
+    </div>
+
+    <div class="search-wrap">
+      <div class="search-box">
+        <span class="search-icon">&#128269;</span>
+        <input type="text" id="searchInput" placeholder="Buscar código, resumo ou descrição (sem acento)..." autocomplete="off">
+        <button type="button" class="search-clear" id="searchClear" title="Limpar busca">&times;</button>
+      </div>
+      <button type="button" class="toggle-btn" id="globalSearchBtn" title="Pesquisar em todas as abas ao mesmo tempo">
+        &#127760; Global
+      </button>
+    </div>
+
+    <div class="topbar-actions">
+      <button type="button" class="toggle-btn" id="hideNoPriceBtn" title="Ocultar produtos que não possuem PP nem PSD cadastrados">
+        &#128065; Ocultar sem preço
+      </button>
+      <button type="button" class="btn btn-tech" id="toggleTechBtn" title="Filtrar por tecnologias e características técnicas (Câmeras, Gravadores, Switches, Nobreaks)">
+        &#9889; Filtros Técnicos <span id="techActiveCount"></span>
+      </button>
+      <button type="button" class="btn btn-filter" id="toggleFilterBtn" title="Mostrar ou recolher painel de filtros">
+        &#9776; Filtros <span id="filterActiveCount"></span>
+      </button>
+      <div class="badge-count" id="countBadge"><strong id="countNum">0</strong> itens</div>
+      <button type="button" class="btn btn-primary" id="importBtn">
+        &#128194; Importar .xlsx
+      </button>
+      <input type="file" id="fileInput" accept=".xlsx" hidden>
+    </div>
+  </header>
+
+  <!-- TABS BAR -->
+  <nav class="tabs-bar" id="segTabs" aria-label="Tabelas Intelbras"></nav>
+
+  <!-- MAIN -->
+  <main class="main">
+    <aside class="filter-panel collapsed" id="filterPanel" aria-label="Filtros">
+      <div class="filter-panel-header">
+        <span class="filter-panel-title">Filtros</span>
+        <div>
+          <button type="button" class="link-btn" id="clearFiltersBtn">Limpar</button>
+          <button type="button" class="link-btn" id="closeFilterBtn" title="Recolher">&times;</button>
+        </div>
+      </div>
+      <div class="filter-body" id="filterGroups"></div>
+    </aside>
+
+    <section class="content-col">
+      <div class="active-bar" id="activeBar"></div>
+
+      <div class="table-area" id="tableArea">
+        <table id="dataTable" style="display:none">
+          <thead id="tableHead"></thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+
+        <!-- Welcome / Import state -->
+        <div class="empty-state visible" id="welcomeState">
+          <div class="welcome-card" id="welcomeDropZone">
+            <div style="font-size:36px">&#128202;</div>
+            <div class="welcome-title">Importe a Tabela de Preços Intelbras (.xlsx)</div>
+            <div class="welcome-desc">
+              Arraste o arquivo Excel mensal para cá ou clique no botão abaixo.<br>
+              O dashboard lê tudo <strong>100% offline</strong>, filtra automaticamente <strong>Pernambuco (PE)</strong>, importa <strong>Khomp</strong> e <strong>Encerrados</strong>, e salva localmente no navegador.
+            </div>
+            <button type="button" class="btn btn-primary" id="welcomeImportBtn" style="padding:9px 18px;font-size:13px">
+              &#128194; Selecionar arquivo .xlsx
+            </button>
+            <div class="welcome-hint">Nas próximas aberturas, os dados já estarão prontos instantaneamente.</div>
+          </div>
+        </div>
+
+        <!-- Empty search/filter state -->
+        <div class="empty-state" id="noResultsState">
+          <div style="font-size:30px">&#128269;</div>
+          <div style="font-size:14px;font-weight:600;color:var(--text)">Nenhum produto encontrado</div>
+          <div id="noResultsHint" style="font-size:12.5px;color:var(--text-dim)">Tente limpar os filtros, desativar "Ocultar sem preço" ou ativar a Busca Global.</div>
+        </div>
+      </div>
+
+      <footer class="pager" id="pagerBar" style="display:none">
+        <div id="pagerInfo">Mostrando 0 de 0</div>
+        <div class="pager-controls">
+          <label for="pageSizeSelect" style="font-size:11.5px;color:var(--text-dim)">Por página:</label>
+          <select id="pageSizeSelect">
+            <option value="100" selected>100</option>
+            <option value="250">250</option>
+            <option value="500">500</option>
+            <option value="999999">Todos</option>
+          </select>
+          <button type="button" id="prevPageBtn">&larr; Anterior</button>
+          <span id="pageNumLabel" style="font-family:var(--font-mono);font-size:11.5px;min-width:66px;text-align:center">1 / 1</span>
+          <button type="button" id="nextPageBtn">Próxima &rarr;</button>
+        </div>
+      </footer>
+    </section>
+  </main>
+</div>
+
+<!-- FULLSCREEN DRAG OVERLAY -->
+<div class="drop-overlay" id="dropOverlay">
+  <div class="drop-overlay-box">
+    <h2>Solte a planilha .xlsx aqui</h2>
+    <p style="color:var(--text-sec)">Os dados de Pernambuco (PE), Khomp e Encerrados serão atualizados localmente.</p>
+  </div>
+</div>
+
+<!-- IMPORT PROGRESS MODAL -->
+<div class="modal-backdrop" id="progressModal">
+  <div class="progress-card">
+    <div class="progress-title">Importando Tabela Intelbras (PE)</div>
+    <div class="progress-status" id="progressStatus">Preparando leitura do arquivo...</div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-sub">
+      <span id="progressDetail">Iniciando...</span>
+      <span id="progressPct">0%</span>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* =========================================================================
+     CONFIGURAÇÃO DE ABAS E CORES (ALTO CONTRASTE EM TODAS AS ABAS)
+     ========================================================================= */
+  const TAB_ORDER = [
+    { key: 'Todos',                  label: 'Todos',                  color: '#38bdf8', bg: 'rgba(56, 189, 248, 0.22)' },
+    { key: 'Distribuição',           label: 'Distribuição',           color: '#34d399', bg: 'rgba(52, 211, 153, 0.22)' },
+    { key: 'Projetos Especiais',     label: 'Projetos Especiais',     color: '#f59e0b', bg: 'rgba(245, 158, 11, 0.24)' },
+    { key: 'Drones',                 label: 'Drones',                 color: '#fb923c', bg: 'rgba(251, 146, 60, 0.24)' },
+    { key: 'Software',               label: 'Software',               color: '#60a5fa', bg: 'rgba(96, 165, 250, 0.24)' },
+    { key: 'TMR',                    label: 'TMR',                    color: '#a78bfa', bg: 'rgba(167, 139, 250, 0.24)' },
+    { key: 'Displays Profissionais', label: 'Displays Profissionais', color: '#e879f9', bg: 'rgba(232, 121, 249, 0.24)' },
+    { key: 'Khomp',                  label: 'Khomp',                  color: '#2dd4bf', bg: 'rgba(45, 212, 191, 0.24)' },
+    { key: 'Encerrados',             label: 'Encerrados',             color: '#f87171', bg: 'rgba(248, 113, 113, 0.24)' },
+  ];
+
+  const IDB_NAME = 'DashboardIntelbrasPE_DB';
+  const IDB_STORE = 'datasets';
+  const IDB_KEY = 'latest_pe_v1';
+
+  /* =========================================================================
+     CATÁLOGO TÉCNICO EMBUTIDO (HTML ANTIGO + DATASHEETS OFICIAIS INTELBRAS)
+     ========================================================================= */
+  const TECH_CATALOG = {"4564036":{"lin":"VIP","ser":"1000","cas":"Bullet","res":"4MP","ir":"30m"},"4564037":{"lin":"VIP","ser":"1000","cas":"Dome","res":"4MP","ir":"30m"},"4564045":{"lin":"VIP","ser":"5000","cas":"FishEye","res":"5MP","ir":"0"},"4564058":{"lin":"VIP","ser":"1000","cas":"Bullet","res":"2MP","ir":"30m"},"4564059":{"lin":"VIP","ser":"1000","cas":"Dome","res":"2MP","ir":"30m"},"4564214":{"lin":"VIP","ser":"3000","cas":"Bullet","res":"2MP","ir":"40m"},"4564215":{"lin":"VIP","ser":"3000","cas":"Dome","res":"2MP","ir":"40m"},"4570004":{"lin":"VIP","ser":"3000","cas":"Bullet","res":"2MP","ir":"40m","sl":"1"},"4570005":{"lin":"VIP","ser":"5000","cas":"Bullet","res":"4MP","ir":"60m","sl":"1"},"4570006":{"lin":"VIP","ser":"3000","cas":"Dome","res":"2MP","ir":"40m","sl":"1"},"4570007":{"lin":"VIP","ser":"5000","cas":"Dome","res":"4MP","ir":"40m","sl":"1"},"4570009":{"lin":"VIP","ser":"3000","cas":"Speed Dome","res":"2MP","ir":"100m","sl":"1"},"4570016":{"lin":"VIP","ser":"3000","cas":"Speed Dome","res":"2MP","ir":"100m","sl":"1"},"4570017":{"lin":"VIP","ser":"3000","cas":"Bullet","res":"4MP","ir":"30m","sl":"1"},"4570018":{"lin":"VIP","ser":"3000","cas":"Dome","res":"4MP","ir":"30m","sl":"1"},"4570019":{"lin":"VIP","ser":"3000","cas":"Bullet","res":"2MP","ir":"60m","sl":"1"},"4570020":{"lin":"VIP","ser":"3000","cas":"Bullet","res":"2MP","ir":"50m","sl":"1"},"4570021":{"lin":"VIP","ser":"5000","cas":"Speed Dome","res":"2MP","ir":"150m","sl":"1"},"4570034":{"lin":"VIPW","ser":"1000","cas":"Dome","res":"2MP","ir":"20m","fc":"Sim"},"4570028":{"lin":"VIPW","ser":"1000","cas":"Mini Speed Dome","res":"3MP","ir":"30m"},"4570037":{"lin":"VIPW","ser":"1000","cas":"Bullet","res":"4MP","ir":"30m"},"4570027":{"lin":"VIP","ser":"5000","cas":"Dome","res":"4MP","ir":"40m"},"4570036":{"lin":"VIPW","ser":"1000","cas":"Dome","res":"2MP","ir":"20m","fc":"Sim"},"4570038":{"lin":"VIPW","ser":"1000","cas":"Dome","res":"4MP","ir":"30m"},"4570042":{"lin":"VIPC","ser":"1000","cas":"Dome","res":"2MP","ir":"30m"},"4570041":{"lin":"VIPC","ser":"1000","cas":"Bullet","res":"2MP","ir":"30m"},"4570024":{"lin":"VIP","ser":"5000","cas":"Speed Dome","res":"2MP","sl":"1","ir":"150m"},"4570045":{"lin":"VIP","ser":"1000","cas":"Bullet","res":"2MP","ir":"30m"},"4570046":{"lin":"VIP","ser":"1000","cas":"Dome","res":"2MP","ir":"30m"},"4570023":{"lin":"VIP","ser":"3000","cas":"Bullet","res":"8MP","ir":"30m"},"4570048":{"lin":"VIP","ser":"5000","cas":"Bullet","res":"4MP","ir":"30m","lpr":"1"},"4570029":{"lin":"VIP","ser":"1000","cas":"Speed Dome","res":"3MP","ir":"30m"},"4950270":{"lin":"VIP","ser":"7000","cas":"PTZ","res":"2MP","ir":"150m","sl":"1"},"4950718":{"lin":"VIP","ser":"7000","cas":"Dome","res":"4MP","ir":"50m","sl":"1"},"4950727":{"lin":"VIP","ser":"7000","cas":"Speed Dome","res":"4MP","ir":"150m","sl":"1"},"4950801":{"lin":"VIP","ser":"5000","cas":"Speed Panorâmica","res":"8MP + 4MP","ir":"100m","fc":"Sim"},"4950805":{"lin":"VIP","ser":"5000","cas":"Speed Dome Dual","res":"8MP + 4MP","ir":"100m","fc":"Sim"},"4950817":{"lin":"VIP","ser":"7000","cas":"Bullet","res":"3x 2MP","ir":"100m"},"1950588":{"lin":"VIPM","ser":"9000","cas":"Dome Compacta","res":"2MP","ir":"30m"},"4950241":{"lin":"VIP","ser":"7000","cas":"Dome","res":"2MP","ir":"50m","sl":"1"},"4950242":{"lin":"VIP","ser":"7000","cas":"Bullet","res":"2MP","ir":"50m","sl":"1"},"4950306":{"lin":"VIP","ser":"5000","cas":"Dome","res":"2MP","tm":"1"},"4950307":{"lin":"VIP","ser":"5000","cas":"Dome","res":"2MP","tm":"1"},"4950308":{"lin":"VIP","ser":"5000","cas":"Dome","res":"2MP","tm":"1"},"4950309":{"lin":"VIP","ser":"5000","cas":"Bullet","res":"2MP","tm":"1"},"4950310":{"lin":"VIP","ser":"5000","cas":"Bullet","res":"2MP","tm":"1"},"4950311":{"lin":"VIP","ser":"5000","cas":"Bullet","res":"2MP","tm":"1"},"4950312":{"lin":"VIP","ser":"5000","cas":"Dome","res":"2MP","tm":"1"},"4950313":{"lin":"VIP","ser":"5000","cas":"Dome","res":"2MP","tm":"1"},"4950314":{"lin":"VIP","ser":"5000","cas":"Dome","res":"2MP","tm":"1"},"4950315":{"lin":"VIP","ser":"5000","cas":"Bullet","res":"2MP","tm":"1"},"4950316":{"lin":"VIP","ser":"5000","cas":"Bullet","res":"2MP","tm":"1"},"4950317":{"lin":"VIP","ser":"5000","cas":"Bullet","res":"2MP","tm":"1"},"1950103":{"lin":"VIP","ser":"7000","cas":"Anti-Explosão","res":"2MP","ir":"100m","sl":"1"},"1950220":{"lin":"VIP","ser":"7000","cas":"Anti-Explosão PTZ","res":"2MP","ir":"100m","sl":"1"},"1950404":{"lin":"VIP","ser":"9000","cas":"FishEye","res":"12MP","ir":"10m"},"1950410":{"lin":"VIP","ser":"9000","cas":"PTZ","res":"4MP","ir":"350m","sl":"1"},"1950416":{"lin":"VIP","ser":"9000","cas":"Speed Dome","res":"2MP","ir":"450m","sl":"1"},"1950418":{"lin":"VIP","ser":"9000","cas":"Speed Dome","res":"8MP","ir":"500m","sl":"1"},"1950463":{"lin":"VIP","ser":"7000","cas":"Dome","res":"4MP","ir":"30m","sl":"1"},"1950464":{"lin":"VIP","ser":"7000","cas":"Bullet","res":"4MP","ir":"30m","sl":"1"},"1950516":{"lin":"VIP","ser":"9000","cas":"FishEye","res":"12MP","ir":"0"},"1950573":{"lin":"VIP","ser":"9000","cas":"PTZ","res":"2MP","ir":"1000m","sl":"1"},"1950575":{"lin":"VIP","ser":"9000","cas":"Bullet Panorâmica","res":"4x 4MP","ir":"30m"},"1950579":{"lin":"VIP","ser":"5000","cas":"Bullet Panorâmica","res":"4MP","ir":"20m"},"4950034":{"lin":"VIP","ser":"9000","cas":"Bullet","res":"4MP","ir":"30m","lpr":"1"},"4950036":{"lin":"VIP","ser":"9000","cas":"Speed Dome Dual","res":"8x2MP + 4MP","ir":"400m","sl":"1"},"4950040":{"lin":"VIP","ser":"9000","cas":"Speed Dome Dual","res":"8x2MP + 4MP","ir":"100m","sl":"1"},"4950066":{"lin":"VIP","ser":"9000","cas":"Multissensor","res":"4MP","ir":"20m","sl":"1"},"4950079":{"lin":"VIP","ser":"9000","cas":"Bullet","res":"4MP","ir":"60m"},"4950088":{"lin":"VIP","ser":"9000","cas":"Dome","res":"4MP","ir":"40m"},"4950103":{"lin":"VIP","ser":"5000","cas":"Speed Embutir","res":"2MP","sl":"1","ir":"Sem IR / Starlight"},"4950117":{"lin":"VIP","ser":"3000","cas":"Bullet","res":"8MP","ir":"60m","sl":"1"},"4950118":{"lin":"VIP","ser":"3000","cas":"Dome","res":"8MP","ir":"40m","sl":"1"},"4950119":{"lin":"VIP","ser":"7000","cas":"Bullet Panorâmica","res":"2x4MP","ir":"40m","fc":"Sim"},"4950122":{"lin":"VIP","ser":"7000","cas":"Bullet","res":"5MP","ir":"50m"},"4950124":{"lin":"VIP","ser":"7000","cas":"Dome","res":"5MP","ir":"50m"},"4950160":{"lin":"VIP","ser":"7000","cas":"Speed Dome","res":"2MP","ir":"250m","sl":"1"},"4950161":{"lin":"VIP","ser":"5000","cas":"Dome","res":"4MP","ir":"50m"},"4950162":{"lin":"VIP","ser":"7000","cas":"Speed Dome","res":"4MP","ir":"250m","sl":"1"},"4950168":{"lin":"VIP","ser":"9000","cas":"Bullet","res":"9MP","ir":"30m","lpr":"1"},"4950255":{"lin":"VIP","ser":"9000","cas":"Speed Dome","res":"4MP","ir":"550m","sl":"1"},"4950280":{"lin":"VIP","ser":"9000","cas":"Bullet","res":"12MP","ir":"60m"},"4950283":{"lin":"VIP","ser":"7000","cas":"Speed Dome","res":"4MP","ir":"35m"},"4950294":{"lin":"VIP","ser":"5000","cas":"Speed Dome","res":"4MP","ir":"150m","fc":"Sim","sl":"1"},"4950304":{"lin":"VIP","ser":"7000","cas":"Speed Dome","res":"4MP","ir":"50m"},"4950305":{"lin":"VIP","ser":"7000","cas":"Speed Dome","res":"4MP","ir":"50m"},"4950332":{"lin":"VIP","ser":"5000","cas":"Speed Embutir","res":"2MP","sl":"1","ir":"Sem IR / Starlight"},"4950661":{"lin":"VIP","ser":"9000","cas":"Bullet","res":"4MP","ir":"120m"},"4950684":{"lin":"VIP","ser":"9000","cas":"Multissensor","res":"4MP","ir":"20m","sl":"1"},"4570049":{"lin":"VIPW","ser":"1000","cas":"Dome","res":"2MP","ir":"30m"},"4570050":{"lin":"VIPW","ser":"1000","cas":"Bullet","res":"2MP","ir":"30m"},"1950585":{"lin":"VIPM","ser":"9000","cas":"Dome Compacta","res":"2MP","ir":"30m"},"4300020":{"lin":"VIP","ser":"3000","cas":"Dome","res":"4MP","fc":"Super Color"},"4300032":{"lin":"VIP","ser":"3000","cas":"Bullet","res":"4MP","fc":"Super Color"},"4300071":{"lin":"VIP","ser":"3000","cas":"Mini Speed Dome","res":"4MP","fc":"Super Color"},"4950048":{"lin":"VIP","ser":"5000","cas":"Speed Dome","res":"4MP","ir":"150m","sl":"1"},"4950290":{"lin":"VIPM","ser":"9000","cas":"Mini Speed Dome","res":"2MP","ir":"80m"},"4950302":{"lin":"VIPM","ser":"7000","cas":"Dome Compacta","res":"2MP","ir":"20m"},"4950668":{"lin":"VIP","ser":"5000","cas":"Bullet","res":"4MP","ir":"50m","sl":"1"},"4950261":{"lin":"VIP","ser":"7000","cas":"Bullet","res":"4MP","ir":"60m","lpr":"1"},"4570032":{"lin":"VIP","ser":"5000","cas":"Bullet","res":"4MP","ir":"40m","sl":"1"},"4570043":{"lin":"VIPC","ser":"1000","cas":"Dome","res":"4MP","ir":"30m"},"4570044":{"lin":"VIPC","ser":"1000","cas":"Bullet","res":"4MP","ir":"30m"},"4900011":{"lin":"VIP","ser":"3000","cas":"Bullet","res":"2MP","ir":"30m","fc":"Full Color+"},"4900015":{"lin":"VIP","ser":"3000","cas":"Bullet","res":"2MP","ir":"30m","fc":"Full Color+"},"4570056":{"lin":"VIP","ser":"1000","cas":"Dome","res":"4MP","ir":"30m","fc":"Full Color+"},"4570058":{"lin":"VIP","ser":"1000","cas":"Bullet","res":"4MP","ir":"30m","fc":"Full Color+"},"4570067":{"lin":"VIP","ser":"3000","cas":"Dome","res":"2MP","ir":"30m","fc":"Full Color+"},"4570072":{"lin":"VIP","ser":"3000","cas":"Dome","res":"2MP","ir":"30m","fc":"Super Color"},"4900014":{"lin":"VIP","ser":"1000","cas":"Dome","res":"2MP","ir":"30m","fc":"Full Color+"},"4900027":{"lin":"VIP","ser":"1000","cas":"Bullet","res":"2MP","ir":"30m","fc":"Full Color+"},"4300041":{"lin":"VIP","ser":"7000","cas":"Bullet","res":"8MP","ir":"60m"},"4570059":{"lin":"VIPW","ser":"1000","cas":"Dome Compacta","res":"2MP","ir":"10m"},"4900002":{"lin":"VIP","ser":"3000","cas":"Bullet","res":"2MP","ir":"30m","fc":"Super Color"},"4300356":{"lin":"VIP","ser":"9000","cas":"Bullet","res":"4MP"},"4300478":{"lin":"VIP","ser":"9000","cas":"Bullet","res":"4MP"},"4950286":{"lin":"VIPM","ser":"9000","cas":"Multissensor","res":"4MP","ir":"14m"},"4560035":{"lin":"VHD","ser":"1000","cas":"Dome","res":"1MP","ir":"20m"},"4560056":{"lin":"VHD","ser":"1000","cas":"Dome","res":"1MP","ir":"20m","fc":"Sim"},"4560057":{"lin":"VHD","ser":"1000","cas":"Bullet","res":"1MP","ir":"20m","fc":"Sim"},"4560033":{"lin":"VHD","ser":"1000","cas":"Bullet","res":"1MP","ir":"30m"},"4560084":{"lin":"VHD","ser":"1000","cas":"Dome","res":"2MP","ir":"20m","fc":"Sim"},"4560083":{"lin":"VHD","ser":"1000","cas":"Bullet","res":"2MP","ir":"20m","fc":"Sim"},"4560036":{"lin":"VHD","ser":"3000","cas":"Bullet","res":"1MP","ir":"30m"},"4560024":{"lin":"VHD","ser":"3000","cas":"Dome","res":"1MP","ir":"30m"},"4560038":{"lin":"VHD","ser":"3000","cas":"Bullet","res":"1MP","ir":"50m"},"4560042":{"lin":"VHD","ser":"3000","cas":"Dome","res":"2MP","ir":"20m"},"4560054":{"lin":"VHD","ser":"3000","cas":"Dome","res":"2MP","ir":"20m","fc":"Sim"},"4560053":{"lin":"VHD","ser":"3000","cas":"Bullet","res":"2MP","ir":"20m","fc":"Sim"},"4560018":{"lin":"VHD","ser":"3000","cas":"Bullet","res":"2MP","ir":"30m","sl":"1"},"4560048":{"lin":"VHD","ser":"3000","cas":"Bullet","res":"2MP","ir":"40m","fc":"Sim"},"4565352":{"lin":"VHD","ser":"3000","cas":"Bullet","res":"2MP","ir":"40m","fc":"Sim"},"4565356":{"lin":"VHD","ser":"3000","cas":"Dome","res":"5MP","ir":"20m"},"4565355":{"lin":"VHD","ser":"3000","cas":"Bullet","res":"5MP","ir":"30m"},"4563222":{"lin":"VHD","ser":"5000","cas":"Speed Dome","res":"2MP","ir":"100m","sl":"1"},"4560047":{"lin":"VHD","ser":"5000","cas":"Bullet","res":"2MP","ir":"40m","fc":"Sim"},"4565150":{"lin":"VHD","ser":"5000","cas":"Bullet","res":"8MP","ir":"30m"},"1950315":{"lin":"VHD","ser":"7000","cas":"Speed Dome","res":"2MP","sl":"1","ir":"Sem IR / Starlight"},"4560058":{"lin":"VHD","ser":"3000","cas":"Mini Speed Dome","res":"2MP","ir":"40m","fc":"Sim"},"4560076":{"lin":"VHD","ser":"1000","cas":"Dome","res":"2MP","ir":"20m"},"4560080":{"lin":"VHD","ser":"3000","cas":"Dome","res":"2MP","ir":"30m"},"4560081":{"lin":"VHD","ser":"3000","cas":"Bullet","res":"2MP","ir":"30m"},"4560082":{"lin":"VHD","ser":"3000","cas":"Dome","res":"2MP","ir":"20m"},"4560089":{"lin":"VHD","ser":"1000","cas":"Dome","res":"2MP","ir":"20m"},"4560090":{"lin":"VHD","ser":"1000","cas":"Bullet","res":"2MP","ir":"30m"},"4560094":{"lin":"VHD","ser":"1000","cas":"Dome","res":"2MP","ir":"20m","fc":"Sim"},"4560096":{"lin":"VHD","ser":"1000","cas":"Bullet","res":"2MP","ir":"20m","fc":"Sim"},"4560151":{"lin":"VHD","ser":"3000","cas":"Bullet","res":"2MP","ir":"50m"},"4560051":{"lin":"VHL","ser":"1000","cas":"Dome","res":"1MP","ir":"20m"},"4560052":{"lin":"VHL","ser":"1000","cas":"Bullet","res":"1MP","ir":"20m"},"4560077":{"lin":"VHD","ser":"3000","cas":"Dome","res":"2MP","ir":"20m"},"4560088":{"lin":"VHD","ser":"1000","cas":"Bullet","res":"2MP","ir":"30m"},"4560075":{"lin":"VHL","ser":"1000","cas":"Bullet","res":"2MP","ir":"20m"},"4560086":{"lin":"VHL","ser":"1000","cas":"Dome","res":"2MP","ir":"20m"},"4568044":{"lin":"VHD","ser":"5000","cas":"Speed Dome","res":"2MP","sl":"1","ir":"Sem IR / Starlight"},"4560107":{"lin":"VHD","ser":"3000","cas":"Bullet","res":"5MP","ir":"30m","fc":"Sim"},"4560108":{"lin":"VHD","ser":"3000","cas":"Dome","res":"5MP","ir":"20m","fc":"Sim"},"4560152":{"lin":"VHD","ser":"3000","cas":"Dome","res":"2MP","ir":"40m"},"4560174":{"lin":"VHD","ser":"3000","cas":"Mini Speed Dome","res":"2MP","ir":"40m"},"4560175":{"lin":"VHD","ser":"1000","cas":"Dome","res":"2MP","ir":"20m"},"4300517":{"lin":"VHD","ser":"5000","cas":"Bullet"},"4580130":{"lin":"MHDX","ser":"3000","ch":"16","poe":"Não","sv":"1xHDMI e 1xVGA","ipa":"8"},"4580467":{"lin":"iMHDX","ser":"3000","ch":"32","poe":"Não","sv":"1xHDMI, 1xVGA e 1xBNC","ipa":"8"},"4580641":{"lin":"NVD","ser":"1000","ch":"4","poe":"PoE","sv":"1xHDMI e 1xVGA"},"4580643":{"lin":"iMHDX","ser":"3000","ch":"8","poe":"Não","sv":"1xHDMI, 1xVGA e 1xBNC","ipa":"4"},"4580649":{"lin":"iMHDX","ser":"5000","ch":"16","poe":"Não","sv":"1xHDMI, 1xVGA e 1xBNC","ipa":"16"},"4580771":{"lin":"MHDX","ser":"3000","ch":"8","poe":"Não","sv":"1xHDMI e 1xVGA","ipa":"4"},"4580776":{"lin":"MHDX","ser":"1000","ch":"16","poe":"Não","sv":"1xHDMI e 1xVGA","ipa":"2"},"4580778":{"lin":"iMHDX","ser":"3000","ch":"16","poe":"Não","sv":"1xHDMI, 1xVGA e 1xBNC","ipa":"8"},"4580788":{"lin":"NVD","ser":"1000","ch":"8","poe":"PoE","sv":"1xHDMI e 1xVGA"},"4580862":{"lin":"iMHDX","ser":"5000","ch":"8","poe":"Não","sv":"1xHDMI, 1xVGA e 1xBNC","ipa":"8"},"4581005":{"lin":"iNVD","ser":"1000","ch":"16","poe":"Não","sv":"1xHDMI e 1xVGA"},"4581013":{"lin":"NVD","ser":"1000","ch":"8","poe":"Não","sv":"1xHDMI e 1xVGA"},"4581052":{"lin":"NVD","ser":"1000","ch":"4","poe":"PoE","sv":"1xHDMI e 1xVGA"},"4581062":{"lin":"NVD","ser":"1000","ch":"4","poe":"Não","sv":"1xHDMI e 1xVGA"},"4581104":{"lin":"iNVD","ser":"5000","ch":"32","poe":"Não","sv":"1xHDMI e 1xVGA"},"4581117":{"lin":"iNVD","ser":"5000","ch":"32","poe":"PoE","sv":"1xHDMI e 1xVGA"},"4581164":{"lin":"iNVD","ser":"3000","ch":"32","poe":"Não","sv":"1xHDMI e 1xVGA"},"4581176":{"lin":"iNVD","ser":"3000","ch":"16","poe":"Não","sv":"1xHDMI e 1xVGA"},"4950089":{"lin":"iNVD","ser":"7000","ch":"32","poe":"PoE","sv":"2xHDMI e 2xVGA"},"4950106":{"lin":"iNVD","ser":"9000","ch":"128","poe":"Não","sv":"4xHDMI e 2xVGA"},"4950108":{"lin":"iNVD","ser":"7000","ch":"64","poe":"Não","sv":"2xHDMI e 2xVGA"},"4950252":{"lin":"iNVD","ser":"7000","ch":"16","poe":"Não","sv":"1xHDMI e 1xVGA"},"4950253":{"lin":"iNVD","ser":"7000","ch":"8","poe":"Não","sv":"1xHDMI e 1xVGA"},"4950335":{"lin":"iNVD","ser":"7000","ch":"24","poe":"PoE","sv":"2xHDMI e 2xVGA"},"4950336":{"lin":"iNVD","ser":"9000","ch":"16","poe":"PoE","sv":"1xHDMI e 1xVGA"},"4950337":{"lin":"iNVD","ser":"9000","ch":"32","poe":"PoE","sv":"2xHDMI e 2xVGA"},"4950345":{"lin":"iNVD","ser":"9000","ch":"64","poe":"Não","sv":"2xHDMI e 2xVGA"},"4581218":{"lin":"NVD","ser":"1000","ch":"16","poe":"Não","sv":"1xHDMI e 1xVGA"},"4950865":{"lin":"iNVD","ser":"9000","ch":"64","poe":"Não","sv":"4xHDMI e 2xVGA"},"4950866":{"lin":"iNVD","ser":"9000","ch":"32","poe":"Não","sv":"4xHDMI e 2xVGA"},"4580645":{"lin":"MHDX","ser":"3000","ch":"4","poe":"Não","sv":"1xHDMI e 1xVGA","ipa":"2"},"4581195":{"lin":"iNVD","ser":"3000","ch":"16","poe":"PoE","sv":"1xHDMI e 1xVGA"},"4581230":{"lin":"NVD","ser":"1000","ch":"16","poe":"PoE","sv":"1xHDMI e 1xVGA"},"4950853":{"lin":"iNVU","ser":"9000","ch":"64","poe":"Não","sv":"2xHDMI e 1xVGA"},"4950854":{"lin":"iNVU","ser":"7000","ch":"16","poe":"Não","sv":"1xHDMI e 1xVGA"},"4950855":{"lin":"iNVU","ser":"7000","ch":"48","poe":"Não","sv":"2xHDMI e 1xVGA"},"4950856":{"lin":"iNVU","ser":"9000","ch":"128","poe":"Não","sv":"4xHDMI e 1xVGA"},"4950857":{"lin":"iNVU","ser":"9000","ch":"128","poe":"Não","sv":"4xHDMI e 1xVGA"},"4950858":{"lin":"iNVU","ser":"9000","ch":"64","poe":"Não","sv":"2xHDMI e 1xVGA"},"4950859":{"lin":"iNVU","ser":"9000","ch":"64","poe":"Não","sv":"2xHDMI e 1xVGA"},"4950860":{"lin":"iNVU","ser":"7000","ch":"48","poe":"Não","sv":"2xHDMI e 1xVGA"},"4950861":{"lin":"iNVU","ser":"7000","ch":"48","poe":"Não","sv":"2xHDMI e 1xVGA"},"4950864":{"lin":"iNVU","ser":"9000","ch":"64","poe":"Não","sv":"2xHDMI e 1xVGA"},"4950867":{"lin":"iNVU","ser":"9000","ch":"128","poe":"Não","sv":"4xHDMI e 1xVGA"},"4950868":{"lin":"iNVU","ser":"9000","ch":"128","poe":"Não","sv":"4xHDMI e 1xVGA"},"4581250":{"lin":"MHDX","ser":"1000","ch":"4","poe":"Não","sv":"1xHDMI e 1xVGA","ipa":"1"},"4900022":{"lin":"MHDX","ser":"1000","ch":"32","poe":"Não","sv":"1xHDMI, 1xVGA e 1xBNC","ipa":"0"},"4581072":{"lin":"NVD","ser":"3000","ch":"16","poe":"Não","sv":"1xHDMI e 1xVGA"},"4581206":{"lin":"iNVD","ser":"3000","ch":"8","poe":"PoE","sv":"1xHDMI e 1xVGA"},"4760061":{"poe":"PoE","lay":"L2+","ger":"Sim","cap":"GIGA"},"4760064":{"poe":"PoE","lay":"L2+","ger":"Sim","cap":"GIGA"},"4760102":{"poe":"PoE","lay":"L3","ger":"Sim","cap":"GIGA"},"4760105":{"poe":"Não","lay":"L3","ger":"Sim","cap":"GIGA"},"4760106":{"poe":"Não","lay":"L2","ger":"Sim","cap":"GIGA"},"4760107":{"poe":"PoE","lay":"L3","ger":"Sim","cap":"GIGA"},"4760108":{"poe":"PoE","lay":"L3","ger":"Sim","cap":"GIGA"},"4760111":{"poe":"PoE","lay":"L3","ger":"Sim","cap":"GIGA"},"4760112":{"poe":"Não","lay":"L3","ger":"Sim","cap":"GIGA"},"4760104":{"poe":"Não","lay":"L2+","ger":"Sim","cap":"GIGA"},"4760110":{"poe":"Não","lay":"L3","ger":"Sim","cap":"GIGA"},"4760113":{"poe":"PoE","lay":"L3","ger":"Sim","cap":"GIGA"},"4950167":{"poe":"PoE","lay":"L3","ger":"Sim","cap":"GIGA"},"4950171":{"poe":"PoE","lay":"L3","ger":"Sim","cap":"GIGA"},"4950174":{"poe":"PoE","lay":"L3","ger":"Sim","cap":"MULTIGIGA"},"4950175":{"poe":"PoE","lay":"L3","ger":"Sim","cap":"GIGA"},"4950176":{"poe":"PoE","lay":"L3","ger":"Sim","cap":"GIGA"},"4950180":{"poe":"PoE","lay":"L3","ger":"Sim","cap":"MULTIGIGA"},"4950181":{"poe":"PoE","lay":"L3","ger":"Sim","cap":"MULTIGIGA"},"4950182":{"poe":"PoE","lay":"L3","ger":"Sim","cap":"MULTIGIGA"},"4950184":{"poe":"PoE","lay":"L3","ger":"Sim","cap":"GIGA"},"4950185":{"poe":"PoE","lay":"L3","ger":"Sim","cap":"GIGA"},"4950333":{"poe":"PoE","lay":"L3","ger":"Sim","cap":"MULTIGIGA"},"4950755":{"poe":"PoE","lay":"L3","ger":"Sim","cap":"MULTIGIGA"},"4950756":{"poe":"PoE","lay":"L3","ger":"Sim","cap":"MULTIGIGA"},"4950758":{"poe":"PoE","lay":"L3","ger":"Sim","cap":"GIGA"},"4950761":{"poe":"PoE","lay":"L3","ger":"Sim","cap":"GIGA"},"4950199":{"poe":"PoE","lay":"L2","ger":"Sim","cap":"GIGA"},"4760101":{"poe":"Não","lay":"L3","ger":"Sim","cap":"GIGA"},"4760103":{"poe":"Não","lay":"L3","ger":"Sim","cap":"GIGA"},"4950169":{"poe":"Não","lay":"L3","ger":"Sim","cap":"GIGA"},"4950170":{"poe":"Não","lay":"L3","ger":"Sim","cap":"MULTIGIGA"},"4950177":{"poe":"Não","lay":"L3","ger":"Sim","cap":"GIGA"},"4950178":{"poe":"Não","lay":"L3","ger":"Sim","cap":"GIGA"},"4950183":{"poe":"Não","lay":"L3","ger":"Sim","cap":"GIGA"},"4950187":{"poe":"Não","lay":"L3","ger":"Sim","cap":"GIGA"},"4950188":{"poe":"Não","lay":"L3","ger":"Sim","cap":"GIGA"},"4950192":{"poe":"Não","lay":"L3","ger":"Sim","cap":"MULTIGIGA"},"4950193":{"poe":"Não","lay":"L3","ger":"Sim","cap":"MULTIGIGA"},"4950194":{"poe":"Não","lay":"L3","ger":"Sim","cap":"MULTIGIGA"},"4950195":{"poe":"Não","lay":"L3","ger":"Sim","cap":"MULTIGIGA"},"4950196":{"poe":"Não","lay":"L3","ger":"Sim","cap":"MULTIGIGA"},"4950197":{"poe":"Não","lay":"L3","ger":"Sim","cap":"MULTIGIGA"},"4950198":{"poe":"Não","lay":"L3","ger":"Sim","cap":"MULTIGIGA"},"4950204":{"poe":"Não","lay":"L2","ger":"Sim","cap":"GIGA"},"4950331":{"poe":"Não","lay":"L3","ger":"Sim","cap":"MULTIGIGA"},"4950757":{"poe":"Não","lay":"L3","ger":"Sim","cap":"GIGA"},"4950759":{"poe":"Não","lay":"L3","ger":"Sim","cap":"GIGA"},"4950760":{"poe":"Não","lay":"L3","ger":"Sim","cap":"GIGA"},"4950762":{"poe":"Não","lay":"L3","ger":"Sim","cap":"GIGA"},"4760120":{"poe":"PoE","ger":"Não","cap":"GIGA"},"4760114":{"poe":"Não","ger":"Não","cap":"GIGA"},"4760131":{"poe":"PoE","ger":"Não","cap":"GIGA"},"4760115":{"poe":"Não","ger":"Não","cap":"GIGA"},"4760127":{"poe":"PoE","ger":"Não","cap":"GIGA"},"4760070":{"poe":"PoE","ger":"Não","cap":"FAST"},"4760069":{"poe":"PoE","ger":"Não","cap":"FAST"},"4760116":{"poe":"PoE","ger":"Não","cap":"FAST"},"4760118":{"poe":"PoE","ger":"Não","cap":"FAST"},"4760128":{"poe":"PoE","ger":"Não","cap":"FAST"},"4760129":{"poe":"PoE","ger":"Não","cap":"FAST"},"4760130":{"poe":"PoE","ger":"Não","cap":"GIGA"},"4760132":{"poe":"Não","ger":"Não","cap":"FAST"},"4760125":{"poe":"PoE","ger":"Não","cap":"FAST"},"4822056":{"pot":"10kVA","top":"Online (Dupla Conv.)","fmt":"Torre","ten":"220V"},"4822021":{"pot":"1500VA","top":"Interativo","fmt":"Compacto/Torre","ten":"220V"},"4301793":{"cas":"Speed Dome Dual","ir":"100m"},"4900867":{"ir":"30m","cas":"Bullet","fc":"Super Color"},"4822055":{"pot":"10kVA","top":"Online (Dupla Conv.)","fmt":"Torre","ten":"220V"},"4822050":{"pot":"6kVA","top":"Online (Dupla Conv.)","fmt":"Torre","ten":"220V"},"4760134":{"por":"10P","ger":"Sim","poe":"PoE+ / Hi-PoE","lay":"L2","vel":"Gigabit"},"4301792":{"cas":"Speed Dome Dual","ir":"100m"},"4822213":{"pot":"1200VA","top":"Interativo","fmt":"Compacto/Torre","ten":"Bivolt"},"4900870":{"ir":"30m","cas":"Dome","fc":"Super Color"},"4900876":{"ir":"50m","cas":"Dome","fc":"Full Color+"},"4300889":{"cas":"Dual Lens"},"4301374":{"ir":"30m","cas":"Bullet","fc":"Full Color+"},"4300929":{"ser":"7000","ir":"Sem IR","lin":"VPH","cas":"Pinhole"},"4301768":{"ir":"30m","cas":"Dome","fc":"Super Color"},"4301721":{"cas":"Speed Panorâmica","ir":"100m"},"4300743":{"ir":"50m","cas":"Mini Speed Dome","fc":"Full Color+"},"4300859":{"por":"6P","ger":"Sim","poe":"PoE+ / Hi-PoE","lay":"L2","vel":"Gigabit"},"4301396":{"ser":"7000","cas":"Multissensor"},"4000708":{"pot":"10kVA","top":"Online (Dupla Conv.)","fmt":"Torre","ten":"220V"},"4760133":{"por":"28P","ger":"Sim","poe":"PoE+ / Hi-PoE","lay":"L2","vel":"Gigabit"},"4760135":{"por":"20P","ger":"Sim","poe":"PoE+ / Hi-PoE","lay":"L2","vel":"Gigabit"},"4822018":{"pot":"1000VA","top":"Interativo","fmt":"Compacto/Torre","ten":"120V"},"4822206":{"pot":"600VA","top":"Interativo","fmt":"Compacto/Torre","ten":"Bivolt"},"4300928":{"ser":"7000","ir":"Sem IR","lin":"VPH","cas":"Pinhole"},"4822051":{"pot":"6kVA","top":"Online (Dupla Conv.)","fmt":"Torre","ten":"220V"},"4301716":{"cas":"Mini Speed Dome","ir":"Sem IR / Starlight"},"1950507":{"cas":"Multissensor","ir":"20m"},"4822020":{"pot":"1500VA","top":"Interativo","fmt":"Compacto/Torre","ten":"120V"},"4822044":{"pot":"1500VA","top":"Senoidal","fmt":"Compacto/Torre","ten":"Bivolt"},"4301901":{"cas":"Bullet","ir":"60m"},"4570057":{"cas":"Mini","ir":"10m"},"4900838":{"ir":"30m","cas":"Bullet","fc":"Full Color+"},"4822019":{"pot":"1000VA","top":"Interativo","fmt":"Compacto/Torre","ten":"220V"},"4300927":{"usr":"3 mil","rec":["Facial","Cartão RFID","Wi-Fi"],"amb":"Interno","dsp":"4,3\""},"4550003":{"ten":"21.000 V","en":"1,2 J","per":"7.000 m","rec":["1 setor sem fio","4 saídas"]},"4950298":{"usr":"100 mil","rec":["Facial","Cartão RFID","QR Code","Wi-Fi"],"amb":"Interno e Externo","dsp":"8\""},"4540055":{"zcf":"12 com fio","rec":["Monitorada","Sem fio","Receptor embutido"],"zsf":"24 sem fio","prt":"1 partição"},"4680261":{"usr":"50 mil","rec":["Facial","Cartão RFID","QR Code","Wi-Fi"],"amb":"Interno e Externo","dsp":"7\""},"4390179":{"zcf":"24 com fio","rec":["Monitorada","Sem fio","Teclado incluso"],"zsf":"24 sem fio","prt":"2 partições"},"4543578":{"zcf":"24 com fio","rec":["Monitorada","Sem fio","Teclado incluso","Receptor embutido"],"zsf":"24 sem fio","prt":"2 partições"},"4900017":{"usr":"10 mil","rec":["Facial","Biometria digital","Cartão RFID","QR Code"],"amb":"Interno e Externo","dsp":"4,3\""},"4950301":{"usr":"100 mil","rec":["Facial","Cartão RFID","QR Code","Wi-Fi","Medição de temperatura"],"amb":"Interno","dsp":"8\""},"4543512":{"zcf":"4 com fio","rec":["Sem fio","Receptor embutido"],"zsf":"20 sem fio","prt":"1 partição"},"4390176":{"zcf":"24 com fio","rec":["Monitorada","Sem fio","Teclado incluso"],"zsf":"24 sem fio","prt":"2 partições"},"4550013":{"ten":"20.000 V","en":"0,7 J","per":"7.000 m","rec":["1 setor sem fio","4 saídas"]},"4950297":{"usr":"100 mil","rec":["Facial","Biometria digital","Cartão RFID","QR Code","Wi-Fi"],"amb":"Interno e Externo","dsp":"8\""},"4542300":{"zcf":"64 com fio","rec":["Monitorada","Sem fio","Teclado incluso"],"zsf":"48 sem fio","prt":"4 partições"},"4543589":{"zcf":"Sem zona c/ fio","rec":["Monitorada","Sem fio","Receptor embutido","Sirene integrada"],"zsf":"64 sem fio","prt":"16 partições"},"4900020":{"usr":"10 mil","rec":["Facial","Cartão RFID","QR Code"],"amb":"Interno e Externo","dsp":"4,3\""},"4550018":{"ten":"18.000 V","en":"0,7 J","per":"7.000 m","rec":["7 setores sem fio","PGM","4 saídas"]},"4900019":{"usr":"6 mil","rec":["Facial","Cartão RFID","QR Code"],"amb":"Interno","dsp":"4,3\""},"4680301":{"usr":"10 mil","rec":["Facial","Biometria digital","Cartão RFID","QR Code","Wi-Fi"],"amb":"Interno e Externo","dsp":"4,3\""},"4680258":{"usr":"10 mil","rec":["Facial","Biometria digital","Cartão RFID","QR Code","Wi-Fi","PoE"],"amb":"Interno e Externo","dsp":"4,3\""},"4680260":{"usr":"50 mil","rec":["Facial","Biometria digital","Cartão RFID","QR Code","Wi-Fi"],"amb":"Interno e Externo","dsp":"7\""},"4680321":{"usr":"6 mil","rec":["Facial","Biometria digital","Cartão RFID","QR Code"],"amb":"Interno","dsp":"4,3\""},"4550002":{"ten":"20.000 V","en":"0,7 J","per":"5.000 m","rec":["1 setor sem fio","4 saídas"]},"4550004":{"ten":"20.000 V","en":"0,7 J","per":"1.600 m","rec":["2 saídas"]},"4543516":{"zcf":"Sem zona c/ fio","rec":["Monitorada","Sem fio","Receptor embutido"],"zsf":"64 sem fio","prt":"16 partições"},"4900016":{"usr":"6 mil","rec":["Facial","Biometria digital","Cartão RFID","QR Code"],"amb":"Interno","dsp":"4,3\""},"4680052":{"usr":"3 mil","rec":["Facial","Cartão RFID","QR Code","Wi-Fi"],"amb":"Interno","dsp":"4,3\""},"4950328":{"usr":"50 mil","rec":["Facial","Cartão RFID","QR Code","Wi-Fi","Medição de temperatura"],"amb":"Interno","dsp":"7\""},"4950189":{"usr":"100 mil","rec":["Facial","Cartão RFID","QR Code","Wi-Fi"],"amb":"Interno","dsp":"8\""},"4900018":{"usr":"50 mil","rec":["Facial","Cartão RFID","QR Code"],"amb":"Interno e Externo","dsp":"7\""},"4300792":{"usr":"50 mil","rec":["Facial","Cartão RFID","QR Code","Wi-Fi"],"amb":"Interno e Externo","dsp":"7\""},"4543590":{"zcf":"Sem zona c/ fio","rec":["Monitorada","Sem fio","Receptor embutido","Sirene integrada"],"zsf":"64 sem fio","prt":"16 partições"},"4950707":{"usr":"100 mil","rec":["Facial","Cartão RFID","QR Code","Wi-Fi","Leitura da palma"],"amb":"Interno e Externo","dsp":"8\""},"4680058":{"usr":"3 mil","rec":["Facial","Biometria digital","Cartão RFID","QR Code","Wi-Fi"],"amb":"Interno","dsp":"4,3\""},"4550006":{"ten":"12.000 V","en":"0,7 J","per":"3.000 m","rec":["1 setor sem fio","4 saídas"]},"4550014":{"ten":"18.000 V","en":"0,7 J","per":"7.000 m","rec":["Conexão em nuvem","7 setores sem fio","PGM","4 saídas"]},"4550005":{"ten":"12.000 V","en":"0,7 J","per":"1.600 m","rec":["1 setor sem fio","1 saída"]},"4300797":{"usr":"10 mil","rec":["Facial","Cartão RFID","QR Code","Wi-Fi","PoE"],"amb":"Interno e Externo","dsp":"4,3\""}};
+
+  const TECH_SCHEMAS = {
+    'Câmeras IP': {
+      icon: '&#128249;',
+      fields: [
+        { key: 'resolucao',  label: 'Resolução' },
+        { key: 'case',       label: 'Case / Formato' },
+        { key: 'lente',      label: 'Tipo de Lente' },
+        { key: 'irFaixa',    label: 'Alcance IR / LED' },
+        { key: 'tecnologia', label: 'Tecnologia Noturna / Especial', multi: true },
+        { key: 'recursos',   label: 'Recursos', multi: true },
+        { key: 'ivs',        label: 'Inteligências de Vídeo (IVS)', multi: true },
+        { key: 'zoom',       label: 'Zoom Óptico' },
+        { key: 'serie',      label: 'Série' },
+        { key: 'linha',      label: 'Linha' },
+      ],
+    },
+    'Câmeras Analógicas': {
+      icon: '&#127909;',
+      fields: [
+        { key: 'resolucao',  label: 'Resolução' },
+        { key: 'case',       label: 'Case / Formato' },
+        { key: 'irFaixa',    label: 'Alcance IR / LED' },
+        { key: 'tecnologia', label: 'Tecnologia Noturna', multi: true },
+        { key: 'audio',      label: 'Áudio Embutido' },
+        { key: 'serie',      label: 'Série' },
+        { key: 'linha',      label: 'Linha' },
+      ],
+    },
+    'Gravadores': {
+      icon: '&#128190;',
+      fields: [
+        { key: 'tipo',       label: 'Tipo (NVR / DVR)' },
+        { key: 'canais',     label: 'Canais' },
+        { key: 'resMax',     label: 'Resolução Máx.' },
+        { key: 'baiasHd',    label: 'Armazenamento (HDs)' },
+        { key: 'poe',        label: 'Portas PoE' },
+        { key: 'hd',         label: 'Com HD' },
+        { key: 'ia',         label: 'Inteligência Artificial (IA)' },
+        { key: 'serie',      label: 'Série' },
+        { key: 'linha',      label: 'Linha' },
+        { key: 'saidas',     label: 'Saídas de Vídeo' },
+      ],
+    },
+    'Switches': {
+      icon: '&#128268;',
+      fields: [
+        { key: 'gerenciavel', label: 'Gerenciável' },
+        { key: 'poe',         label: 'PoE' },
+        { key: 'velocidade',  label: 'Velocidade' },
+        { key: 'portas',      label: 'Portas' },
+        { key: 'layer',       label: 'Layer' },
+      ],
+    },
+    'Nobreaks': {
+      icon: '&#128267;',
+      fields: [
+        { key: 'linha',      label: 'Linha' },
+        { key: 'topologia',  label: 'Topologia' },
+        { key: 'onda',       label: 'Forma de Onda' },
+        { key: 'fases',      label: 'Fases' },
+        { key: 'potencia',   label: 'Potência (VA / kVA)' },
+        { key: 'tensao',     label: 'Tensão' },
+        { key: 'formato',    label: 'Formato' },
+      ],
+    },
+    'Faciais': {
+      icon: '&#128100;',
+      fields: [
+        { key: 'usuarios',   label: 'Capacidade de Usuários' },
+        { key: 'display',    label: 'Display' },
+        { key: 'ambiente',   label: 'Ambiente' },
+        { key: 'recursos',   label: 'Recursos', multi: true },
+      ],
+    },
+    'Centrais de Alarme': {
+      icon: '&#128680;',
+      fields: [
+        { key: 'zonasFio',    label: 'Zonas com Fio' },
+        { key: 'zonasSemFio', label: 'Zonas sem Fio' },
+        { key: 'particoes',   label: 'Partições' },
+        { key: 'recursos',    label: 'Recursos', multi: true },
+      ],
+    },
+    'Eletrificadores': {
+      icon: '&#9889;',
+      fields: [
+        { key: 'tensao',     label: 'Tensão' },
+        { key: 'energia',    label: 'Energia' },
+        { key: 'perimetro',  label: 'Perímetro Linear' },
+        { key: 'recursos',   label: 'Recursos', multi: true },
+      ],
+    },
+  };
+
+  const TECH_CAT_ORDER = Object.keys(TECH_SCHEMAS);
+
+  /* =========================================================================
+     ESTADO GLOBAL DA APLICAÇÃO
+     ========================================================================= */
+  const state = {
+    meta: null,
+    products: [],
+    khomp: [],
+    encerrados: [],
+    currentTab: 'Todos',
+    searchRaw: '',
+    searchNorm: '',
+    globalSearch: false,
+    hideNoPrice: false,
+    expandedIds: new Set(),
+    renderedById: new Map(),
+    techCat: '',           // '' ou uma das 5 linhas técnicas
+    techFilters: {},       // { fieldKey: Set<string> }
+    filters: {
+      precoRef: new Set(),
+      segmento: '',
+      familia: '',
+      bu: new Set(),
+      portfolio: new Set(),
+      ufOrigem: new Set(),
+    },
+    sortCol: null,
+    sortDir: 1,
+    page: 1,
+    pageSize: 100,
+    sidebarOpen: false,
+  };
+
+  /* =========================================================================
+     UTILITÁRIOS DE TEXTO, ESCAPE, NÚMEROS, DATAS E CLIPBOARD
+     ========================================================================= */
+  function esc(str) {
+    if (str === null || str === undefined) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function cleanText(val) {
+    if (val === null || val === undefined) return '';
+    return String(val)
+      .replace(/_x000[dDaA]_/g, ' ')
+      .replace(/[\r\n\t]+/g, ' ')
+      .replace(/\s{2,}/g, ' ')
+      .trim();
+  }
+
+  function normSearch(val) {
+    if (!val) return '';
+    return String(val)
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase();
+  }
+
+  function normPrecoRef(val) {
+    const s = cleanText(val);
+    if (!s) return '';
+    const low = normSearch(s).replace(/\s+/g, '');
+    if (low === 's/controledevenda') return 'S/Controle de Venda';
+    if (low === 'psd') return 'PSD';
+    if (low === 'pp') return 'PP';
+    if (low === 'pmp') return 'PMP';
+    return s;
+  }
+
+  function normPortfolio(val) {
+    const s = cleanText(val);
+    if (!s) return '';
+    const low = normSearch(s);
+    if (low === 'mix complementar') return 'Mix Complementar';
+    if (low === 'habilitado') return 'Habilitado';
+    return s;
+  }
+
+  function normObs(val) {
+    const s = cleanText(val);
+    if (!s || s === '-' || s.toLowerCase() === 'n/a') return '';
+    const low = normSearch(s);
+    if (low === 'cnae de monitoramento' || low === 'cnae monitoramento') return 'CNAE de Monitoramento';
+    return s;
+  }
+
+  function parsePrice(val) {
+    if (val === null || val === undefined || val === '') return null;
+    const n = typeof val === 'number' ? val : parseFloat(String(val).replace(',', '.'));
+    if (!Number.isFinite(n) || n <= 0) return null;
+    return Math.round(n * 100) / 100;
+  }
+
+  function calcPPPlusCent(pp) {
+    if (pp === null || pp === undefined || !Number.isFinite(pp) || pp <= 0) return null;
+    return Math.round(pp * 100 + 1) / 100;
+  }
+
+  function parsePct(val) {
+    if (val === null || val === undefined || val === '' || val === '-') return null;
+    const n = parseFloat(String(val).replace(',', '.'));
+    if (!Number.isFinite(n)) return null;
+    return Math.round(n * 10000) / 100;
+  }
+
+  function excelSerialToDate(val) {
+    const s = cleanText(val);
+    if (!s || s === '-') return '';
+    const n = Number(s);
+    if (!Number.isFinite(n) || n < 20000 || n > 80000) return s;
+    const utcMs = Date.UTC(1899, 11, 30) + Math.round(n) * 86400000;
+    const d = new Date(utcMs);
+    const dd = String(d.getUTCDate()).padStart(2, '0');
+    const mm = String(d.getUTCMonth() + 1).padStart(2, '0');
+    const yyyy = d.getUTCFullYear();
+    return `${dd}/${mm}/${yyyy}`;
+  }
+
+  function fmtBRL(n) {
+    if (n === null || n === undefined || !Number.isFinite(n) || n <= 0) return null;
+    return 'R$ ' + n.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function fmtPct(n) {
+    if (n === null || n === undefined || !Number.isFinite(n)) return '—';
+    return n.toLocaleString('pt-BR', { maximumFractionDigits: 2 }) + '%';
+  }
+
+  function extractLeadingCode(text) {
+    if (!text) return '';
+    const m = /^\s*(\d{5,9})\b/.exec(text);
+    return m ? m[1] : '';
+  }
+
+  function yieldUI() {
+    return new Promise(resolve => setTimeout(resolve, 0));
+  }
+
+  let toastTimer = null;
+  function showToast(msg, type = 'ok') {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.className = 'toast visible ' + type;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.className = 'toast'; }, 3000);
+  }
+
+  async function copyToClipboard(text, label) {
+    if (!text) return;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        throw new Error('fallback');
+      }
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch {}
+      document.body.removeChild(ta);
+    }
+    showToast(`Copiado: ${label || text}`, 'ok');
+  }
+
+  /* =========================================================================
+     INDEXEDDB (PERSISTÊNCIA LOCAL OFFLINE)
+     ========================================================================= */
+  function openDB() {
+    return new Promise((resolve, reject) => {
+      if (!window.indexedDB) return reject(new Error('IndexedDB indisponível neste navegador.'));
+      const req = indexedDB.open(IDB_NAME, 1);
+      req.onupgradeneeded = (e) => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error || new Error('Erro ao abrir IndexedDB'));
+    });
+  }
+
+  async function saveDatasetToDB(payload) {
+    const db = await openDB();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(IDB_STORE, 'readwrite');
+      tx.objectStore(IDB_STORE).put(payload, IDB_KEY);
+      tx.oncomplete = () => { db.close(); resolve(); };
+      tx.onerror = () => { db.close(); reject(tx.error); };
+    });
+  }
+
+  async function loadDatasetFromDB() {
+    try {
+      const db = await openDB();
+      return await new Promise((resolve, reject) => {
+        const tx = db.transaction(IDB_STORE, 'readonly');
+        const req = tx.objectStore(IDB_STORE).get(IDB_KEY);
+        req.onsuccess = () => { db.close(); resolve(req.result || null); };
+        req.onerror = () => { db.close(); reject(req.error); };
+      });
+    } catch (e) {
+      console.warn('IndexedDB load fallback:', e);
+      return null;
+    }
+  }
+
+  /* =========================================================================
+     LEITOR OFFLINE DE .XLSX EM STREAMING (ZERO BIBLIOTECAS EXTERNAS)
+     ========================================================================= */
+  function decodeXmlEntities(str) {
+    if (!str || str.indexOf('&') === -1) return str;
+    return str.replace(/&(#x[0-9a-fA-F]+|#\d+|amp|lt|gt|quot|apos);/g, (m, code) => {
+      if (code === 'amp') return '&';
+      if (code === 'lt') return '<';
+      if (code === 'gt') return '>';
+      if (code === 'quot') return '"';
+      if (code === 'apos') return "'";
+      if (code[0] === '#') {
+        const num = code[1] === 'x' || code[1] === 'X'
+          ? parseInt(code.slice(2), 16)
+          : parseInt(code.slice(1), 10);
+        return Number.isFinite(num) ? String.fromCodePoint(num) : m;
+      }
+      return m;
+    });
+  }
+
+  function colLettersToIndex(ref) {
+    let col = 0;
+    for (let i = 0; i < ref.length; i++) {
+      const c = ref.charCodeAt(i);
+      if (c >= 65 && c <= 90) col = col * 26 + (c - 64);
+      else if (c >= 97 && c <= 122) col = col * 26 + (c - 96);
+      else break;
+    }
+    return col;
+  }
+
+  async function readZipEntries(file) {
+    const tailLen = Math.min(65557, file.size);
+    const tailBuf = await file.slice(file.size - tailLen, file.size).arrayBuffer();
+    const tail = new DataView(tailBuf);
+
+    let eocdPos = -1;
+    for (let i = tailLen - 22; i >= 0; i--) {
+      if (tail.getUint32(i, true) === 0x06054b50) { eocdPos = i; break; }
+    }
+    if (eocdPos === -1) throw new Error('Arquivo inválido: não é um .xlsx (ZIP) válido.');
+
+    const totalEntries = tail.getUint16(eocdPos + 10, true);
+    const cdSize = tail.getUint32(eocdPos + 12, true);
+    const cdOffset = tail.getUint32(eocdPos + 16, true);
+    if (cdOffset === 0xFFFFFFFF || cdSize === 0xFFFFFFFF) {
+      throw new Error('Arquivos ZIP64 acima de 4GB não são suportados.');
+    }
+
+    const cdBuf = await file.slice(cdOffset, cdOffset + cdSize).arrayBuffer();
+    const cd = new DataView(cdBuf);
+    const dec = new TextDecoder('utf-8');
+    const entries = new Map();
+
+    let pos = 0;
+    for (let i = 0; i < totalEntries && pos < cdSize; i++) {
+      if (cd.getUint32(pos, true) !== 0x02014b50) break;
+      const method = cd.getUint16(pos + 10, true);
+      const compSize = cd.getUint32(pos + 20, true);
+      const uncompSize = cd.getUint32(pos + 24, true);
+      const nameLen = cd.getUint16(pos + 28, true);
+      const extraLen = cd.getUint16(pos + 30, true);
+      const commentLen = cd.getUint16(pos + 32, true);
+      const localOffset = cd.getUint32(pos + 42, true);
+      const name = dec.decode(new Uint8Array(cdBuf, pos + 46, nameLen));
+
+      entries.set(name, { name, method, compSize, uncompSize, localOffset });
+      pos += 46 + nameLen + extraLen + commentLen;
+    }
+    return entries;
+  }
+
+  async function openZipEntryStream(file, entry) {
+    const lhBuf = await file.slice(entry.localOffset, entry.localOffset + 30).arrayBuffer();
+    const lh = new DataView(lhBuf);
+    if (lh.getUint32(0, true) !== 0x04034b50) {
+      throw new Error('Cabeçalho ZIP corrompido para ' + entry.name);
+    }
+    const nameLen = lh.getUint16(26, true);
+    const extraLen = lh.getUint16(28, true);
+    const dataStart = entry.localOffset + 30 + nameLen + extraLen;
+    const slice = file.slice(dataStart, dataStart + entry.compSize);
+
+    if (entry.method === 0) return slice.stream();
+    if (entry.method === 8) {
+      if (typeof DecompressionStream === 'undefined') {
+        throw new Error('Seu navegador é muito antigo e não suporta DecompressionStream. Use Edge ou Chrome atualizado.');
+      }
+      return slice.stream().pipeThrough(new DecompressionStream('deflate-raw'));
+    }
+    throw new Error('Método de compressão ZIP não suportado: ' + entry.method);
+  }
+
+  async function readZipEntryText(file, entry) {
+    const stream = await openZipEntryStream(file, entry);
+    return await new Response(stream).text();
+  }
+
+  function parseSharedStrings(xmlText) {
+    const strings = [];
+    let pos = 0;
+    const len = xmlText.length;
+    while (pos < len) {
+      const siStart = xmlText.indexOf('<si', pos);
+      if (siStart === -1) break;
+      const siTagEnd = xmlText.indexOf('>', siStart);
+      if (siTagEnd === -1) break;
+      if (xmlText[siTagEnd - 1] === '/') {
+        strings.push('');
+        pos = siTagEnd + 1;
+        continue;
+      }
+      const siEnd = xmlText.indexOf('</si>', siTagEnd);
+      if (siEnd === -1) break;
+
+      const block = xmlText.slice(siTagEnd + 1, siEnd);
+      let acc = '';
+      let tPos = 0;
+      while (tPos < block.length) {
+        const ts = block.indexOf('<t', tPos);
+        if (ts === -1) break;
+        const nextChar = block[ts + 2];
+        if (nextChar !== '>' && nextChar !== ' ' && nextChar !== '/') { tPos = ts + 2; continue; }
+        const tTagEnd = block.indexOf('>', ts);
+        if (tTagEnd === -1) break;
+        if (block[tTagEnd - 1] === '/') { tPos = tTagEnd + 1; continue; }
+        const tEnd = block.indexOf('</t>', tTagEnd);
+        if (tEnd === -1) break;
+        acc += block.slice(tTagEnd + 1, tEnd);
+        tPos = tEnd + 4;
+      }
+      strings.push(decodeXmlEntities(acc));
+      pos = siEnd + 5;
+    }
+    return strings;
+  }
+
+  function parseWorkbookMap(wbXml, relsXml) {
+    const relMap = new Map();
+    const relRe = /<Relationship\b[^>]*>/g;
+    let m;
+    while ((m = relRe.exec(relsXml)) !== null) {
+      const tag = m[0];
+      const idM = /\bId="([^"]+)"/.exec(tag);
+      const tgtM = /\bTarget="([^"]+)"/.exec(tag);
+      if (idM && tgtM) {
+        let tgt = tgtM[1].replace(/^\/+/, '');
+        if (!tgt.startsWith('xl/')) tgt = 'xl/' + tgt;
+        relMap.set(idM[1], tgt);
+      }
+    }
+
+    const sheets = [];
+    const sheetRe = /<sheet\b[^>]*>/g;
+    while ((m = sheetRe.exec(wbXml)) !== null) {
+      const tag = m[0];
+      const nameM = /\bname="([^"]+)"/.exec(tag);
+      const ridM = /\br:id="([^"]+)"/.exec(tag);
+      if (nameM && ridM) {
+        sheets.push({
+          name: decodeXmlEntities(nameM[1]),
+          path: relMap.get(ridM[1]) || '',
+        });
+      }
+    }
+    return sheets;
+  }
+
+  function parseRowCells(rowInnerXml, sharedStrings) {
+    const cells = new Map();
+    let pos = 0;
+    const len = rowInnerXml.length;
+
+    while (pos < len) {
+      const cs = rowInnerXml.indexOf('<c ', pos);
+      if (cs === -1) break;
+      const cTagEnd = rowInnerXml.indexOf('>', cs);
+      if (cTagEnd === -1) break;
+      if (rowInnerXml[cTagEnd - 1] === '/') { pos = cTagEnd + 1; continue; }
+      const cEnd = rowInnerXml.indexOf('</c>', cTagEnd);
+      if (cEnd === -1) break;
+
+      const openTag = rowInnerXml.slice(cs, cTagEnd);
+      const rM = /\br="([A-Za-z]+)\d+"/.exec(openTag);
+      if (rM) {
+        const colIdx = colLettersToIndex(rM[1]);
+        const tM = /\bt="([^"]+)"/.exec(openTag);
+        const cType = tM ? tM[1] : '';
+        const inner = rowInnerXml.slice(cTagEnd + 1, cEnd);
+
+        let val = '';
+        if (cType === 'inlineStr') {
+          let tp = 0;
+          while (tp < inner.length) {
+            const ts = inner.indexOf('<t', tp);
+            if (ts === -1) break;
+            const te = inner.indexOf('>', ts);
+            if (te === -1) break;
+            if (inner[te - 1] === '/') { tp = te + 1; continue; }
+            const tc = inner.indexOf('</t>', te);
+            if (tc === -1) break;
+            val += inner.slice(te + 1, tc);
+            tp = tc + 4;
+          }
+          val = decodeXmlEntities(val);
+        } else {
+          const vs = inner.indexOf('<v>');
+          if (vs !== -1) {
+            const ve = inner.indexOf('</v>', vs + 3);
+            if (ve !== -1) {
+              const raw = inner.slice(vs + 3, ve);
+              if (cType === 's') {
+                const idx = parseInt(raw, 10);
+                val = (idx >= 0 && idx < sharedStrings.length) ? sharedStrings[idx] : '';
+              } else {
+                val = cType === 'str' ? decodeXmlEntities(raw) : raw;
+              }
+            }
+          }
+        }
+        if (val !== '') cells.set(colIdx, val);
+      }
+      pos = cEnd + 4;
+    }
+    return cells;
+  }
+
+  async function streamWorksheetRows(file, entry, sharedStrings, onRow, onProgress, fastRowCheck) {
+    const stream = await openZipEntryStream(file, entry);
+    const reader = stream.getReader();
+    const decoder = new TextDecoder('utf-8');
+    let buf = '';
+    let bytesRead = 0;
+    let rowsSeen = 0;
+    const totalBytes = Math.max(entry.uncompSize || 1, 1);
+
+    while (true) {
+      const { value, done } = await reader.read();
+      if (value) {
+        bytesRead += value.byteLength;
+        buf += decoder.decode(value, { stream: true });
+      } else if (done) {
+        buf += decoder.decode();
+      }
+
+      let cursor = 0;
+      while (true) {
+        const rowStart = buf.indexOf('<row ', cursor);
+        if (rowStart === -1) {
+          buf = done ? '' : buf.slice(Math.max(cursor, buf.length - 16));
+          break;
+        }
+        const tagEnd = buf.indexOf('>', rowStart);
+        if (tagEnd === -1) { buf = buf.slice(rowStart); break; }
+        if (buf[tagEnd - 1] === '/') { cursor = tagEnd + 1; continue; }
+        const rowEnd = buf.indexOf('</row>', tagEnd);
+        if (rowEnd === -1) { buf = buf.slice(rowStart); break; }
+
+        const openTag = buf.slice(rowStart, tagEnd);
+        const rnM = /\br="(\d+)"/.exec(openTag);
+        const rowNum = rnM ? parseInt(rnM[1], 10) : 0;
+        const inner = buf.slice(tagEnd + 1, rowEnd);
+        cursor = rowEnd + 6;
+        rowsSeen++;
+
+        if (!fastRowCheck || rowNum <= 5 || fastRowCheck(inner, rowNum)) {
+          const cells = parseRowCells(inner, sharedStrings);
+          if (cells.size > 0) onRow(rowNum, cells);
+        }
+
+        if (rowsSeen % 2500 === 0) {
+          if (onProgress) onProgress(Math.min(1, bytesRead / totalBytes), rowsSeen);
+          await yieldUI();
+        }
+      }
+
+      if (done) break;
+    }
+    if (onProgress) onProgress(1, rowsSeen);
+  }
+
+  /* =========================================================================
+     PIPELINE DE IMPORTAÇÃO DO ARQUIVO .XLSX
+     ========================================================================= */
+  function setProgress(pct, status, detail) {
+    document.getElementById('progressFill').style.width = Math.round(pct) + '%';
+    document.getElementById('progressPct').textContent = Math.round(pct) + '%';
+    if (status) document.getElementById('progressStatus').textContent = status;
+    if (detail !== undefined) document.getElementById('progressDetail').textContent = detail;
+  }
+
+  async function importXlsxFile(file) {
+    const modal = document.getElementById('progressModal');
+    modal.classList.add('visible');
+    setProgress(2, 'Lendo estrutura do arquivo Excel...', file.name);
+    await yieldUI();
+
+    const t0 = performance.now();
+    try {
+      const entries = await readZipEntries(file);
+      const wbEntry = entries.get('xl/workbook.xml');
+      const relsEntry = entries.get('xl/_rels/workbook.xml.rels');
+      if (!wbEntry || !relsEntry) throw new Error('Estrutura interna .xlsx não encontrada.');
+
+      const [wbXml, relsXml] = await Promise.all([
+        readZipEntryText(file, wbEntry),
+        readZipEntryText(file, relsEntry),
+      ]);
+      const sheets = parseWorkbookMap(wbXml, relsXml);
+      const findSheet = (targetName) => {
+        const want = normSearch(targetName);
+        return sheets.find(s => normSearch(s.name) === want);
+      };
+
+      const sheetTabela = findSheet('Tabela');
+      const sheetOrient = findSheet('Orientacoes') || findSheet('Orientações');
+      const sheetKhomp = findSheet('Khomp');
+      const sheetEnc = findSheet('Encerramentos');
+
+      if (!sheetTabela || !entries.has(sheetTabela.path)) {
+        throw new Error('Aba "Tabela" não encontrada nesta planilha.');
+      }
+
+      setProgress(10, 'Carregando textos da planilha (sharedStrings)...', 'Preparando dicionário');
+      await yieldUI();
+      let sharedStrings = [];
+      const ssEntry = entries.get('xl/sharedStrings.xml');
+      if (ssEntry) {
+        const ssXml = await readZipEntryText(file, ssEntry);
+        sharedStrings = parseSharedStrings(ssXml);
+      }
+
+      const peIdx = sharedStrings.findIndex(s => s.trim().toUpperCase() === 'PE');
+      const peTagToken = peIdx >= 0 ? `<v>${peIdx}</v>` : null;
+
+      let monthLabel = '';
+      if (sheetOrient && entries.has(sheetOrient.path)) {
+        setProgress(15, 'Lendo data de referência em Orientações...', '');
+        await streamWorksheetRows(file, entries.get(sheetOrient.path), sharedStrings, (rn, cells) => {
+          for (const v of cells.values()) {
+            const c = cleanText(v);
+            if (/tabela referente ao m[eê]s/i.test(c)) {
+              monthLabel = c.replace(/^tabela referente ao m[eê]s de\s*/i, '').trim();
+            }
+          }
+        });
+      }
+
+      setProgress(18, 'Lendo aba "Tabela" e filtrando Pernambuco (PE)...', '0 linhas lidas');
+      await yieldUI();
+
+      let hMap = null;
+      let headerRow = 0;
+      const productMap = new Map();
+
+      const fastCheckPE = (inner) => {
+        if (!hMap) return true;
+        if (peTagToken && inner.indexOf(peTagToken) === -1) return false;
+        return true;
+      };
+
+      await streamWorksheetRows(
+        file,
+        entries.get(sheetTabela.path),
+        sharedStrings,
+        (rn, cells) => {
+          if (!hMap) {
+            const vals = Array.from(cells.values()).map(v => normSearch(cleanText(v)));
+            if (vals.includes('tabela') && (vals.includes('codigo produto') || vals.includes('uf destino'))) {
+              hMap = new Map();
+              headerRow = rn;
+              for (const [colIdx, val] of cells.entries()) hMap.set(normSearch(cleanText(val)), colIdx);
+            }
+            return;
+          }
+          if (rn <= headerRow) return;
+
+          const get = (key) => { const ci = hMap.get(key); return ci ? (cells.get(ci) || '') : ''; };
+          if (cleanText(get('uf destino')).toUpperCase() !== 'PE') return;
+
+          const codigo = cleanText(get('codigo produto'));
+          if (!codigo) return;
+
+          const tabela = cleanText(get('tabela')) || 'Distribuição';
+          const resumo = cleanText(get('produto/resumo'));
+          const descricao = cleanText(get('descricao do produto'));
+          const segmento = cleanText(get('segmento'));
+          const familia = cleanText(get('familia'));
+          const bu = cleanText(get('bu'));
+          const ufOrigem = cleanText(get('uf origem')).toUpperCase();
+          const precoRef = normPrecoRef(get('preco referencia'));
+          const portfolio = normPortfolio(get('segm. portfolio'));
+          const obs = normObs(get('observacoes'));
+
+          const rec = {
+            id: 'p:' + codigo,
+            codigo,
+            tabela,
+            bu,
+            segmento,
+            familia,
+            resumo: resumo || descricao,
+            descricao: descricao || resumo,
+            ufOrigem,
+            ipi: parsePct(get('ipi')),
+            icms: parsePct(get('icms')),
+            pmp: parsePrice(get('pmp')),
+            pp: parsePrice(get('pp')),
+            psd: parsePrice(get('psd')),
+            pscf: parsePrice(get('pscf')),
+            qtdMultipla: cleanText(get('qtd. multipla')),
+            precoRef,
+            portfolio,
+            obs,
+            ncm: cleanText(get('ncm')),
+            ean: cleanText(get('ean')),
+            mvaPE: cleanText(get('pe')),
+            cstPE: cleanText(get('cst pe')),
+            _s: normSearch(`${codigo} ${resumo} ${descricao} ${segmento} ${familia}`),
+          };
+
+          const prev = productMap.get(codigo);
+          if (!prev) {
+            productMap.set(codigo, rec);
+          } else {
+            const score = (r) => (r.pp ? 1 : 0) + (r.psd ? 1 : 0) + (r.pscf ? 1 : 0);
+            if (score(rec) >= score(prev)) productMap.set(codigo, rec);
+          }
+        },
+        (ratio, rowsSeen) => {
+          setProgress(18 + ratio * 62, 'Lendo aba "Tabela" (filtrando PE)...', `${rowsSeen.toLocaleString('pt-BR')} linhas lidas · ${productMap.size.toLocaleString('pt-BR')} itens PE`);
+        },
+        fastCheckPE
+      );
+
+      const products = Array.from(productMap.values());
+
+      // Khomp
+      const khomp = [];
+      if (sheetKhomp && entries.has(sheetKhomp.path)) {
+        setProgress(83, 'Lendo aba "Khomp" (PE)...', '');
+        await yieldUI();
+        let kMap = null, kHeader = 0;
+        await streamWorksheetRows(file, entries.get(sheetKhomp.path), sharedStrings, (rn, cells) => {
+          if (!kMap) {
+            const vals = Array.from(cells.values()).map(v => normSearch(cleanText(v)));
+            if (vals.includes('uf destino') && vals.includes('codigo produto')) {
+              kMap = new Map();
+              kHeader = rn;
+              for (const [ci, v] of cells.entries()) kMap.set(normSearch(cleanText(v)), ci);
+            }
+            return;
+          }
+          if (rn <= kHeader) return;
+          const get = (k) => { const ci = kMap.get(k); return ci ? (cells.get(ci) || '') : ''; };
+          if (cleanText(get('uf destino')).toUpperCase() !== 'PE') return;
+
+          const codKhomp = cleanText(get('codigo produto'));
+          const codIntelbras = cleanText(get('codigo produto intelbras'));
+          const resumo = cleanText(get('produto/resumo'));
+          const descricao = cleanText(get('descricao do produto'));
+          const segmento = cleanText(get('segmento'));
+          const familia = cleanText(get('familia'));
+
+          khomp.push({
+            id: 'k:' + (codIntelbras || codKhomp) + ':' + khomp.length,
+            codigo: codIntelbras || codKhomp,
+            codigoIntelbras: codIntelbras,
+            codigoKhomp: codKhomp,
+            tabela: 'Khomp',
+            segmento,
+            familia,
+            resumo: resumo || descricao,
+            descricao: descricao || resumo,
+            ufOrigem: cleanText(get('uf origem')).toUpperCase(),
+            ipi: parsePct(get('ipi')),
+            icms: parsePct(get('icms')),
+            pmp: null,
+            pp: parsePrice(get('pp')),
+            psd: parsePrice(get('psd')),
+            pscf: parsePrice(get('pscf')),
+            qtdMultipla: cleanText(get('qtd. multipla')),
+            precoRef: normPrecoRef(get('preco referencia')),
+            obs: normObs(get('observacoes')),
+            ncm: cleanText(get('ncm')),
+            ean: cleanText(get('ean')),
+            _s: normSearch(`${codIntelbras} ${codKhomp} ${resumo} ${descricao} ${segmento}`),
+          });
+        });
+      }
+
+      // Encerramentos
+      const encerrados = [];
+      if (sheetEnc && entries.has(sheetEnc.path)) {
+        setProgress(89, 'Lendo aba "Encerramentos"...', '');
+        await yieldUI();
+        let eMap = null, eHeader = 0;
+        await streamWorksheetRows(file, entries.get(sheetEnc.path), sharedStrings, (rn, cells) => {
+          if (!eMap) {
+            const vals = Array.from(cells.values()).map(v => normSearch(cleanText(v)));
+            if (vals.includes('codigo produto') && (vals.includes('substituto direto') || vals.includes('data'))) {
+              eMap = new Map();
+              eHeader = rn;
+              for (const [ci, v] of cells.entries()) eMap.set(normSearch(cleanText(v)), ci);
+            }
+            return;
+          }
+          if (rn <= eHeader) return;
+          const get = (k) => { const ci = eMap.get(k); return ci ? (cells.get(ci) || '') : ''; };
+          const codigo = cleanText(get('codigo produto'));
+          if (!codigo) return;
+
+          const resumo = cleanText(get('produto/resumo'));
+          const descricao = cleanText(get('descricao do produto'));
+          const segmento = cleanText(get('segmento'));
+          const familia = cleanText(get('familia'));
+          const subDireto = cleanText(get('substituto direto'));
+          const indicacao = cleanText(get('indicacao'));
+          const troca = cleanText(get('subs. troca expressa'));
+          const dataRaw = cleanText(get('data'));
+          const dataNum = Number(dataRaw) || 0;
+
+          encerrados.push({
+            id: 'e:' + codigo + ':' + encerrados.length,
+            codigo,
+            bu: cleanText(get('bu')),
+            segmento,
+            familia,
+            resumo: resumo || descricao,
+            descricao: descricao || resumo,
+            ufOrigem: cleanText(get('uf origem')).toUpperCase(),
+            data: excelSerialToDate(dataRaw),
+            dataSort: dataNum,
+            subDireto: subDireto === '-' ? '' : subDireto,
+            indicacao: indicacao === '-' ? '' : indicacao,
+            troca: troca === '-' ? '' : troca,
+            _s: normSearch(`${codigo} ${resumo} ${descricao} ${subDireto} ${indicacao} ${segmento}`),
+          });
+        });
+      }
+
+      setProgress(96, 'Salvando no navegador (IndexedDB)...', `${products.length} PE · ${khomp.length} Khomp · ${encerrados.length} Encerrados`);
+      await yieldUI();
+
+      const payload = {
+        meta: {
+          fileName: file.name,
+          monthLabel: monthLabel || file.name.replace(/\.xlsx$/i, ''),
+          importedAt: new Date().toLocaleString('pt-BR'),
+          counts: { pe: products.length, khomp: khomp.length, encerrados: encerrados.length },
+        },
+        products,
+        khomp,
+        encerrados,
+      };
+
+      try {
+        await saveDatasetToDB(payload);
+      } catch (dbErr) {
+        console.warn('Falha ao salvar no IndexedDB:', dbErr);
+        showToast('Planilha carregada, mas o navegador bloqueou o salvamento local (IndexedDB).', 'err');
+      }
+
+      const elapsed = ((performance.now() - t0) / 1000).toFixed(1);
+      setProgress(100, 'Importação concluída!', `Concluído em ${elapsed}s`);
+      applyLoadedDataset(payload);
+      await new Promise(r => setTimeout(r, 250));
+      modal.classList.remove('visible');
+      showToast(`Tabela carregada em ${elapsed}s (${products.length.toLocaleString('pt-BR')} PE · ${khomp.length} Khomp · ${encerrados.length.toLocaleString('pt-BR')} Encerrados).`, 'ok');
+    } catch (err) {
+      console.error(err);
+      modal.classList.remove('visible');
+      showToast('Erro ao importar planilha: ' + (err.message || err), 'err');
+    }
+  }
+
+  function ensureRecordIds(payload) {
+    (payload.products || []).forEach((r, i) => { if (!r.id) r.id = 'p:' + r.codigo + ':' + i; });
+    (payload.khomp || []).forEach((r, i) => { if (!r.id) r.id = 'k:' + (r.codigo || i) + ':' + i; });
+    (payload.encerrados || []).forEach((r, i) => { if (!r.id) r.id = 'e:' + (r.codigo || i) + ':' + i; });
+  }
+
+  /* =========================================================================
+     MOTOR HÍBRIDO DE VINCULAÇÃO TÉCNICA (CATÁLOGO + EXTRAÇÃO AUTOMÁTICA)
+     ========================================================================= */
+  function extractBaseModel(text) {
+    if (!text) return '';
+    const m = /\b(i?MHDX|i?NVD)\s*(\d{4}(?:-[A-Z0-9]+)?)/i.exec(text);
+    return m ? (m[1].toUpperCase() + ' ' + m[2].toUpperCase()) : '';
+  }
+
+  function normSimNao(v) {
+    if (!v) return '';
+    const s = normSearch(String(v).trim());
+    if (s === 'sim' || s === 's' || s === '1') return 'Sim';
+    if (s === 'nao' || s === 'n' || s === '0') return 'Não';
+    return String(v).trim();
+  }
+
+  function normIrVal(v) {
+    if (!v) return '';
+    const s = String(v).trim();
+    if (s === '0' || s === '-' || /^sem ir$/i.test(s)) return 'Sem IR';
+    const m = /^(\d{2,4})\s*m?$/i.exec(s);
+    return m ? (m[1] + 'm') : s;
+  }
+
+  function irToFaixa(irExact) {
+    if (!irExact) return '';
+    if (/sem ir/i.test(irExact)) return 'Sem IR';
+    const m = /(\d+)/.exec(irExact);
+    if (!m) return irExact;
+    const n = parseInt(m[1], 10);
+    if (n <= 20) return 'Até 20m';
+    if (n <= 40) return '30m – 40m';
+    if (n <= 80) return '50m – 80m';
+    if (n <= 250) return '100m – 250m';
+    return '300m+';
+  }
+
+  function normResVal(v) {
+    if (!v) return '';
+    const s = String(v).trim().toUpperCase().replace(/\s+/g, '');
+    if (s === '8MP' || s === '4K' || s === '4K(8MP)' || s === '8MP(4K)') return '8MP (4K)';
+    if (s === '1080P' || s === 'FULLHD' || s === '2MP' || s === 'FULLHD(2MP)') return '2MP (Full HD)';
+    if (s === '720P' || s === '1MP' || s === 'HD' || s === 'HD(1MP)') return '1MP (HD)';
+    return v;
+  }
+
+  function buildIntelbrasDatasheetUrl(r) {
+    const q = (r.resumo || r.codigo || '').replace(/^(C[aâ]mera|Gravador|Switch|Nobreak|Controlador)\b[^A-Z0-9]*/i, '').trim() || r.codigo;
+    return 'https://www.intelbras.com/pt-br/busca?q=' + encodeURIComponent(q);
+  }
+
+  function buildRecorderModelIndex(products) {
+    const map = new Map();
+    for (const r of products) {
+      const cat = TECH_CATALOG[r.codigo];
+      if (cat && cat.sv) {
+        const bm = extractBaseModel(r.resumo + ' ' + r.descricao);
+        if (bm && !map.has(bm)) map.set(bm, cat);
+      }
+    }
+    return map;
+  }
+
+  function enrichProductTech(r, recModelIdx) {
+    const fam = normSearch(r.familia || '');
+    const seg = normSearch(r.segmento || '');
+    const raw = (r.resumo || '') + ' ' + (r.descricao || '');
+    const txt = normSearch(raw);
+    const cat = TECH_CATALOG[r.codigo] || null;
+
+    r.techCat = '';
+    r.tech = null;
+
+    // 1. CÂMERAS IP (incl. Speed Dome, Térmicas e Wi-Fi Profissional)
+    if (fam === 'cameras ip' || fam === 'speed domes' || fam === 'camera wi-fi profissional') {
+      if (/^(mesa controladora|case de alta temperatura|unidade de processamento)/i.test(txt)) return;
+      const t = {};
+
+      const mLin = /\b(VIPW|VIPC|VIPM|VIP|VPH|IM)\b/i.exec(raw);
+      t.linha = (cat && cat.lin) || (mLin ? mLin[1].toUpperCase() : '');
+
+      const mSer = /\b(?:VIPW|VIPC|VIPM|VIP|VPH)\s*(\d)\d{3,4}\b/i.exec(raw);
+      t.serie = (cat && cat.ser) || (mSer ? (mSer[1] + '000') : '');
+
+      if (cat && cat.cas) t.case = cat.cas === 'Bullet Multisensor' ? 'Multissensor' : cat.cas;
+      else if (/mini speed dome|mini sd/.test(txt)) t.case = 'Mini Speed Dome';
+      else if (/speed dome dual/.test(txt)) t.case = 'Speed Dome Dual';
+      else if (/speed dome|\bsd\b/.test(txt)) t.case = 'Speed Dome';
+      else if (/fisheye/.test(txt)) t.case = 'FishEye';
+      else if (/pinhole/.test(txt)) t.case = 'Pinhole';
+      else if (/multissensor|multisensor/.test(txt)) t.case = 'Multissensor';
+      else if (/dual lens/.test(txt)) t.case = 'Dual Lens';
+      else if (/panoramic|\bpan\b/.test(txt)) t.case = 'Panorâmica';
+      else if (/anti-?explos|\bae\b/.test(txt)) t.case = 'Anti-Explosão';
+      else if (/\bptz\b/.test(txt)) t.case = 'PTZ';
+      else if (/bullet/.test(txt) || /\bVIP\w*\s*\d{4}\s+B\b/.test(raw)) t.case = 'Bullet';
+      else if (/dome/.test(txt) || /\bVIP\w*\s*\d{4}\s+D\b/.test(raw)) t.case = 'Dome';
+      else if (/\bmini\b/.test(txt)) t.case = 'Mini';
+
+      const mRes = /(\d+)\s*mp\b/.exec(txt);
+      if (mRes) t.resolucao = normResVal(mRes[1] + 'MP');
+      else if (/4k/.test(txt)) t.resolucao = '8MP (4K)';
+      else if (/full hd|1080p/.test(txt)) t.resolucao = '2MP (Full HD)';
+      else if (cat && cat.res) t.resolucao = normResVal(cat.res);
+      else {
+        const mm = /\bVIP\w*\s*\d(2|3|4|5|8)\d{2}\b/.exec(raw);
+        if (mm) t.resolucao = normResVal(mm[1] + 'MP');
+      }
+
+      // Tipo de lente (padrão Hub)
+      if (/fisheye/.test(txt)) t.lente = 'Fisheye';
+      else if (/varifocal|motorizada|\bzoom optico\b|\b\d{4}\s+(?:d\s+)?z\b/i.test(txt)) t.lente = 'Varifocal / Motorizada';
+      else if (/dual lens|panoramic|multissensor/.test(txt)) t.lente = 'Dual / Panorâmica';
+      else if (/lente fixa/.test(txt) || t.case === 'Bullet' || t.case === 'Dome' || t.case === 'Pinhole') t.lente = 'Fixa';
+
+      // Zoom óptico (padrão Hub Speed Domes)
+      const mZoom = /zoom\s*(?:optico\s*)?(?:de\s*)?(\d{1,2})\s*x\b/.exec(txt);
+      if (mZoom) t.zoom = mZoom[1] + 'x';
+
+      // IR exato + Faixa IR (padrão Hub)
+      const mIr = /(?:ir|infravermelho|luz branca|led|alcance)\s*(?:de\s*|ate\s*)?(\d{2,4})\s*m\b/.exec(txt);
+      if (cat && cat.ir) t.ir = normIrVal(cat.ir);
+      else if (mIr) t.ir = mIr[1] + 'm';
+      else if (/sem ir/.test(txt)) t.ir = 'Sem IR';
+      else if (/termica|termografica/.test(txt)) t.ir = 'Sem IR / Térmica';
+      t.irFaixa = irToFaixa(t.ir);
+
+      const techs = [];
+      if (/super color/.test(txt) || /\bSC\b/.test(raw) || (cat && cat.fc === 'Super Color')) techs.push('Super Color');
+      if (/triple light/.test(txt) || /\bTL\b/.test(raw)) techs.push('Triple Light');
+      if (/full color\+|fc\+|full color inteligente|full color mais/.test(txt) || (cat && cat.fc === 'Full Color+')) techs.push('Full Color+');
+      else if (/full color/.test(txt) || /\bFC\b/.test(raw) || (cat && cat.fc === 'Sim')) techs.push('Full Color');
+      if (/starlight|starligth/.test(txt) || (cat && cat.sl === '1')) techs.push('Starlight');
+      if (/termica|termografica/.test(txt) || /\b(TM|T IA|T FT)\b/.test(raw) || (cat && cat.tm === '1')) techs.push('Térmica');
+      if (/\blpr\b/.test(txt) || (cat && cat.lpr === '1')) techs.push('LPR');
+      t.tecnologia = techs.length > 0 ? techs : ['IR Padrão'];
+
+      // Recursos (padrão Hub)
+      const recs = [];
+      if (/\bpoe\b/.test(txt)) recs.push('PoE');
+      if (/wi-?fi/.test(txt) || fam.includes('wi-fi') || t.linha === 'VIPW') recs.push('Wi-Fi');
+      if (/\b4g\b/.test(txt)) recs.push('4G');
+      if (/audio|microfone|bidirecional/.test(txt)) recs.push('Áudio');
+      if (/alarme|sirene/.test(txt)) recs.push('Alarme');
+      if (/\bik10\b/.test(txt)) recs.push('IK10');
+      if (/\bip67\b|\bip66\b/.test(txt)) recs.push('IP66/IP67');
+      if (/\biax\b/.test(txt)) recs.push('IAX');
+      if (/\blpr\b|placa/.test(txt) || (cat && cat.lpr === '1')) recs.push('Leitura de placas');
+      if (/termografica|\btm\b|temperatura/.test(txt)) recs.push('Medição de temperatura');
+      if (recs.length > 0) t.recursos = recs;
+
+      // Inteligências de Vídeo / IVS (padrão Hub)
+      const ivs = [];
+      if (/linha e cerca|linha virtual|cerca virtual|perimetral/.test(txt)) ivs.push('Linha / Cerca Virtual');
+      if (/reconhecimento facial/.test(txt)) ivs.push('Reconhecimento Facial');
+      else if (/deteccao facial|deteccao de face/.test(txt)) ivs.push('Detecção Facial');
+      if (/autotracking/.test(txt)) ivs.push('Autotracking');
+      if (/contagem de pessoas/.test(txt)) ivs.push('Contagem de Pessoas');
+      if (/mapa de calor/.test(txt)) ivs.push('Mapa de Calor');
+      if (/abandonado|retirada de objeto/.test(txt)) ivs.push('Objeto Abandonado');
+      if (/fogo|fumaca/.test(txt)) ivs.push('Fogo / Fumaça');
+      if (/pessoas e veiculos|deteccao de pessoas/.test(txt)) ivs.push('Pessoas / Veículos');
+      if (ivs.length > 0) t.ivs = ivs;
+
+      r.techCat = 'Câmeras IP';
+      r.tech = t;
+    }
+
+    // 2. CÂMERAS ANALÓGICAS
+    else if (fam === 'cameras analogicas') {
+      const t = {};
+      const mLin = /\b(VHD|VHL|VHC|VHM)\b/i.exec(raw);
+      t.linha = (cat && cat.lin) || (mLin ? mLin[1].toUpperCase() : '');
+
+      const mSer = /\b(?:VHD|VHL|VHC)\s*(\d)\d{3}\b/i.exec(raw);
+      t.serie = (cat && cat.ser) || (mSer ? (mSer[1] + '000') : '');
+
+      if (cat && cat.cas) t.case = cat.cas;
+      else if (/mini speed dome|mini sd/.test(txt)) t.case = 'Mini Speed Dome';
+      else if (/speed dome|\bsd\b/.test(txt)) t.case = 'Speed Dome';
+      else if (/bullet/.test(txt) || /\b\d{4}\s+B\b/.test(raw)) t.case = 'Bullet';
+      else if (/dome/.test(txt) || /\b\d{4}\s+D\b/.test(raw)) t.case = 'Dome';
+      else if (/\bmini\b/.test(txt)) t.case = 'Mini';
+
+      if (/4k|8\s*mp/.test(txt)) t.resolucao = '8MP (4K)';
+      else if (/5\s*mp/.test(txt)) t.resolucao = '5MP';
+      else if (/4\s*mp/.test(txt)) t.resolucao = '4MP';
+      else if (/full hd|1080p|2\s*mp/.test(txt)) t.resolucao = '2MP (Full HD)';
+      else if (/720p|1\s*mp|\bhd\b/.test(txt)) t.resolucao = '1MP (HD)';
+      else if (cat && cat.res) t.resolucao = normResVal(cat.res);
+
+      const mIr = /(\d{2,3})\s*m\s*(?:ir|led|full color|alcance)|(?:ir|led|alcance)\s*(?:de\s*)?(\d{2,3})\s*m/.exec(txt);
+      if (cat && cat.ir) t.ir = normIrVal(cat.ir);
+      else if (mIr) t.ir = (mIr[1] || mIr[2]) + 'm';
+      t.irFaixa = irToFaixa(t.ir);
+
+      const techs = [];
+      if (/super color/.test(txt) || (cat && cat.fc === 'Super Color')) techs.push('Super Color');
+      if (/full color\+|full color mais|fc\+/.test(txt) || (cat && cat.fc === 'Full Color+')) techs.push('Full Color+');
+      else if (/full color/.test(txt) || (cat && cat.fc === 'Sim')) techs.push('Full Color');
+      if (/starlight|startlight/.test(txt) || (cat && cat.sl === '1')) techs.push('Starlight');
+      t.tecnologia = techs.length > 0 ? techs : ['IR Padrão'];
+
+      t.audio = (/audio|microfone/.test(txt)) ? 'Sim' : 'Não';
+
+      r.techCat = 'Câmeras Analógicas';
+      r.tech = t;
+    }
+
+    // 3. GRAVADORES (NVR / DVR)
+    else if (fam === 'nvr' || fam === 'dvr') {
+      if (!/\b(imhdx|mhdx|invd|nvd|mvd|gravador|dvr|nvr)\b/i.test(raw)) return;
+      if (/multi-box|modulo expansor|storage de video|storage video|modulo ia/.test(txt)) return;
+      const t = {};
+      const bm = extractBaseModel(raw);
+      const baseCat = cat || (bm ? recModelIdx.get(bm) : null);
+
+      t.tipo = fam === 'nvr' ? 'NVR (IP)' : 'DVR (Multi-HD)';
+      const mLin = /\b(iMHDX|MHDX|iNVD|NVD|MVD)\b/i.exec(raw);
+      t.linha = mLin ? mLin[1] : ((baseCat && baseCat.lin) || '');
+      if (/^imhdx$/i.test(t.linha)) t.linha = 'iMHDX';
+      else if (/^invd$/i.test(t.linha)) t.linha = 'iNVD';
+      else t.linha = t.linha.toUpperCase();
+
+      const mSer = /\b(?:iMHDX|MHDX|iNVD|NVD|MVD)\s*(\d)\d{3}\b/i.exec(raw);
+      t.serie = mSer ? (mSer[1] + '000') : ((baseCat && baseCat.ser) || '');
+
+      const mCh = /\b(4|8|16|32|64|128)\s*canais\b/.exec(txt);
+      const mModCh = /\b(?:iMHDX|MHDX|iNVD|NVD)\s*\d{2}(04|08|16|32|64)\b/i.exec(raw);
+      if (mCh) t.canais = mCh[1] + ' canais';
+      else if (mModCh) t.canais = parseInt(mModCh[1], 10) + ' canais';
+      else if (baseCat && baseCat.ch) {
+        const n = parseInt(baseCat.ch, 10);
+        t.canais = Number.isFinite(n) ? (n + ' canais') : baseCat.ch;
+      }
+
+      // Resolução máxima e baias de HD (padrão Hub)
+      if (/16\s*mp|12\s*mp/.test(txt)) t.resMax = '12MP / 16MP';
+      else if (/\b4k\b|8\s*mp/.test(txt)) t.resMax = 'Até 4K (8MP)';
+      else if (/5\s*m\s*lite|5\s*mp/.test(txt)) t.resMax = 'Até 5MP';
+      else if (/1080p|full hd/.test(txt)) t.resMax = 'Até 1080p';
+
+      const mBay = /ate\s*0?(\d{1,2})\s*hds?\b/.exec(txt);
+      if (mBay) {
+        const b = parseInt(mBay[1], 10);
+        t.baiasHd = b >= 8 ? '8 HDs+' : (b === 1 ? '1 HD' : `${b} HDs`);
+      }
+
+      if (/\bpoe\b/.test(txt) || /\bNVD\s*\d{4}-P\b/i.test(raw)) t.poe = 'Sim';
+      else if (baseCat && baseCat.poe && baseCat.poe !== 'Não' && baseCat.poe !== '0') t.poe = 'Sim';
+      else t.poe = 'Não';
+
+      const mHd = /(?:c\/|com)\s*hd\s*(\d+\s*tb)/.exec(txt);
+      t.hd = mHd ? mHd[1].toUpperCase().replace(/\s+/g, '') : 'Sem HD';
+
+      t.ia = (/\b(iMHDX|iNVD)\b/.test(raw) || /inteligente|facial|linha e cerca/.test(txt)) ? 'Sim' : 'Não';
+
+      if (baseCat && baseCat.sv) t.saidas = baseCat.sv;
+
+      r.techCat = 'Gravadores';
+      r.tech = t;
+    }
+
+    // 4. SWITCHES (com normalização rigorosa Sim/Não e PoE!)
+    else if (fam === 'switches gerenciaveis' || fam === 'switches nao gerenciaveis') {
+      if (!txt.includes('switch') && !/\b(sf|sg|s\d{4}|si\d{4})\b/.test(txt)) return;
+      if (/roteador|injetor|fonte |modulo |transceiver|cabo /.test(txt)) return;
+      const t = {};
+
+      t.gerenciavel = normSimNao((cat && cat.ger) || (fam === 'switches gerenciaveis' ? 'Sim' : 'Não'));
+
+      if (cat && cat.vel) t.velocidade = cat.vel;
+      else if (/10g|10000/.test(txt)) t.velocidade = '10G / SFP+';
+      else if (/giga/.test(txt) || /\bSG\b|\b\d+PG\b|\bS\d{4}G\b/i.test(raw)) t.velocidade = 'Gigabit';
+      else if (/fast/.test(txt) || /\bSF\b|\bS\d{4}F\b/i.test(raw)) t.velocidade = 'Fast (10/100)';
+      else if (cat && cat.cap) {
+        t.velocidade = /multigiga/i.test(cat.cap) ? '10G / SFP+' : (/giga|1000/i.test(cat.cap) ? 'Gigabit' : 'Fast (10/100)');
+      }
+
+      if (cat && cat.por) t.portas = cat.por;
+      else {
+        const mP = /\b(5|6|8|9|10|16|18|20|24|26|28|48|52)\s*(?:p\b|pg\b|portas)/.exec(txt);
+        const mModP = /\bS[GF]\s*(5|8|9|10|16|24|48)\d{2}\b/i.exec(raw);
+        if (mP) t.portas = mP[1] + 'P';
+        else if (mModP) t.portas = mModP[1] + 'P';
+      }
+
+      if (cat && cat.poe === 'PoE+ / Hi-PoE') t.poe = 'PoE+ / Hi-PoE';
+      else if (/hi-?poe|poe\+|poe max/.test(txt)) t.poe = 'PoE+ / Hi-PoE';
+      else if (/\bpoe\b/.test(txt) || /-(?:HP|LP|P)\b/.test(raw) || (cat && cat.poe === 'PoE')) t.poe = 'PoE';
+      else t.poe = 'Não';
+
+      const mL = /\b(L2\s*\+|L2|L3)\b/i.exec(raw);
+      if (cat && cat.lay) t.layer = cat.lay.replace(/\s+/g, '').toUpperCase();
+      else if (mL) t.layer = mL[1].replace(/\s+/g, '').toUpperCase();
+      else if (t.gerenciavel === 'Não') t.layer = 'Não Gerenciável';
+
+      r.techCat = 'Switches';
+      r.tech = t;
+    }
+
+    // 5. NOBREAKS (alinhado ao Hub: Linha, Topologia, Forma de Onda, Fases, Potência, Tensão)
+    else if (fam === 'nobreak baixa potencia' || fam === 'nobreak media e alta potencia') {
+      if (/^(MB |CBM |PGR |PCS |GB |CB |CBO )/i.test(r.resumo || '') || /bateria|modulo de bateria|placa |trilho|chave /.test(txt)) return;
+      const t = {};
+
+      const mNbLin = /\b(ATTIV|DNB|SNB|SNBS|GNB|XNB)\b/i.exec(raw);
+      if (mNbLin) t.linha = mNbLin[1].toUpperCase().replace('SNBS', 'SNB');
+
+      if (cat && cat.pot) t.potencia = cat.pot;
+      else {
+        const mPot = /(\d+(?:[.,]\d+)?)\s*(kva|va)\b/.exec(txt);
+        if (mPot) t.potencia = mPot[1].replace(',', '.') + (mPot[2] === 'kva' ? 'kVA' : 'VA');
+      }
+
+      if (cat && cat.top) t.topologia = cat.top;
+      else if (/online/.test(txt) || /\b(DNB|UPS)\b/.test(raw)) t.topologia = 'Online (Dupla Conv.)';
+      else if (/seno/.test(txt)) t.topologia = 'Senoidal';
+      else if (/xnb|attiv|snbs|gnb/.test(txt)) t.topologia = 'Interativo';
+
+      // Forma de onda e Fases (padrão Hub)
+      if (t.topologia === 'Online (Dupla Conv.)' || t.topologia === 'Senoidal' || /seno/.test(txt)) t.onda = 'Senoidal';
+      else t.onda = 'Semissenoidal';
+
+      t.fases = (/trifasic|\b3ph\b|\b3f\b/.test(txt)) ? 'Trifásico' : 'Monofásico';
+
+      if (cat && cat.fmt) t.formato = cat.fmt;
+      else if (/rack\/torre|\brt\b/.test(txt)) t.formato = 'Rack/Torre';
+      else if (/torre|\btw\b/.test(txt)) t.formato = 'Torre';
+      else if (/rack/.test(txt)) t.formato = 'Rack';
+      else t.formato = 'Compacto/Torre';
+
+      if (cat && cat.ten) t.tensao = cat.ten;
+      else if (/bivolt|-bi\b|\bbi\+/.test(txt)) t.tensao = 'Bivolt';
+      else if (/380v/.test(txt)) t.tensao = '380V';
+      else if (/220v/.test(txt)) t.tensao = '220V';
+      else if (/120v|115v/.test(txt)) t.tensao = '120V';
+
+      r.techCat = 'Nobreaks';
+      r.tech = t;
+    }
+
+    // 6. CONTROLADORES FACIAIS (padrão Hub Soluções)
+    else if (fam === 'controladores faciais') {
+      const t = {};
+      if (cat && cat.usr) t.usuarios = cat.usr;
+      if (cat && cat.dsp) t.display = cat.dsp;
+      if (cat && cat.amb) t.ambiente = cat.amb;
+      if (cat && Array.isArray(cat.rec)) t.recursos = cat.rec;
+      else {
+        const recs = ['Facial'];
+        if (/\bmf\b/.test(txt)) recs.push('Cartão RFID');
+        if (/\bw\b|wi-?fi/.test(txt)) recs.push('Wi-Fi');
+        if (/palma/.test(txt)) recs.push('Leitura da palma');
+        if (/\bpoe\b/.test(txt)) recs.push('PoE');
+        t.recursos = recs;
+      }
+      r.techCat = 'Faciais';
+      r.tech = t;
+    }
+
+    // 7. CENTRAIS DE ALARME (padrão Hub Soluções — apenas centrais AMT / ANM)
+    else if (seg === 'alarmes' && fam === 'centrais de alarme contra intrusao') {
+      if (!/\b(AMT|ANM)\s*\d{3,4}/i.test(raw) || /teclado|receptor|modulo|expansor|bateria|sensor|sirene|comunicador|cabo/.test(txt)) return;
+      const t = {};
+      if (cat && cat.zcf) t.zonasFio = cat.zcf;
+      if (cat && cat.zsf) t.zonasSemFio = cat.zsf;
+      if (cat && cat.prt) t.particoes = cat.prt;
+      if (cat && Array.isArray(cat.rec)) t.recursos = cat.rec;
+      else {
+        const recs = [];
+        if (/\bAMT\b/i.test(raw)) recs.push('Monitorada');
+        if (/smart|8000|net/.test(txt)) recs.push('Sem fio');
+        if (recs.length > 0) t.recursos = recs;
+      }
+      r.techCat = 'Centrais de Alarme';
+      r.tech = t;
+    }
+
+    // 8. ELETRIFICADORES (padrão Hub Soluções — apenas ELC / XEL, exclui hastes/acessórios)
+    else if (seg === 'alarmes' && fam === 'cercas eletricas') {
+      if (!/\b(ELC|XEL)\s*\d{4}/i.test(raw)) return;
+      const t = {};
+      if (cat && cat.ten) t.tensao = cat.ten;
+      if (cat && cat.en) t.energia = cat.en;
+      if (cat && cat.per) t.perimetro = cat.per;
+      if (cat && Array.isArray(cat.rec)) t.recursos = cat.rec;
+      else if (/wifi|wi-fi|net/.test(txt)) t.recursos = ['Conexão em nuvem'];
+      r.techCat = 'Eletrificadores';
+      r.tech = t;
+    }
+
+    // Adiciona termos técnicos ao índice de busca livre
+    if (r.tech) {
+      const flat = [];
+      for (const v of Object.values(r.tech)) {
+        if (Array.isArray(v)) flat.push(...v);
+        else if (v) flat.push(v);
+      }
+      r._s = normSearch(`${r.codigo} ${r.resumo} ${r.descricao} ${r.segmento} ${r.familia} ${r.techCat} ${flat.join(' ')}`);
+    }
+  }
+
+  function enrichAllProductsTech(products) {
+    const recModelIdx = buildRecorderModelIndex(products);
+    for (let i = 0; i < products.length; i++) {
+      enrichProductTech(products[i], recModelIdx);
+    }
+  }
+
+  function applyLoadedDataset(payload) {
+    ensureRecordIds(payload);
+    state.meta = payload.meta;
+    state.products = payload.products || [];
+    state.khomp = payload.khomp || [];
+    state.encerrados = payload.encerrados || [];
+    enrichAllProductsTech(state.products);
+    state.expandedIds.clear();
+    state.page = 1;
+    resetFilters(false);
+    updateMetaHeader();
+    renderAll();
+  }
+
+  function updateMetaHeader() {
+    const el = document.getElementById('metaInfo');
+    if (!state.meta) { el.textContent = 'Nenhuma tabela carregada'; return; }
+    el.textContent = `${state.meta.monthLabel} · ${state.meta.importedAt}`;
+    el.title = `Arquivo: ${state.meta.fileName}`;
+  }
+
+  /* =========================================================================
+     FILTRAGEM, BUSCA GLOBAL, "OCULTAR SEM PREÇO" E ORDENAÇÃO
+     ========================================================================= */
+  function getBaseRecordsForTab(tabKey) {
+    if (tabKey === 'Todos') return state.products;
+    if (tabKey === 'Khomp') return state.khomp;
+    if (tabKey === 'Encerrados') return state.encerrados;
+    return state.products.filter(r => r.tabela === tabKey);
+  }
+
+  function hasUsablePrice(rec, tabKey) {
+    if (tabKey === 'Encerrados') return true;
+    if (tabKey === 'Khomp') return Boolean((rec.psd && rec.psd > 0) || (rec.pscf && rec.pscf > 0));
+    return Boolean((rec.pp && rec.pp > 0) || (rec.psd && rec.psd > 0));
+  }
+
+  function matchesSearch(rec, qNorm) {
+    if (!qNorm) return true;
+    const tokens = qNorm.split(/\s+/).filter(Boolean);
+    for (let i = 0; i < tokens.length; i++) {
+      if (rec._s.indexOf(tokens[i]) === -1) return false;
+    }
+    return true;
+  }
+
+  function matchesSidebarFilters(rec, tabKey) {
+    const f = state.filters;
+    if (state.hideNoPrice && !hasUsablePrice(rec, tabKey)) return false;
+
+    // Filtros técnicos (Linha Técnica + Características)
+    if (state.techCat && tabKey !== 'Khomp' && tabKey !== 'Encerrados') {
+      if (rec.techCat !== state.techCat || !rec.tech) return false;
+      for (const [tk, set] of Object.entries(state.techFilters)) {
+        if (!set || set.size === 0) continue;
+        const val = rec.tech[tk];
+        if (Array.isArray(val)) {
+          let any = false;
+          for (const item of val) { if (set.has(item)) { any = true; break; } }
+          if (!any) return false;
+        } else {
+          if (!set.has(val || '')) return false;
+        }
+      }
+    }
+
+    if (tabKey !== 'Encerrados' && f.precoRef.size > 0 && !f.precoRef.has(rec.precoRef || '')) return false;
+    if (f.segmento && rec.segmento !== f.segmento) return false;
+    if (f.familia && rec.familia !== f.familia) return false;
+    if (tabKey !== 'Khomp' && f.bu.size > 0 && !f.bu.has(rec.bu || '')) return false;
+    if (tabKey !== 'Khomp' && tabKey !== 'Encerrados' && f.portfolio.size > 0 && !f.portfolio.has(rec.portfolio || '')) return false;
+    if (f.ufOrigem.size > 0 && !f.ufOrigem.has(rec.ufOrigem || '')) return false;
+    return true;
+  }
+
+  function getFilteredRecords() {
+    const effectiveTab = (state.globalSearch && state.searchNorm && state.currentTab !== 'Encerrados' && state.currentTab !== 'Khomp')
+      ? 'Todos'
+      : state.currentTab;
+    const list = getBaseRecordsForTab(effectiveTab);
+
+    const q = state.searchNorm;
+    const out = [];
+    for (let i = 0; i < list.length; i++) {
+      const r = list[i];
+      if (!matchesSearch(r, q)) continue;
+      if (!matchesSidebarFilters(r, state.currentTab)) continue;
+      out.push(r);
+    }
+
+    if (state.sortCol) {
+      const col = state.sortCol;
+      const dir = state.sortDir;
+      const numericCols = new Set(['pp', 'psd', 'pscf', 'pmp', 'dataSort']);
+      const isNum = numericCols.has(col);
+
+      out.sort((a, b) => {
+        const av = a[col];
+        const bv = b[col];
+        const aEmpty = av === null || av === undefined || av === '';
+        const bEmpty = bv === null || bv === undefined || bv === '';
+        if (aEmpty && bEmpty) return 0;
+        if (aEmpty) return 1;
+        if (bEmpty) return -1;
+        if (isNum) return (Number(av) - Number(bv)) * dir;
+        return String(av).localeCompare(String(bv), 'pt-BR', { numeric: true, sensitivity: 'base' }) * dir;
+      });
+    }
+    return out;
+  }
+
+  function countTechFilters() {
+    let n = state.techCat ? 1 : 0;
+    for (const set of Object.values(state.techFilters)) {
+      if (set && set.size > 0) n += set.size;
+    }
+    return n;
+  }
+
+  function countActiveFilters() {
+    const f = state.filters;
+    return f.precoRef.size + (f.segmento ? 1 : 0) + (f.familia ? 1 : 0) + f.bu.size + f.portfolio.size + f.ufOrigem.size;
+  }
+
+  function resetFilters(rerender = true) {
+    state.techCat = '';
+    state.techFilters = {};
+    state.filters.precoRef.clear();
+    state.filters.segmento = '';
+    state.filters.familia = '';
+    state.filters.bu.clear();
+    state.filters.portfolio.clear();
+    state.filters.ufOrigem.clear();
+    state.page = 1;
+    if (rerender) renderAll();
+  }
+
+  /* =========================================================================
+     RENDERIZAÇÃO DAS REGRAS COMERCIAIS (PREÇO REFERÊNCIA)
+     ========================================================================= */
+  function renderPrecoRefCell(r, isKhomp) {
+    const ref = r.precoRef || '';
+    if (ref === 'PP') {
+      const ppPlus = calcPPPlusCent(r.pp);
+      const ppPlusStr = fmtBRL(ppPlus);
+      if (ppPlusStr) {
+        return `<div class="ref-box">
+          <button type="button" class="ref-pill ref-pp" data-copy-val="${esc(ppPlusStr)}" data-copy-label="PP + R$ 0,01 (${esc(ppPlusStr)})" title="Regra PP: clique para copiar PP + R$ 0,01">
+            <span>PP +0,01</span>
+            <span class="calc-val">${esc(ppPlusStr)}</span>
+          </button>
+        </div>`;
+      }
+      return `<div class="ref-box"><span class="ref-pill ref-pp">PP · Sob consulta</span></div>`;
+    }
+
+    if (ref === 'PMP') {
+      const pmpStr = fmtBRL(r.pmp);
+      return `<div class="ref-box">
+        <button type="button" class="ref-pill ref-pmp" data-copy-val="${esc(pmpStr || '')}" data-copy-label="PMP (${esc(pmpStr || '—')})" title="Preço Referência PMP: pode trabalhar com PP · Clique para copiar o valor PMP">
+          <span>PMP</span>
+          ${pmpStr ? `<span class="pmp-val">${esc(pmpStr)}</span>` : ''}
+        </button>
+        <span class="ref-hint-pp" title="Item liberado para trabalhar com o preço PP">Usar PP</span>
+      </div>`;
+    }
+
+    if (ref === 'S/Controle de Venda') {
+      const hint = isKhomp ? 'Livre / PSD' : 'PP ou PSD';
+      return `<div class="ref-box">
+        <span class="ref-pill ref-sc" title="Sem controle de venda: pode trabalhar com PP ou PSD">S/ Controle</span>
+        <span class="ref-hint-sc">${hint}</span>
+      </div>`;
+    }
+
+    if (ref === 'PSD') {
+      return `<div class="ref-box"><span class="ref-pill ref-psd">PSD</span></div>`;
+    }
+
+    return `<div class="ref-box"><span class="ref-pill ref-psd">${esc(ref || '—')}</span></div>`;
+  }
+
+  function renderDetailRow(r, colSpan, tabKey) {
+    const isEnc = tabKey === 'Encerrados';
+    const isKhomp = tabKey === 'Khomp';
+    const ppStr = fmtBRL(r.pp);
+    const psdStr = fmtBRL(r.psd);
+    const pscfStr = fmtBRL(r.pscf);
+    const pmpStr = fmtBRL(r.pmp);
+    const ppPlusStr = r.precoRef === 'PP' ? fmtBRL(calcPPPlusCent(r.pp)) : null;
+
+    const copyButtons = [];
+    copyButtons.push(`<button type="button" class="detail-copy-btn" data-copy-mode="basic" data-rec-id="${esc(r.id)}">&#128203; Copiar Código + Produto</button>`);
+    if (!isEnc) {
+      if (psdStr) {
+        copyButtons.push(`<button type="button" class="detail-copy-btn psd-btn" data-copy-mode="revenda" data-rec-id="${esc(r.id)}">&#128172; Copiar p/ Revenda (PSD ${esc(psdStr)})</button>`);
+      }
+      if (pscfStr) {
+        copyButtons.push(`<button type="button" class="detail-copy-btn pscf-btn" data-copy-mode="cf" data-rec-id="${esc(r.id)}">&#128172; Copiar p/ Consumidor (PSCF ${esc(pscfStr)})</button>`);
+      }
+      if (ppPlusStr) {
+        copyButtons.push(`<button type="button" class="detail-copy-btn pp-btn" data-copy-mode="ppplus" data-rec-id="${esc(r.id)}">&#9889; Copiar PP + 0,01 (${esc(ppPlusStr)})</button>`);
+      } else if (r.precoRef === 'PMP' && ppStr) {
+        copyButtons.push(`<button type="button" class="detail-copy-btn pp-btn" data-copy-mode="pp" data-rec-id="${esc(r.id)}">&#9889; Copiar PP (${esc(ppStr)})</button>`);
+      }
+    }
+    copyButtons.push(`<a class="detail-copy-btn" href="${esc(buildIntelbrasDatasheetUrl(r))}" target="_blank" rel="noopener noreferrer" style="text-decoration:none">&#128196; Buscar Datasheet Intelbras</a>`);
+
+    const metaItems = [];
+    if (r.segmento) metaItems.push(`<span><strong>Segmento:</strong>${esc(r.segmento)}</span>`);
+    if (r.familia) metaItems.push(`<span><strong>Família:</strong>${esc(r.familia)}</span>`);
+    if (r.tabela && !isEnc) metaItems.push(`<span><strong>Tabela:</strong>${esc(r.tabela)}</span>`);
+    if (r.ufOrigem) metaItems.push(`<span><strong>Origem:</strong>${esc(r.ufOrigem)}</span>`);
+    if (r.qtdMultipla && r.qtdMultipla !== '1') metaItems.push(`<span><strong>Qtd. Múltipla:</strong>${esc(r.qtdMultipla)}</span>`);
+    if (pmpStr && !isEnc) metaItems.push(`<span><strong>PMP:</strong>${esc(pmpStr)}</span>`);
+    if (isKhomp && r.codigoKhomp) metaItems.push(`<span><strong>Cód. Khomp:</strong>${esc(r.codigoKhomp)}</span>`);
+
+    const fiscalHtml = (!isEnc && (r.ncm || r.ipi !== null || r.icms !== null || r.mvaPE || r.ean))
+      ? `<details class="fiscal-details">
+          <summary>Ver dados fiscais / logísticos (NCM, IPI, ICMS, MVA PE, EAN)</summary>
+          <div class="fiscal-grid">
+            <span>NCM: ${esc(r.ncm || '—')}</span>
+            <span>IPI: ${esc(fmtPct(r.ipi))}</span>
+            <span>ICMS: ${esc(fmtPct(r.icms))}</span>
+            ${r.mvaPE !== undefined ? `<span>MVA PE: ${esc(r.mvaPE || '—')}</span>` : ''}
+            ${r.cstPE !== undefined ? `<span>CST PE: ${esc(r.cstPE || '—')}</span>` : ''}
+            <span>EAN: ${esc(r.ean || '—')}</span>
+            <span>Qtd. Múlt.: ${esc(r.qtdMultipla || '1')}</span>
+          </div>
+        </details>`
+      : '';
+
+    const techBadgesHtml = (r.tech && r.techCat && TECH_SCHEMAS[r.techCat])
+      ? `<div class="detail-tech-strip">${TECH_SCHEMAS[r.techCat].fields.map(f => {
+          const val = (f.key === 'irFaixa' && r.tech.ir) ? r.tech.ir : r.tech[f.key];
+          const str = Array.isArray(val) ? val.join(', ') : val;
+          if (!str) return '';
+          return `<span class="detail-tech-badge"><strong>${esc(f.label)}:</strong>${esc(str)}</span>`;
+        }).filter(Boolean).join('')}</div>`
+      : '';
+
+    return `<tr class="detail-row">
+      <td colspan="${colSpan}">
+        <div class="detail-wrap">
+          <div class="detail-desc-box">
+            <div class="detail-desc-label">Descrição Completa</div>
+            <div>${esc(r.descricao || r.resumo)}</div>
+          </div>
+          ${techBadgesHtml}
+          ${r.obs ? `<div><span class="obs-banner">&#9888; Obs.: ${esc(r.obs)}</span></div>` : ''}
+          <div class="detail-toolbar">${copyButtons.join('')}</div>
+          <div class="detail-meta-strip">${metaItems.join('')}</div>
+          ${fiscalHtml}
+        </div>
+      </td>
+    </tr>`;
+  }
+
+  function renderTabs() {
+    const el = document.getElementById('segTabs');
+    if (!state.meta) { el.innerHTML = ''; return; }
+
+    const q = state.searchNorm;
+    const showHits = Boolean(q || state.hideNoPrice);
+
+    el.innerHTML = TAB_ORDER.map(t => {
+      const base = getBaseRecordsForTab(t.key);
+      let count = base.length;
+      if (showHits) {
+        count = 0;
+        for (let i = 0; i < base.length; i++) {
+          const r = base[i];
+          if (q && !matchesSearch(r, q)) continue;
+          if (state.hideNoPrice && !hasUsablePrice(r, t.key)) continue;
+          count++;
+        }
+      }
+      const isActive = state.currentTab === t.key;
+      const hasHit = Boolean(q) && count > 0 && !isActive;
+
+      return `<button type="button" class="seg-tab${isActive ? ' active' : ''}${hasHit ? ' has-global-hit' : ''}"
+        data-tab="${esc(t.key)}"
+        style="--tab-color:${t.color};--tab-bg:${t.bg}">
+        <span class="seg-dot" style="background:${t.color}"></span>
+        <span>${esc(t.label)}</span>
+        <span class="seg-count">${count.toLocaleString('pt-BR')}</span>
+      </button>`;
+    }).join('');
+  }
+
+  function renderFilterSidebar() {
+    const panel = document.getElementById('filterPanel');
+    const container = document.getElementById('filterGroups');
+    const toggleBtn = document.getElementById('toggleFilterBtn');
+    const badge = document.getElementById('filterActiveCount');
+    const techBtn = document.getElementById('toggleTechBtn');
+    const techBadge = document.getElementById('techActiveCount');
+    const hideBtn = document.getElementById('hideNoPriceBtn');
+
+    const supportsTech = state.currentTab !== 'Encerrados' && state.currentTab !== 'Khomp';
+    hideBtn.style.display = state.currentTab === 'Encerrados' ? 'none' : 'inline-flex';
+    hideBtn.classList.toggle('active-ok', state.hideNoPrice);
+    techBtn.style.display = supportsTech ? 'inline-flex' : 'none';
+
+    const techCnt = supportsTech ? countTechFilters() : 0;
+    techBadge.textContent = techCnt > 0 ? `(${techCnt})` : '';
+    techBtn.classList.toggle('has-active', techCnt > 0);
+
+    const activeCnt = countActiveFilters();
+    badge.textContent = activeCnt > 0 ? `(${activeCnt})` : '';
+    toggleBtn.classList.toggle('has-active', activeCnt > 0);
+    panel.classList.toggle('collapsed', !state.sidebarOpen || !state.meta);
+
+    if (!state.meta) { container.innerHTML = ''; return; }
+
+    const base = getBaseRecordsForTab(state.currentTab);
+    const uniqSorted = (list, getter) => {
+      const s = new Set();
+      for (const r of list) {
+        const v = getter(r);
+        if (Array.isArray(v)) { for (const x of v) if (x) s.add(x); }
+        else if (v) s.add(v);
+      }
+      return Array.from(s).sort((a, b) => a.localeCompare(b, 'pt-BR', { numeric: true, sensitivity: 'base' }));
+    };
+
+    const parts = [];
+
+    // 1. SEÇÃO DE FILTROS TÉCNICOS (5 LINHAS + CARACTERÍSTICAS CONTEXTUAIS)
+    if (supportsTech) {
+      const catCounts = {};
+      for (const c of TECH_CAT_ORDER) catCounts[c] = 0;
+      for (const r of base) {
+        if (r.techCat && catCounts[r.techCat] !== undefined) catCounts[r.techCat]++;
+      }
+      const availCats = TECH_CAT_ORDER.filter(c => catCounts[c] > 0);
+      if (availCats.length > 0) {
+        parts.push(`<div class="tech-section">
+          <div class="tech-section-title">
+            <span>&#9889; Linha Técnica</span>
+            ${state.techCat ? '<button type="button" class="link-btn" data-tech-cat="" style="font-size:10.5px">Todas</button>' : ''}
+          </div>
+          <div class="tech-line-grid">
+            ${availCats.map(c => {
+              const active = state.techCat === c;
+              return `<button type="button" class="tech-line-btn${active ? ' active' : ''}" data-tech-cat="${esc(active ? '' : c)}">
+                <span>${TECH_SCHEMAS[c].icon} ${esc(c)}</span>
+                <span class="tech-line-cnt">${catCounts[c]}</span>
+              </button>`;
+            }).join('')}
+          </div>
+        </div>`);
+
+        if (state.techCat && TECH_SCHEMAS[state.techCat]) {
+          const techItems = base.filter(r => r.techCat === state.techCat && r.tech);
+          const IR_ORDER = ['Sem IR', 'Até 20m', '30m – 40m', '50m – 80m', '100m – 250m', '300m+'];
+          const potToVA = (s) => {
+            const m = /(\d+(?:\.\d+)?)\s*(kva|va)/i.exec(s);
+            if (!m) return 9999999;
+            return parseFloat(m[1]) * (m[2].toLowerCase() === 'kva' ? 1000 : 1);
+          };
+          for (const field of TECH_SCHEMAS[state.techCat].fields) {
+            let vals = uniqSorted(techItems, r => r.tech[field.key]);
+            if (vals.length === 0) continue;
+            if (field.key === 'irFaixa') {
+              vals.sort((a, b) => (IR_ORDER.indexOf(a) + 1 || 99) - (IR_ORDER.indexOf(b) + 1 || 99));
+            } else if (field.key === 'potencia') {
+              vals.sort((a, b) => potToVA(a) - potToVA(b));
+            }
+            const activeSet = state.techFilters[field.key] || new Set();
+            parts.push(`<div class="filter-group">
+              <div class="filter-group-label">${esc(field.label)} <span>${vals.length}</span></div>
+              <div class="chips">${vals.map(v =>
+                `<button type="button" class="chip tech-chip${activeSet.has(v) ? ' active' : ''}" data-tech-key="${esc(field.key)}" data-tech-val="${esc(v)}">${esc(v)}</button>`
+              ).join('')}</div>
+            </div>`);
+          }
+        }
+      }
+    }
+
+    // 2. FILTROS GERAIS DA TABELA
+    const segs = uniqSorted(base, r => r.segmento);
+    const fams = uniqSorted(base, r => (!state.filters.segmento || r.segmento === state.filters.segmento) ? r.familia : '');
+    const refs = state.currentTab === 'Encerrados' ? [] : uniqSorted(base, r => r.precoRef);
+    const bus = state.currentTab === 'Khomp' ? [] : uniqSorted(base, r => r.bu);
+    const ports = (state.currentTab === 'Khomp' || state.currentTab === 'Encerrados') ? [] : uniqSorted(base, r => r.portfolio);
+    const origs = uniqSorted(base, r => r.ufOrigem);
+
+    if (refs.length > 0) {
+      parts.push(`<div class="filter-group">
+        <div class="filter-group-label">Preço Referência</div>
+        <div class="chips">${refs.map(v =>
+          `<button type="button" class="chip${state.filters.precoRef.has(v) ? ' active' : ''}" data-filter-key="precoRef" data-filter-val="${esc(v)}">${esc(v)}</button>`
+        ).join('')}</div>
+      </div>`);
+    }
+
+    if (!state.techCat && segs.length > 1) {
+      parts.push(`<div class="filter-group">
+        <div class="filter-group-label">Segmento <span>${segs.length}</span></div>
+        <select class="filter-select" data-select-filter="segmento">
+          <option value="">Todos os segmentos</option>
+          ${segs.map(v => `<option value="${esc(v)}"${state.filters.segmento === v ? ' selected' : ''}>${esc(v)}</option>`).join('')}
+        </select>
+      </div>`);
+    }
+
+    if (!state.techCat && fams.length > 1) {
+      parts.push(`<div class="filter-group">
+        <div class="filter-group-label">Família <span>${fams.length}</span></div>
+        <select class="filter-select" data-select-filter="familia">
+          <option value="">Todas as famílias</option>
+          ${fams.map(v => `<option value="${esc(v)}"${state.filters.familia === v ? ' selected' : ''}>${esc(v)}</option>`).join('')}
+        </select>
+      </div>`);
+    }
+
+    if (origs.length > 1) {
+      parts.push(`<div class="filter-group">
+        <div class="filter-group-label">UF Origem</div>
+        <div class="chips">${origs.map(v =>
+          `<button type="button" class="chip${state.filters.ufOrigem.has(v) ? ' active' : ''}" data-filter-key="ufOrigem" data-filter-val="${esc(v)}">${esc(v)}</button>`
+        ).join('')}</div>
+      </div>`);
+    }
+
+    if (ports.length > 1) {
+      parts.push(`<div class="filter-group">
+        <div class="filter-group-label">Portfólio</div>
+        <div class="chips">${ports.map(v =>
+          `<button type="button" class="chip${state.filters.portfolio.has(v) ? ' active' : ''}" data-filter-key="portfolio" data-filter-val="${esc(v)}">${esc(v)}</button>`
+        ).join('')}</div>
+      </div>`);
+    }
+
+    if (bus.length > 1) {
+      parts.push(`<div class="filter-group">
+        <div class="filter-group-label">Unidade (BU)</div>
+        <div class="chips">${bus.map(v =>
+          `<button type="button" class="chip${state.filters.bu.has(v) ? ' active' : ''}" data-filter-key="bu" data-filter-val="${esc(v)}">${esc(v)}</button>`
+        ).join('')}</div>
+      </div>`);
+    }
+
+    container.innerHTML = parts.length > 0
+      ? parts.join('')
+      : '<div style="font-size:12px;color:var(--text-dim);font-style:italic">Nenhum filtro adicional disponível nesta aba.</div>';
+  }
+
+  function renderActivePills() {
+    const bar = document.getElementById('activeBar');
+    const pills = [];
+    const f = state.filters;
+    if (state.hideNoPrice && state.currentTab !== 'Encerrados') {
+      pills.push({ label: 'Ocultar sem preço', key: 'hideNoPrice', val: '' });
+    }
+    if (state.techCat) {
+      pills.push({ label: `Linha: ${state.techCat}`, key: 'techCat', val: '' });
+      const schema = TECH_SCHEMAS[state.techCat];
+      const lblMap = {};
+      if (schema) for (const fd of schema.fields) lblMap[fd.key] = fd.label;
+      for (const [tk, set] of Object.entries(state.techFilters)) {
+        if (!set) continue;
+        for (const v of set) pills.push({ label: `${lblMap[tk] || tk}: ${v}`, key: 'tech:' + tk, val: v });
+      }
+    }
+    for (const v of f.precoRef) pills.push({ label: `Ref: ${v}`, key: 'precoRef', val: v });
+    if (f.segmento) pills.push({ label: `Segmento: ${f.segmento}`, key: 'segmento', val: '' });
+    if (f.familia) pills.push({ label: `Família: ${f.familia}`, key: 'familia', val: '' });
+    for (const v of f.ufOrigem) pills.push({ label: `Origem: ${v}`, key: 'ufOrigem', val: v });
+    for (const v of f.portfolio) pills.push({ label: `Portfólio: ${v}`, key: 'portfolio', val: v });
+    for (const v of f.bu) pills.push({ label: `BU: ${v}`, key: 'bu', val: v });
+
+    if (pills.length === 0) {
+      bar.classList.remove('visible');
+      bar.innerHTML = '';
+      return;
+    }
+    bar.classList.add('visible');
+    bar.innerHTML = `<span style="color:var(--text-dim)">Filtros ativos:</span>` +
+      pills.map(p => `<span class="active-pill">${esc(p.label)} <button type="button" data-remove-key="${esc(p.key)}" data-remove-val="${esc(p.val)}" title="Remover">&times;</button></span>`).join('') +
+      `<button type="button" class="link-btn" id="activeBarClear">Limpar tudo</button>`;
+  }
+
+  function getColumnsForCurrentTab() {
+    if (state.currentTab === 'Encerrados') {
+      return [
+        { key: 'codigo', label: 'Código' },
+        { key: 'resumo', label: 'Produto (clique p/ ver completo)' },
+        { key: 'dataSort', label: 'Data' },
+        { key: 'subDireto', label: 'Substituto Direto' },
+        { key: 'indicacao', label: 'Indicação' },
+        { key: 'troca', label: 'Troca Expressa' },
+      ];
+    }
+    if (state.currentTab === 'Khomp') {
+      return [
+        { key: 'codigoIntelbras', label: 'Cód. Intelbras' },
+        { key: 'codigoKhomp', label: 'Cód. Khomp' },
+        { key: 'resumo', label: 'Produto (clique p/ ver completo)' },
+        { key: 'psd', label: 'PSD', num: true, cls: 'col-psd' },
+        { key: 'pscf', label: 'PSCF', num: true, cls: 'col-pscf' },
+        { key: 'precoRef', label: 'Preço Referência' },
+        { key: '_act', label: '', noSort: true },
+      ];
+    }
+    const cols = [
+      { key: 'codigo', label: 'Código' },
+      { key: 'resumo', label: 'Produto (clique p/ ver completo)' },
+      { key: 'pp', label: 'PP', num: true, cls: 'col-pp' },
+      { key: 'psd', label: 'PSD', num: true, cls: 'col-psd' },
+      { key: 'pscf', label: 'PSCF', num: true, cls: 'col-pscf' },
+      { key: 'precoRef', label: 'Preço Referência / Regra' },
+      { key: '_act', label: '', noSort: true },
+    ];
+    return cols;
+  }
+
+  function renderSubCell(val) {
+    if (!val) return `<td class="td-sub"><span style="color:var(--text-dim)">—</span></td>`;
+    const code = extractLeadingCode(val);
+    return `<td class="td-sub has-val" title="${esc(val)}">
+      <div class="td-sub-inner">
+        <span class="td-sub-text">${esc(val)}</span>
+        ${code ? `<button type="button" class="jump-sub-btn" data-jump-code="${esc(code)}" title="Ver preço do substituto ${esc(code)} na tabela">Ver ${esc(code)}</button>` : ''}
+      </div>
+    </td>`;
+  }
+
+  function renderTable() {
+    const tableEl = document.getElementById('dataTable');
+    const welcomeEl = document.getElementById('welcomeState');
+    const noResEl = document.getElementById('noResultsState');
+    const pagerEl = document.getElementById('pagerBar');
+    const countNum = document.getElementById('countNum');
+
+    if (!state.meta) {
+      tableEl.style.display = 'none';
+      pagerEl.style.display = 'none';
+      noResEl.classList.remove('visible');
+      welcomeEl.classList.add('visible');
+      countNum.textContent = '0';
+      return;
+    }
+
+    welcomeEl.classList.remove('visible');
+    const records = getFilteredRecords();
+    const total = records.length;
+    countNum.textContent = total.toLocaleString('pt-BR');
+
+    if (total === 0) {
+      tableEl.style.display = 'none';
+      pagerEl.style.display = 'none';
+      noResEl.classList.add('visible');
+      return;
+    }
+
+    noResEl.classList.remove('visible');
+    tableEl.style.display = 'table';
+
+    const totalPages = Math.max(1, Math.ceil(total / state.pageSize));
+    if (state.page > totalPages) state.page = totalPages;
+    const startIdx = (state.page - 1) * state.pageSize;
+    const endIdx = Math.min(total, startIdx + state.pageSize);
+    const slice = records.slice(startIdx, endIdx);
+
+    state.renderedById.clear();
+    const cols = getColumnsForCurrentTab();
+    const isKhomp = state.currentTab === 'Khomp';
+
+    document.getElementById('tableHead').innerHTML = `<tr>${cols.map(c => {
+      if (c.noSort) return `<th class="no-sort"></th>`;
+      const isSorted = state.sortCol === c.key;
+      const icon = isSorted ? (state.sortDir > 0 ? '&#9650;' : '&#9660;') : '&#8597;';
+      return `<th class="${c.num ? 'num ' : ''}${c.cls ? c.cls + ' ' : ''}${isSorted ? 'sorted' : ''}" data-sort="${esc(c.key)}">${esc(c.label)}<span class="sort-icon">${icon}</span></th>`;
+    }).join('')}</tr>`;
+
+    const rowsHtml = [];
+    for (let i = 0; i < slice.length; i++) {
+      const r = slice[i];
+      state.renderedById.set(r.id, r);
+      const isExpanded = state.expandedIds.has(r.id);
+      const descDiffers = r.descricao && normSearch(r.descricao) !== normSearch(r.resumo);
+      const isPmpRef = r.precoRef === 'PMP';
+
+      const cellsHtml = cols.map(c => {
+        if (c.key === 'codigo' || c.key === 'codigoIntelbras' || c.key === 'codigoKhomp') {
+          const val = r[c.key] || '';
+          if (!val) return `<td class="td-code"><span style="color:var(--text-dim)">—</span></td>`;
+          return `<td class="td-code"><button type="button" class="copy-code-btn" data-copy-val="${esc(val)}" data-copy-label="Código ${esc(val)}" title="Clique para copiar o código">${esc(val)}<span class="mini-ic">&#128203;</span></button></td>`;
+        }
+        if (c.key === 'resumo') {
+          const tabBadge = (state.currentTab === 'Todos' && r.tabela && r.tabela !== 'Distribuição')
+            ? `<span class="td-tab-tag" style="font-size:10px;padding:1px 5px">${esc(r.tabela)}</span>`
+            : '';
+          let miniTechHtml = '';
+          if (state.techCat && r.tech && TECH_SCHEMAS[r.techCat]) {
+            const highlights = [];
+            const t = r.tech;
+            if (r.techCat === 'Câmeras IP' || r.techCat === 'Câmeras Analógicas') {
+              if (t.resolucao) highlights.push(t.resolucao);
+              if (t.case) highlights.push(t.case);
+              if (t.ir) highlights.push(t.ir);
+              if (t.zoom) highlights.push('Zoom ' + t.zoom);
+              if (Array.isArray(t.tecnologia)) highlights.push(...t.tecnologia.filter(x => x !== 'IR Padrão'));
+              if (Array.isArray(t.recursos)) {
+                for (const rc of t.recursos) if (['Wi-Fi', '4G', 'PoE', 'IAX'].includes(rc)) highlights.push(rc);
+              }
+            } else if (r.techCat === 'Gravadores') {
+              if (t.tipo) highlights.push(t.tipo.split(' ')[0]);
+              if (t.canais) highlights.push(t.canais);
+              if (t.resMax) highlights.push(t.resMax);
+              if (t.baiasHd) highlights.push(t.baiasHd);
+              if (t.poe === 'Sim') highlights.push('PoE');
+              if (t.hd && t.hd !== 'Sem HD') highlights.push('HD ' + t.hd);
+              if (t.ia === 'Sim') highlights.push('IA');
+            } else if (r.techCat === 'Switches') {
+              if (t.portas) highlights.push(t.portas);
+              if (t.velocidade) highlights.push(t.velocidade);
+              if (t.poe && t.poe !== 'Não') highlights.push(t.poe);
+              if (t.layer) highlights.push(t.layer);
+            } else if (r.techCat === 'Nobreaks') {
+              if (t.potencia) highlights.push(t.potencia);
+              if (t.onda) highlights.push(t.onda);
+              if (t.fases === 'Trifásico') highlights.push('Trifásico');
+              if (t.tensao) highlights.push(t.tensao);
+              if (t.topologia) highlights.push(t.topologia);
+            } else if (r.techCat === 'Faciais') {
+              if (t.usuarios) highlights.push(t.usuarios + ' usuários');
+              if (t.display) highlights.push('Tela ' + t.display);
+              if (t.ambiente) highlights.push(t.ambiente);
+              if (Array.isArray(t.recursos)) highlights.push(...t.recursos.filter(x => x !== 'Facial'));
+            } else if (r.techCat === 'Centrais de Alarme') {
+              if (t.zonasFio) highlights.push(t.zonasFio);
+              if (t.zonasSemFio) highlights.push(t.zonasSemFio);
+              if (t.particoes) highlights.push(t.particoes);
+              if (Array.isArray(t.recursos)) highlights.push(...t.recursos);
+            } else if (r.techCat === 'Eletrificadores') {
+              if (t.tensao) highlights.push(t.tensao);
+              if (t.energia) highlights.push(t.energia);
+              if (t.perimetro) highlights.push(t.perimetro);
+              if (Array.isArray(t.recursos)) highlights.push(...t.recursos);
+            }
+            if (highlights.length > 0) {
+              miniTechHtml = `<div class="tech-tags-row">${highlights.slice(0, 6).map(h => `<span class="tech-mini-tag">${esc(h)}</span>`).join('')}</div>`;
+            }
+          }
+          return `<td class="td-prod" data-toggle-detail="${esc(r.id)}" title="Clique para ver a descrição completa e opções de cópia">
+            <div class="prod-resumo">
+              <span class="expand-caret">&#9662;</span>
+              <span class="prod-resumo-text">${esc(r.resumo)}</span>
+              ${tabBadge}
+            </div>
+            ${miniTechHtml || (descDiffers ? `<div class="prod-desc-sub">${esc(r.descricao)}</div>` : '')}
+          </td>`;
+        }
+        if (c.key === 'pp' || c.key === 'psd' || c.key === 'pscf') {
+          const f = fmtBRL(r[c.key]);
+          if (!f) return `<td class="td-price"><span class="price-empty">—</span></td>`;
+          const ppHl = (c.key === 'pp' && isPmpRef) ? ' pp-highlight' : '';
+          const title = c.key === 'pp' && isPmpRef
+            ? 'Ref. PMP: pode trabalhar com PP · Clique para copiar'
+            : `Clique para copiar ${c.label}: ${f}`;
+          return `<td class="td-price"><button type="button" class="price-btn ${c.key}${ppHl}" data-copy-val="${esc(f)}" data-copy-label="${c.label} ${esc(f)}" title="${esc(title)}">${esc(f)}</button></td>`;
+        }
+        if (c.key === 'precoRef') {
+          return `<td class="td-ref">${renderPrecoRefCell(r, isKhomp)}</td>`;
+        }
+        if (c.key === '_act') {
+          return `<td class="td-actions">
+            <button type="button" class="icon-action" data-copy-mode="basic" data-rec-id="${esc(r.id)}" title="Copiar Código - Resumo">&#128203;</button>
+          </td>`;
+        }
+        if (c.key === 'dataSort') {
+          return `<td style="white-space:nowrap;font-family:var(--font-mono);font-size:11.5px;color:var(--text-sec)">${esc(r.data || '—')}</td>`;
+        }
+        if (c.key === 'subDireto' || c.key === 'indicacao' || c.key === 'troca') {
+          return renderSubCell(r[c.key]);
+        }
+        return `<td>${esc(r[c.key] || '—')}</td>`;
+      }).join('');
+
+      rowsHtml.push(`<tr class="data-row${isExpanded ? ' expanded' : ''}">${cellsHtml}</tr>`);
+      if (isExpanded) {
+        rowsHtml.push(renderDetailRow(r, cols.length, state.currentTab));
+      }
+    }
+
+    document.getElementById('tableBody').innerHTML = rowsHtml.join('');
+
+    pagerEl.style.display = 'flex';
+    document.getElementById('pagerInfo').textContent =
+      `Mostrando ${(startIdx + 1).toLocaleString('pt-BR')}–${endIdx.toLocaleString('pt-BR')} de ${total.toLocaleString('pt-BR')} itens`;
+    document.getElementById('pageNumLabel').textContent = `${state.page} / ${totalPages}`;
+    document.getElementById('prevPageBtn').disabled = state.page <= 1;
+    document.getElementById('nextPageBtn').disabled = state.page >= totalPages;
+  }
+
+  function renderAll() {
+    renderTabs();
+    renderFilterSidebar();
+    renderActivePills();
+    renderTable();
+  }
+
+  /* =========================================================================
+     EVENTOS (100% EVENT DELEGATION — ZERO ONCLICK INLINE)
+     ========================================================================= */
+  const searchInput = document.getElementById('searchInput');
+  const searchClear = document.getElementById('searchClear');
+  let searchTimer = null;
+
+  searchInput.addEventListener('input', () => {
+    const val = searchInput.value;
+    searchClear.classList.toggle('visible', val.length > 0);
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => {
+      state.searchRaw = val.trim();
+      state.searchNorm = normSearch(state.searchRaw);
+      state.page = 1;
+      renderTabs();
+      renderTable();
+    }, 180);
+  });
+
+  searchClear.addEventListener('click', () => {
+    searchInput.value = '';
+    searchClear.classList.remove('visible');
+    state.searchRaw = '';
+    state.searchNorm = '';
+    state.page = 1;
+    renderTabs();
+    renderTable();
+    searchInput.focus();
+  });
+
+  document.getElementById('globalSearchBtn').addEventListener('click', (e) => {
+    state.globalSearch = !state.globalSearch;
+    e.currentTarget.classList.toggle('active', state.globalSearch);
+    state.page = 1;
+    renderTable();
+  });
+
+  document.getElementById('hideNoPriceBtn').addEventListener('click', () => {
+    state.hideNoPrice = !state.hideNoPrice;
+    state.page = 1;
+    renderAll();
+  });
+
+  document.getElementById('segTabs').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-tab]');
+    if (!btn) return;
+    const nextTab = btn.getAttribute('data-tab');
+    if (nextTab === state.currentTab) return;
+    state.currentTab = nextTab;
+    state.sortCol = null;
+    state.sortDir = 1;
+    state.page = 1;
+    state.expandedIds.clear();
+    resetFilters(false);
+    renderAll();
+    document.getElementById('tableArea').scrollTop = 0;
+  });
+
+  document.getElementById('tableHead').addEventListener('click', (e) => {
+    const th = e.target.closest('th[data-sort]');
+    if (!th) return;
+    const col = th.getAttribute('data-sort');
+    if (state.sortCol === col) state.sortDir = -state.sortDir;
+    else { state.sortCol = col; state.sortDir = 1; }
+    state.page = 1;
+    renderTable();
+  });
+
+  // Event delegation no corpo da tabela (cópia 1-clique, expandir detalhe, pular para substituto)
+  document.getElementById('tableBody').addEventListener('click', (e) => {
+    const jumpBtn = e.target.closest('[data-jump-code]');
+    if (jumpBtn) {
+      const code = jumpBtn.getAttribute('data-jump-code');
+      state.currentTab = 'Todos';
+      state.searchRaw = code;
+      state.searchNorm = normSearch(code);
+      searchInput.value = code;
+      searchClear.classList.add('visible');
+      state.page = 1;
+      state.expandedIds.clear();
+      resetFilters(false);
+      renderAll();
+      showToast(`Buscando substituto ${code} na tabela PE`, 'ok');
+      return;
+    }
+
+    const copyValBtn = e.target.closest('[data-copy-val]');
+    if (copyValBtn) {
+      const val = copyValBtn.getAttribute('data-copy-val');
+      const label = copyValBtn.getAttribute('data-copy-label') || val;
+      if (val) copyToClipboard(val, label);
+      return;
+    }
+
+    const copyModeBtn = e.target.closest('[data-copy-mode]');
+    if (copyModeBtn) {
+      const mode = copyModeBtn.getAttribute('data-copy-mode');
+      const id = copyModeBtn.getAttribute('data-rec-id');
+      const r = state.renderedById.get(id);
+      if (!r) return;
+      if (mode === 'basic') {
+        copyToClipboard(`${r.codigo} - ${r.resumo}`, `${r.codigo} - ${r.resumo}`);
+      } else if (mode === 'revenda') {
+        const p = fmtBRL(r.psd);
+        copyToClipboard(`${r.codigo} - ${r.resumo}\nValor Revenda (PSD): ${p}`, `Revenda ${r.codigo} (${p})`);
+      } else if (mode === 'cf') {
+        const p = fmtBRL(r.pscf);
+        copyToClipboard(`${r.codigo} - ${r.resumo}\nValor Sugerido: ${p}`, `Consumidor ${r.codigo} (${p})`);
+      } else if (mode === 'ppplus') {
+        const p = fmtBRL(calcPPPlusCent(r.pp));
+        copyToClipboard(`${r.codigo} - ${r.resumo}\nValor: ${p}`, `PP + 0,01 ${r.codigo} (${p})`);
+      } else if (mode === 'pp') {
+        const p = fmtBRL(r.pp);
+        copyToClipboard(`${r.codigo} - ${r.resumo}\nValor: ${p}`, `PP ${r.codigo} (${p})`);
+      }
+      return;
+    }
+
+    const toggleCell = e.target.closest('[data-toggle-detail]');
+    if (toggleCell) {
+      const id = toggleCell.getAttribute('data-toggle-detail');
+      if (state.expandedIds.has(id)) state.expandedIds.delete(id);
+      else state.expandedIds.add(id);
+      renderTable();
+    }
+  });
+
+  document.getElementById('filterGroups').addEventListener('click', (e) => {
+    const catBtn = e.target.closest('[data-tech-cat]');
+    if (catBtn) {
+      state.techCat = catBtn.getAttribute('data-tech-cat') || '';
+      state.techFilters = {};
+      state.filters.segmento = '';
+      state.filters.familia = '';
+      state.page = 1;
+      renderFilterSidebar();
+      renderActivePills();
+      renderTable();
+      document.getElementById('tableArea').scrollTop = 0;
+      return;
+    }
+
+    const techChip = e.target.closest('[data-tech-key]');
+    if (techChip) {
+      const tk = techChip.getAttribute('data-tech-key');
+      const tv = techChip.getAttribute('data-tech-val');
+      if (!state.techFilters[tk]) state.techFilters[tk] = new Set();
+      if (state.techFilters[tk].has(tv)) state.techFilters[tk].delete(tv);
+      else state.techFilters[tk].add(tv);
+      if (state.techFilters[tk].size === 0) delete state.techFilters[tk];
+      state.page = 1;
+      renderFilterSidebar();
+      renderActivePills();
+      renderTable();
+      return;
+    }
+
+    const chip = e.target.closest('[data-filter-key]');
+    if (!chip) return;
+    const key = chip.getAttribute('data-filter-key');
+    const val = chip.getAttribute('data-filter-val');
+    const set = state.filters[key];
+    if (set instanceof Set) {
+      if (set.has(val)) set.delete(val);
+      else set.add(val);
+      state.page = 1;
+      renderFilterSidebar();
+      renderActivePills();
+      renderTable();
+    }
+  });
+
+  document.getElementById('filterGroups').addEventListener('change', (e) => {
+    const sel = e.target.closest('[data-select-filter]');
+    if (!sel) return;
+    const key = sel.getAttribute('data-select-filter');
+    state.filters[key] = sel.value;
+    if (key === 'segmento') state.filters.familia = '';
+    state.page = 1;
+    renderFilterSidebar();
+    renderActivePills();
+    renderTable();
+  });
+
+  document.getElementById('activeBar').addEventListener('click', (e) => {
+    if (e.target.id === 'activeBarClear') {
+      state.hideNoPrice = false;
+      resetFilters(true);
+      return;
+    }
+    const rm = e.target.closest('[data-remove-key]');
+    if (!rm) return;
+    const key = rm.getAttribute('data-remove-key');
+    const val = rm.getAttribute('data-remove-val');
+    if (key === 'hideNoPrice') {
+      state.hideNoPrice = false;
+      state.page = 1;
+      renderAll();
+      return;
+    }
+    if (key === 'techCat') {
+      state.techCat = '';
+      state.techFilters = {};
+      state.page = 1;
+      renderFilterSidebar();
+      renderActivePills();
+      renderTable();
+      return;
+    }
+    if (key && key.startsWith('tech:')) {
+      const tk = key.slice(5);
+      if (state.techFilters[tk]) {
+        state.techFilters[tk].delete(val);
+        if (state.techFilters[tk].size === 0) delete state.techFilters[tk];
+      }
+      state.page = 1;
+      renderFilterSidebar();
+      renderActivePills();
+      renderTable();
+      return;
+    }
+    if (state.filters[key] instanceof Set) state.filters[key].delete(val);
+    else state.filters[key] = '';
+    if (key === 'segmento') state.filters.familia = '';
+    state.page = 1;
+    renderFilterSidebar();
+    renderActivePills();
+    renderTable();
+  });
+
+  document.getElementById('toggleTechBtn').addEventListener('click', () => {
+    state.sidebarOpen = !state.sidebarOpen || !state.techCat;
+    renderFilterSidebar();
+    if (state.sidebarOpen) {
+      const fb = document.getElementById('filterGroups');
+      if (fb) fb.scrollTop = 0;
+    }
+  });
+
+  document.getElementById('toggleFilterBtn').addEventListener('click', () => {
+    state.sidebarOpen = !state.sidebarOpen;
+    renderFilterSidebar();
+  });
+
+  document.getElementById('closeFilterBtn').addEventListener('click', () => {
+    state.sidebarOpen = false;
+    renderFilterSidebar();
+  });
+
+  document.getElementById('clearFiltersBtn').addEventListener('click', () => {
+    state.hideNoPrice = false;
+    resetFilters(true);
+  });
+
+  // Paginação
+  document.getElementById('prevPageBtn').addEventListener('click', () => {
+    if (state.page > 1) { state.page--; renderTable(); document.getElementById('tableArea').scrollTop = 0; }
+  });
+  document.getElementById('nextPageBtn').addEventListener('click', () => {
+    state.page++; renderTable(); document.getElementById('tableArea').scrollTop = 0;
+  });
+  document.getElementById('pageSizeSelect').addEventListener('change', (e) => {
+    state.pageSize = parseInt(e.target.value, 10) || 100;
+    state.page = 1;
+    renderTable();
+    document.getElementById('tableArea').scrollTop = 0;
+  });
+
+  // Upload & Drag-and-Drop
+  const fileInput = document.getElementById('fileInput');
+  document.getElementById('importBtn').addEventListener('click', () => fileInput.click());
+  document.getElementById('welcomeImportBtn').addEventListener('click', () => fileInput.click());
+
+  fileInput.addEventListener('change', (e) => {
+    const file = e.target.files && e.target.files[0];
+    fileInput.value = '';
+    if (file) importXlsxFile(file);
+  });
+
+  let dragDepth = 0;
+  const dropOverlay = document.getElementById('dropOverlay');
+  window.addEventListener('dragenter', (e) => {
+    if (!e.dataTransfer || !Array.from(e.dataTransfer.types).includes('Files')) return;
+    e.preventDefault();
+    dragDepth++;
+    dropOverlay.classList.add('visible');
+  });
+  window.addEventListener('dragover', (e) => { e.preventDefault(); });
+  window.addEventListener('dragleave', () => {
+    dragDepth = Math.max(0, dragDepth - 1);
+    if (dragDepth === 0) dropOverlay.classList.remove('visible');
+  });
+  window.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dragDepth = 0;
+    dropOverlay.classList.remove('visible');
+    const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (!file) return;
+    if (!/\.xlsx$/i.test(file.name)) {
+      showToast('Selecione um arquivo Excel no formato .xlsx.', 'err');
+      return;
+    }
+    importXlsxFile(file);
+  });
+
+  // Inicialização automática via IndexedDB
+  (async function init() {
+    const saved = await loadDatasetFromDB();
+    if (saved && saved.products && saved.products.length > 0) {
+      applyLoadedDataset(saved);
+    } else {
+      renderAll();
+    }
+  })();
+})();
+</script>
+</body>
+</html>
