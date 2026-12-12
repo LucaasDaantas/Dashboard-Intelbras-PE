@@ -1257,6 +1257,186 @@ tr.detail-row td {
 ::-webkit-scrollbar { width: 7px; height: 7px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--border-light); border-radius: 4px; }
+/* ===== MOBILE / CELULAR (layout responsivo para uso em campo) ===== */
+.mobile-backdrop { display: none; }
+@media (max-width: 760px) {
+  html, body { font-size: 14px; }
+  .app-shell { height: 100vh; height: 100dvh; }
+
+  /* Topo: marca + contador, busca em largura total, ações em faixa rolável */
+  .topbar { padding: 8px 10px; gap: 7px; }
+  .brand { min-width: 0; flex: 1 1 auto; }
+  .brand-meta { max-width: 62vw; }
+  .search-wrap { order: 3; flex: 1 1 100%; max-width: none; min-width: 0; }
+  .search-box input { font-size: 16px; padding: 9px 34px 9px 32px; }
+  .search-clear { font-size: 18px; padding: 4px 8px; }
+  .topbar-actions {
+    order: 4; flex: 1 1 100%; margin-left: 0;
+    flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .topbar-actions::-webkit-scrollbar { display: none; }
+  .topbar-actions .badge-count { order: -1; }
+  .btn, .toggle-btn { padding: 8px 11px; font-size: 12.5px; flex-shrink: 0; }
+
+  /* Abas: rolagem horizontal com toque */
+  .tabs-bar { padding: 6px 10px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .tabs-bar::-webkit-scrollbar { display: none; }
+  .seg-tab { padding: 7px 11px; font-size: 12.5px; }
+
+  /* Painel de filtros vira gaveta sobre a tela */
+  .filter-panel {
+    position: fixed; top: 0; bottom: 0; left: 0; z-index: 800;
+    width: min(88vw, 360px); min-width: 0;
+    border-right: 1px solid var(--border-light);
+    transform: translateX(0);
+    transition: transform .2s ease;
+    box-shadow: 8px 0 28px rgba(0, 0, 0, 0.55);
+  }
+  .filter-panel.collapsed {
+    width: min(88vw, 360px); min-width: 0;
+    transform: translateX(-105%);
+    box-shadow: none;
+  }
+  .filter-panel-header { padding: 12px 14px; }
+  .filter-panel-header .link-btn { font-size: 14px; padding: 6px 10px; }
+  #closeFilterBtn { font-size: 22px; line-height: 1; }
+  .filter-body { padding: 12px 14px 28px; }
+  .chip { padding: 7px 11px; font-size: 12.5px; }
+  .tech-line-btn { padding: 9px 11px; font-size: 13px; }
+  .filter-select { font-size: 16px; padding: 8px; }
+  .mobile-backdrop {
+    position: fixed; inset: 0; z-index: 790;
+    background: rgba(7, 10, 16, 0.6);
+  }
+  .mobile-backdrop.visible { display: block; }
+
+  .active-bar { padding: 6px 10px; }
+  .active-pill { padding: 4px 10px; }
+  .active-pill button { font-size: 15px; padding: 0 2px; }
+
+  /* Tabela vira lista de cartões */
+  #dataTable:not([style*="none"]) { display: block !important; }
+  #dataTable thead, #dataTable tbody { display: block; }
+  #dataTable thead tr {
+    display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none;
+    padding: 6px 10px; background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+  }
+  #dataTable thead tr::-webkit-scrollbar { display: none; }
+  #dataTable thead tr::before {
+    content: "Ordenar:"; align-self: center; flex-shrink: 0;
+    font-size: 10.5px; color: var(--text-dim); text-transform: uppercase; letter-spacing: .06em;
+  }
+  #dataTable th {
+    flex-shrink: 0; border: 1px solid var(--border); border-radius: 999px;
+    padding: 6px 10px; background: var(--surface);
+    max-width: 150px; overflow: hidden; text-overflow: ellipsis;
+  }
+  #dataTable th.no-sort { display: none; }
+  #dataTable th.sorted { border-color: var(--accent); }
+
+  #dataTable tr.data-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px 8px;
+    padding: 11px 12px;
+    margin: 8px 8px 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  #dataTable tr.data-row.expanded {
+    border-color: var(--accent);
+    border-bottom-left-radius: 0; border-bottom-right-radius: 0;
+    background: var(--row-open);
+  }
+  #dataTable tr.data-row td,
+  #dataTable tr.data-row:hover td,
+  #dataTable tr.data-row.expanded td {
+    display: block; padding: 0; border: none; background: transparent;
+    width: auto; max-width: none; min-width: 0; text-align: left;
+  }
+  #dataTable tr.data-row td { grid-column: 1 / -1; }
+  #dataTable tr.data-row td.td-code { grid-column: span 2; }
+  #dataTable tr.data-row td.td-actions { grid-column: 3; grid-row: 1; justify-self: end; }
+  #dataTable tr.data-row td.td-price { grid-column: span 1; }
+
+  .copy-code-btn { font-size: 13.5px; padding: 5px 8px; margin: -5px -8px; }
+  .copy-code-btn .mini-ic { opacity: 0.6; }
+  .icon-action { padding: 5px 10px; font-size: 13px; }
+
+  .td-prod { cursor: pointer; }
+  .prod-resumo { white-space: normal; align-items: flex-start; flex-wrap: wrap; }
+  .prod-resumo-text {
+    white-space: normal; display: -webkit-box;
+    -webkit-line-clamp: 3; -webkit-box-orient: vertical;
+    font-size: 13.5px; line-height: 1.35;
+  }
+  .expand-caret { margin-top: 3px; }
+  .prod-desc-sub {
+    white-space: normal; display: -webkit-box;
+    -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  }
+
+  /* Rótulos dos campos dentro do cartão */
+  #dataTable tr.data-row td.td-price,
+  #dataTable tr.data-row td.td-ref,
+  #dataTable tr.data-row td.td-sub,
+  #dataTable tr.data-row td.td-plain {
+    background: var(--surface2); border-radius: 7px; padding: 6px 8px;
+  }
+  #dataTable tr.data-row td[data-label].td-price::before,
+  #dataTable tr.data-row td[data-label].td-ref::before,
+  #dataTable tr.data-row td[data-label].td-sub::before,
+  #dataTable tr.data-row td[data-label].td-plain::before {
+    content: attr(data-label);
+    display: block; margin-bottom: 3px;
+    font-size: 9.5px; font-weight: 700; letter-spacing: .07em;
+    text-transform: uppercase; color: var(--text-dim);
+  }
+  .price-btn { margin: 0; padding: 2px 0; font-size: 14px; justify-content: flex-start; }
+  .price-btn.pp-highlight { padding: 2px 5px; }
+  .price-empty { font-size: 13px; }
+  .ref-box { flex-wrap: wrap; }
+  .ref-pill { padding: 6px 10px; font-size: 12px; }
+  .td-sub { max-width: none; }
+  .td-sub-inner { flex-wrap: wrap; }
+  .td-sub-text { white-space: normal; }
+  .jump-sub-btn { padding: 5px 9px; font-size: 12px; }
+
+  /* Detalhes abertos colados ao cartão */
+  #dataTable tr.detail-row { display: block; margin: 0 8px; }
+  #dataTable tr.detail-row td {
+    display: block; padding: 10px 12px 12px;
+    border: 1px solid var(--accent); border-top: none;
+    border-radius: 0 0 10px 10px;
+  }
+  .detail-toolbar { flex-direction: column; align-items: stretch; }
+  .detail-copy-btn { justify-content: center; padding: 10px 12px; font-size: 13px; }
+  .detail-meta-strip { gap: 6px 12px; }
+  .fiscal-grid { gap: 6px 12px; }
+  #dataTable tbody::after { content: ""; display: block; height: 10px; }
+
+  /* Paginação */
+  .pager { flex-wrap: wrap; padding: 7px 10px; gap: 6px; justify-content: center; }
+  #pagerInfo { width: 100%; text-align: center; font-size: 11.5px; }
+  .pager-controls { flex-wrap: wrap; justify-content: center; }
+  .pager button { padding: 8px 12px; }
+  .pager select { font-size: 14px; padding: 6px; }
+  .pager-controls label { display: none; }
+
+  .empty-state { padding: 28px 14px; }
+  .welcome-card { padding: 24px 16px; }
+  .drop-overlay-box { padding: 26px 20px; margin: 16px; }
+  .toast { left: 12px; right: 12px; bottom: 12px; text-align: center; }
+}
+@media (max-width: 380px) {
+  #dataTable tr.data-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #dataTable tr.data-row td.td-code { grid-column: 1; }
+  #dataTable tr.data-row td.td-actions { grid-column: 2; }
+}
+/* ===== FIM MOBILE ===== */
 </style>
 </head>
 <body>
@@ -1416,22 +1596,73 @@ tr.detail-row td {
      ========================================================================= */
   const TECH_CATALOG = {"4564036":{"lin":"VIP","ser":"1000","cas":"Bullet","res":"4MP","ir":"30m"},"4564037":{"lin":"VIP","ser":"1000","cas":"Dome","res":"4MP","ir":"30m"},"4564045":{"lin":"VIP","ser":"5000","cas":"FishEye","res":"5MP","ir":"0"},"4564058":{"lin":"VIP","ser":"1000","cas":"Bullet","res":"2MP","ir":"30m"},"4564059":{"lin":"VIP","ser":"1000","cas":"Dome","res":"2MP","ir":"30m"},"4564214":{"lin":"VIP","ser":"3000","cas":"Bullet","res":"2MP","ir":"40m"},"4564215":{"lin":"VIP","ser":"3000","cas":"Dome","res":"2MP","ir":"40m"},"4570004":{"lin":"VIP","ser":"3000","cas":"Bullet","res":"2MP","ir":"40m","sl":"1"},"4570005":{"lin":"VIP","ser":"5000","cas":"Bullet","res":"4MP","ir":"60m","sl":"1"},"4570006":{"lin":"VIP","ser":"3000","cas":"Dome","res":"2MP","ir":"40m","sl":"1"},"4570007":{"lin":"VIP","ser":"5000","cas":"Dome","res":"4MP","ir":"40m","sl":"1"},"4570009":{"lin":"VIP","ser":"3000","cas":"Speed Dome","res":"2MP","ir":"100m","sl":"1"},"4570016":{"lin":"VIP","ser":"3000","cas":"Speed Dome","res":"2MP","ir":"100m","sl":"1"},"4570017":{"lin":"VIP","ser":"3000","cas":"Bullet","res":"4MP","ir":"30m","sl":"1"},"4570018":{"lin":"VIP","ser":"3000","cas":"Dome","res":"4MP","ir":"30m","sl":"1"},"4570019":{"lin":"VIP","ser":"3000","cas":"Bullet","res":"2MP","ir":"60m","sl":"1"},"4570020":{"lin":"VIP","ser":"3000","cas":"Bullet","res":"2MP","ir":"50m","sl":"1"},"4570021":{"lin":"VIP","ser":"5000","cas":"Speed Dome","res":"2MP","ir":"150m","sl":"1"},"4570034":{"lin":"VIPW","ser":"1000","cas":"Dome","res":"2MP","ir":"20m","fc":"Sim"},"4570028":{"lin":"VIPW","ser":"1000","cas":"Mini Speed Dome","res":"3MP","ir":"30m"},"4570037":{"lin":"VIPW","ser":"1000","cas":"Bullet","res":"4MP","ir":"30m"},"4570027":{"lin":"VIP","ser":"5000","cas":"Dome","res":"4MP","ir":"40m"},"4570036":{"lin":"VIPW","ser":"1000","cas":"Dome","res":"2MP","ir":"20m","fc":"Sim"},"4570038":{"lin":"VIPW","ser":"1000","cas":"Dome","res":"4MP","ir":"30m"},"4570042":{"lin":"VIPC","ser":"1000","cas":"Dome","res":"2MP","ir":"30m"},"4570041":{"lin":"VIPC","ser":"1000","cas":"Bullet","res":"2MP","ir":"30m"},"4570024":{"lin":"VIP","ser":"5000","cas":"Speed Dome","res":"2MP","sl":"1","ir":"150m"},"4570045":{"lin":"VIP","ser":"1000","cas":"Bullet","res":"2MP","ir":"30m"},"4570046":{"lin":"VIP","ser":"1000","cas":"Dome","res":"2MP","ir":"30m"},"4570023":{"lin":"VIP","ser":"3000","cas":"Bullet","res":"8MP","ir":"30m"},"4570048":{"lin":"VIP","ser":"5000","cas":"Bullet","res":"4MP","ir":"30m","lpr":"1"},"4570029":{"lin":"VIP","ser":"1000","cas":"Speed Dome","res":"3MP","ir":"30m"},"4950270":{"lin":"VIP","ser":"7000","cas":"PTZ","res":"2MP","ir":"150m","sl":"1"},"4950718":{"lin":"VIP","ser":"7000","cas":"Dome","res":"4MP","ir":"50m","sl":"1"},"4950727":{"lin":"VIP","ser":"7000","cas":"Speed Dome","res":"4MP","ir":"150m","sl":"1"},"4950801":{"lin":"VIP","ser":"5000","cas":"Speed Panorâmica","res":"8MP + 4MP","ir":"100m","fc":"Sim"},"4950805":{"lin":"VIP","ser":"5000","cas":"Speed Dome Dual","res":"8MP + 4MP","ir":"100m","fc":"Sim"},"4950817":{"lin":"VIP","ser":"7000","cas":"Bullet","res":"3x 2MP","ir":"100m"},"1950588":{"lin":"VIPM","ser":"9000","cas":"Dome Compacta","res":"2MP","ir":"30m"},"4950241":{"lin":"VIP","ser":"7000","cas":"Dome","res":"2MP","ir":"50m","sl":"1"},"4950242":{"lin":"VIP","ser":"7000","cas":"Bullet","res":"2MP","ir":"50m","sl":"1"},"4950306":{"lin":"VIP","ser":"5000","cas":"Dome","res":"2MP","tm":"1"},"4950307":{"lin":"VIP","ser":"5000","cas":"Dome","res":"2MP","tm":"1"},"4950308":{"lin":"VIP","ser":"5000","cas":"Dome","res":"2MP","tm":"1"},"4950309":{"lin":"VIP","ser":"5000","cas":"Bullet","res":"2MP","tm":"1"},"4950310":{"lin":"VIP","ser":"5000","cas":"Bullet","res":"2MP","tm":"1"},"4950311":{"lin":"VIP","ser":"5000","cas":"Bullet","res":"2MP","tm":"1"},"4950312":{"lin":"VIP","ser":"5000","cas":"Dome","res":"2MP","tm":"1"},"4950313":{"lin":"VIP","ser":"5000","cas":"Dome","res":"2MP","tm":"1"},"4950314":{"lin":"VIP","ser":"5000","cas":"Dome","res":"2MP","tm":"1"},"4950315":{"lin":"VIP","ser":"5000","cas":"Bullet","res":"2MP","tm":"1"},"4950316":{"lin":"VIP","ser":"5000","cas":"Bullet","res":"2MP","tm":"1"},"4950317":{"lin":"VIP","ser":"5000","cas":"Bullet","res":"2MP","tm":"1"},"1950103":{"lin":"VIP","ser":"7000","cas":"Anti-Explosão","res":"2MP","ir":"100m","sl":"1"},"1950220":{"lin":"VIP","ser":"7000","cas":"Anti-Explosão PTZ","res":"2MP","ir":"100m","sl":"1"},"1950404":{"lin":"VIP","ser":"9000","cas":"FishEye","res":"12MP","ir":"10m"},"1950410":{"lin":"VIP","ser":"9000","cas":"PTZ","res":"4MP","ir":"350m","sl":"1"},"1950416":{"lin":"VIP","ser":"9000","cas":"Speed Dome","res":"2MP","ir":"450m","sl":"1"},"1950418":{"lin":"VIP","ser":"9000","cas":"Speed Dome","res":"8MP","ir":"500m","sl":"1"},"1950463":{"lin":"VIP","ser":"7000","cas":"Dome","res":"4MP","ir":"30m","sl":"1"},"1950464":{"lin":"VIP","ser":"7000","cas":"Bullet","res":"4MP","ir":"30m","sl":"1"},"1950516":{"lin":"VIP","ser":"9000","cas":"FishEye","res":"12MP","ir":"0"},"1950573":{"lin":"VIP","ser":"9000","cas":"PTZ","res":"2MP","ir":"1000m","sl":"1"},"1950575":{"lin":"VIP","ser":"9000","cas":"Bullet Panorâmica","res":"4x 4MP","ir":"30m"},"1950579":{"lin":"VIP","ser":"5000","cas":"Bullet Panorâmica","res":"4MP","ir":"20m"},"4950034":{"lin":"VIP","ser":"9000","cas":"Bullet","res":"4MP","ir":"30m","lpr":"1"},"4950036":{"lin":"VIP","ser":"9000","cas":"Speed Dome Dual","res":"8x2MP + 4MP","ir":"400m","sl":"1"},"4950040":{"lin":"VIP","ser":"9000","cas":"Speed Dome Dual","res":"8x2MP + 4MP","ir":"100m","sl":"1"},"4950066":{"lin":"VIP","ser":"9000","cas":"Multissensor","res":"4MP","ir":"20m","sl":"1"},"4950079":{"lin":"VIP","ser":"9000","cas":"Bullet","res":"4MP","ir":"60m"},"4950088":{"lin":"VIP","ser":"9000","cas":"Dome","res":"4MP","ir":"40m"},"4950103":{"lin":"VIP","ser":"5000","cas":"Speed Embutir","res":"2MP","sl":"1","ir":"Sem IR / Starlight"},"4950117":{"lin":"VIP","ser":"3000","cas":"Bullet","res":"8MP","ir":"60m","sl":"1"},"4950118":{"lin":"VIP","ser":"3000","cas":"Dome","res":"8MP","ir":"40m","sl":"1"},"4950119":{"lin":"VIP","ser":"7000","cas":"Bullet Panorâmica","res":"2x4MP","ir":"40m","fc":"Sim"},"4950122":{"lin":"VIP","ser":"7000","cas":"Bullet","res":"5MP","ir":"50m"},"4950124":{"lin":"VIP","ser":"7000","cas":"Dome","res":"5MP","ir":"50m"},"4950160":{"lin":"VIP","ser":"7000","cas":"Speed Dome","res":"2MP","ir":"250m","sl":"1"},"4950161":{"lin":"VIP","ser":"5000","cas":"Dome","res":"4MP","ir":"50m"},"4950162":{"lin":"VIP","ser":"7000","cas":"Speed Dome","res":"4MP","ir":"250m","sl":"1"},"4950168":{"lin":"VIP","ser":"9000","cas":"Bullet","res":"9MP","ir":"30m","lpr":"1"},"4950255":{"lin":"VIP","ser":"9000","cas":"Speed Dome","res":"4MP","ir":"550m","sl":"1"},"4950280":{"lin":"VIP","ser":"9000","cas":"Bullet","res":"12MP","ir":"60m"},"4950283":{"lin":"VIP","ser":"7000","cas":"Speed Dome","res":"4MP","ir":"35m"},"4950294":{"lin":"VIP","ser":"5000","cas":"Speed Dome","res":"4MP","ir":"150m","fc":"Sim","sl":"1"},"4950304":{"lin":"VIP","ser":"7000","cas":"Speed Dome","res":"4MP","ir":"50m"},"4950305":{"lin":"VIP","ser":"7000","cas":"Speed Dome","res":"4MP","ir":"50m"},"4950332":{"lin":"VIP","ser":"5000","cas":"Speed Embutir","res":"2MP","sl":"1","ir":"Sem IR / Starlight"},"4950661":{"lin":"VIP","ser":"9000","cas":"Bullet","res":"4MP","ir":"120m"},"4950684":{"lin":"VIP","ser":"9000","cas":"Multissensor","res":"4MP","ir":"20m","sl":"1"},"4570049":{"lin":"VIPW","ser":"1000","cas":"Dome","res":"2MP","ir":"30m"},"4570050":{"lin":"VIPW","ser":"1000","cas":"Bullet","res":"2MP","ir":"30m"},"1950585":{"lin":"VIPM","ser":"9000","cas":"Dome Compacta","res":"2MP","ir":"30m"},"4300020":{"lin":"VIP","ser":"3000","cas":"Dome","res":"4MP","fc":"Super Color"},"4300032":{"lin":"VIP","ser":"3000","cas":"Bullet","res":"4MP","fc":"Super Color"},"4300071":{"lin":"VIP","ser":"3000","cas":"Mini Speed Dome","res":"4MP","fc":"Super Color"},"4950048":{"lin":"VIP","ser":"5000","cas":"Speed Dome","res":"4MP","ir":"150m","sl":"1"},"4950290":{"lin":"VIPM","ser":"9000","cas":"Mini Speed Dome","res":"2MP","ir":"80m"},"4950302":{"lin":"VIPM","ser":"7000","cas":"Dome Compacta","res":"2MP","ir":"20m"},"4950668":{"lin":"VIP","ser":"5000","cas":"Bullet","res":"4MP","ir":"50m","sl":"1"},"4950261":{"lin":"VIP","ser":"7000","cas":"Bullet","res":"4MP","ir":"60m","lpr":"1"},"4570032":{"lin":"VIP","ser":"5000","cas":"Bullet","res":"4MP","ir":"40m","sl":"1"},"4570043":{"lin":"VIPC","ser":"1000","cas":"Dome","res":"4MP","ir":"30m"},"4570044":{"lin":"VIPC","ser":"1000","cas":"Bullet","res":"4MP","ir":"30m"},"4900011":{"lin":"VIP","ser":"3000","cas":"Bullet","res":"2MP","ir":"30m","fc":"Full Color+"},"4900015":{"lin":"VIP","ser":"3000","cas":"Bullet","res":"2MP","ir":"30m","fc":"Full Color+"},"4570056":{"lin":"VIP","ser":"1000","cas":"Dome","res":"4MP","ir":"30m","fc":"Full Color+"},"4570058":{"lin":"VIP","ser":"1000","cas":"Bullet","res":"4MP","ir":"30m","fc":"Full Color+"},"4570067":{"lin":"VIP","ser":"3000","cas":"Dome","res":"2MP","ir":"30m","fc":"Full Color+"},"4570072":{"lin":"VIP","ser":"3000","cas":"Dome","res":"2MP","ir":"30m","fc":"Super Color"},"4900014":{"lin":"VIP","ser":"1000","cas":"Dome","res":"2MP","ir":"30m","fc":"Full Color+"},"4900027":{"lin":"VIP","ser":"1000","cas":"Bullet","res":"2MP","ir":"30m","fc":"Full Color+"},"4300041":{"lin":"VIP","ser":"7000","cas":"Bullet","res":"8MP","ir":"60m"},"4570059":{"lin":"VIPW","ser":"1000","cas":"Dome Compacta","res":"2MP","ir":"10m"},"4900002":{"lin":"VIP","ser":"3000","cas":"Bullet","res":"2MP","ir":"30m","fc":"Super Color"},"4300356":{"lin":"VIP","ser":"9000","cas":"Bullet","res":"4MP"},"4300478":{"lin":"VIP","ser":"9000","cas":"Bullet","res":"4MP"},"4950286":{"lin":"VIPM","ser":"9000","cas":"Multissensor","res":"4MP","ir":"14m"},"4560035":{"lin":"VHD","ser":"1000","cas":"Dome","res":"1MP","ir":"20m"},"4560056":{"lin":"VHD","ser":"1000","cas":"Dome","res":"1MP","ir":"20m","fc":"Sim"},"4560057":{"lin":"VHD","ser":"1000","cas":"Bullet","res":"1MP","ir":"20m","fc":"Sim"},"4560033":{"lin":"VHD","ser":"1000","cas":"Bullet","res":"1MP","ir":"30m"},"4560084":{"lin":"VHD","ser":"1000","cas":"Dome","res":"2MP","ir":"20m","fc":"Sim"},"4560083":{"lin":"VHD","ser":"1000","cas":"Bullet","res":"2MP","ir":"20m","fc":"Sim"},"4560036":{"lin":"VHD","ser":"3000","cas":"Bullet","res":"1MP","ir":"30m"},"4560024":{"lin":"VHD","ser":"3000","cas":"Dome","res":"1MP","ir":"30m"},"4560038":{"lin":"VHD","ser":"3000","cas":"Bullet","res":"1MP","ir":"50m"},"4560042":{"lin":"VHD","ser":"3000","cas":"Dome","res":"2MP","ir":"20m"},"4560054":{"lin":"VHD","ser":"3000","cas":"Dome","res":"2MP","ir":"20m","fc":"Sim"},"4560053":{"lin":"VHD","ser":"3000","cas":"Bullet","res":"2MP","ir":"20m","fc":"Sim"},"4560018":{"lin":"VHD","ser":"3000","cas":"Bullet","res":"2MP","ir":"30m","sl":"1"},"4560048":{"lin":"VHD","ser":"3000","cas":"Bullet","res":"2MP","ir":"40m","fc":"Sim"},"4565352":{"lin":"VHD","ser":"3000","cas":"Bullet","res":"2MP","ir":"40m","fc":"Sim"},"4565356":{"lin":"VHD","ser":"3000","cas":"Dome","res":"5MP","ir":"20m"},"4565355":{"lin":"VHD","ser":"3000","cas":"Bullet","res":"5MP","ir":"30m"},"4563222":{"lin":"VHD","ser":"5000","cas":"Speed Dome","res":"2MP","ir":"100m","sl":"1"},"4560047":{"lin":"VHD","ser":"5000","cas":"Bullet","res":"2MP","ir":"40m","fc":"Sim"},"4565150":{"lin":"VHD","ser":"5000","cas":"Bullet","res":"8MP","ir":"30m"},"1950315":{"lin":"VHD","ser":"7000","cas":"Speed Dome","res":"2MP","sl":"1","ir":"Sem IR / Starlight"},"4560058":{"lin":"VHD","ser":"3000","cas":"Mini Speed Dome","res":"2MP","ir":"40m","fc":"Sim"},"4560076":{"lin":"VHD","ser":"1000","cas":"Dome","res":"2MP","ir":"20m"},"4560080":{"lin":"VHD","ser":"3000","cas":"Dome","res":"2MP","ir":"30m"},"4560081":{"lin":"VHD","ser":"3000","cas":"Bullet","res":"2MP","ir":"30m"},"4560082":{"lin":"VHD","ser":"3000","cas":"Dome","res":"2MP","ir":"20m"},"4560089":{"lin":"VHD","ser":"1000","cas":"Dome","res":"2MP","ir":"20m"},"4560090":{"lin":"VHD","ser":"1000","cas":"Bullet","res":"2MP","ir":"30m"},"4560094":{"lin":"VHD","ser":"1000","cas":"Dome","res":"2MP","ir":"20m","fc":"Sim"},"4560096":{"lin":"VHD","ser":"1000","cas":"Bullet","res":"2MP","ir":"20m","fc":"Sim"},"4560151":{"lin":"VHD","ser":"3000","cas":"Bullet","res":"2MP","ir":"50m"},"4560051":{"lin":"VHL","ser":"1000","cas":"Dome","res":"1MP","ir":"20m"},"4560052":{"lin":"VHL","ser":"1000","cas":"Bullet","res":"1MP","ir":"20m"},"4560077":{"lin":"VHD","ser":"3000","cas":"Dome","res":"2MP","ir":"20m"},"4560088":{"lin":"VHD","ser":"1000","cas":"Bullet","res":"2MP","ir":"30m"},"4560075":{"lin":"VHL","ser":"1000","cas":"Bullet","res":"2MP","ir":"20m"},"4560086":{"lin":"VHL","ser":"1000","cas":"Dome","res":"2MP","ir":"20m"},"4568044":{"lin":"VHD","ser":"5000","cas":"Speed Dome","res":"2MP","sl":"1","ir":"Sem IR / Starlight"},"4560107":{"lin":"VHD","ser":"3000","cas":"Bullet","res":"5MP","ir":"30m","fc":"Sim"},"4560108":{"lin":"VHD","ser":"3000","cas":"Dome","res":"5MP","ir":"20m","fc":"Sim"},"4560152":{"lin":"VHD","ser":"3000","cas":"Dome","res":"2MP","ir":"40m"},"4560174":{"lin":"VHD","ser":"3000","cas":"Mini Speed Dome","res":"2MP","ir":"40m"},"4560175":{"lin":"VHD","ser":"1000","cas":"Dome","res":"2MP","ir":"20m"},"4300517":{"lin":"VHD","ser":"5000","cas":"Bullet"},"4580130":{"lin":"MHDX","ser":"3000","ch":"16","poe":"Não","sv":"1xHDMI e 1xVGA","ipa":"8"},"4580467":{"lin":"iMHDX","ser":"3000","ch":"32","poe":"Não","sv":"1xHDMI, 1xVGA e 1xBNC","ipa":"8"},"4580641":{"lin":"NVD","ser":"1000","ch":"4","poe":"PoE","sv":"1xHDMI e 1xVGA"},"4580643":{"lin":"iMHDX","ser":"3000","ch":"8","poe":"Não","sv":"1xHDMI, 1xVGA e 1xBNC","ipa":"4"},"4580649":{"lin":"iMHDX","ser":"5000","ch":"16","poe":"Não","sv":"1xHDMI, 1xVGA e 1xBNC","ipa":"16"},"4580771":{"lin":"MHDX","ser":"3000","ch":"8","poe":"Não","sv":"1xHDMI e 1xVGA","ipa":"4"},"4580776":{"lin":"MHDX","ser":"1000","ch":"16","poe":"Não","sv":"1xHDMI e 1xVGA","ipa":"2"},"4580778":{"lin":"iMHDX","ser":"3000","ch":"16","poe":"Não","sv":"1xHDMI, 1xVGA e 1xBNC","ipa":"8"},"4580788":{"lin":"NVD","ser":"1000","ch":"8","poe":"PoE","sv":"1xHDMI e 1xVGA"},"4580862":{"lin":"iMHDX","ser":"5000","ch":"8","poe":"Não","sv":"1xHDMI, 1xVGA e 1xBNC","ipa":"8"},"4581005":{"lin":"iNVD","ser":"1000","ch":"16","poe":"Não","sv":"1xHDMI e 1xVGA"},"4581013":{"lin":"NVD","ser":"1000","ch":"8","poe":"Não","sv":"1xHDMI e 1xVGA"},"4581052":{"lin":"NVD","ser":"1000","ch":"4","poe":"PoE","sv":"1xHDMI e 1xVGA"},"4581062":{"lin":"NVD","ser":"1000","ch":"4","poe":"Não","sv":"1xHDMI e 1xVGA"},"4581104":{"lin":"iNVD","ser":"5000","ch":"32","poe":"Não","sv":"1xHDMI e 1xVGA"},"4581117":{"lin":"iNVD","ser":"5000","ch":"32","poe":"PoE","sv":"1xHDMI e 1xVGA"},"4581164":{"lin":"iNVD","ser":"3000","ch":"32","poe":"Não","sv":"1xHDMI e 1xVGA"},"4581176":{"lin":"iNVD","ser":"3000","ch":"16","poe":"Não","sv":"1xHDMI e 1xVGA"},"4950089":{"lin":"iNVD","ser":"7000","ch":"32","poe":"PoE","sv":"2xHDMI e 2xVGA"},"4950106":{"lin":"iNVD","ser":"9000","ch":"128","poe":"Não","sv":"4xHDMI e 2xVGA"},"4950108":{"lin":"iNVD","ser":"7000","ch":"64","poe":"Não","sv":"2xHDMI e 2xVGA"},"4950252":{"lin":"iNVD","ser":"7000","ch":"16","poe":"Não","sv":"1xHDMI e 1xVGA"},"4950253":{"lin":"iNVD","ser":"7000","ch":"8","poe":"Não","sv":"1xHDMI e 1xVGA"},"4950335":{"lin":"iNVD","ser":"7000","ch":"24","poe":"PoE","sv":"2xHDMI e 2xVGA"},"4950336":{"lin":"iNVD","ser":"9000","ch":"16","poe":"PoE","sv":"1xHDMI e 1xVGA"},"4950337":{"lin":"iNVD","ser":"9000","ch":"32","poe":"PoE","sv":"2xHDMI e 2xVGA"},"4950345":{"lin":"iNVD","ser":"9000","ch":"64","poe":"Não","sv":"2xHDMI e 2xVGA"},"4581218":{"lin":"NVD","ser":"1000","ch":"16","poe":"Não","sv":"1xHDMI e 1xVGA"},"4950865":{"lin":"iNVD","ser":"9000","ch":"64","poe":"Não","sv":"4xHDMI e 2xVGA"},"4950866":{"lin":"iNVD","ser":"9000","ch":"32","poe":"Não","sv":"4xHDMI e 2xVGA"},"4580645":{"lin":"MHDX","ser":"3000","ch":"4","poe":"Não","sv":"1xHDMI e 1xVGA","ipa":"2"},"4581195":{"lin":"iNVD","ser":"3000","ch":"16","poe":"PoE","sv":"1xHDMI e 1xVGA"},"4581230":{"lin":"NVD","ser":"1000","ch":"16","poe":"PoE","sv":"1xHDMI e 1xVGA"},"4950853":{"lin":"iNVU","ser":"9000","ch":"64","poe":"Não","sv":"2xHDMI e 1xVGA"},"4950854":{"lin":"iNVU","ser":"7000","ch":"16","poe":"Não","sv":"1xHDMI e 1xVGA"},"4950855":{"lin":"iNVU","ser":"7000","ch":"48","poe":"Não","sv":"2xHDMI e 1xVGA"},"4950856":{"lin":"iNVU","ser":"9000","ch":"128","poe":"Não","sv":"4xHDMI e 1xVGA"},"4950857":{"lin":"iNVU","ser":"9000","ch":"128","poe":"Não","sv":"4xHDMI e 1xVGA"},"4950858":{"lin":"iNVU","ser":"9000","ch":"64","poe":"Não","sv":"2xHDMI e 1xVGA"},"4950859":{"lin":"iNVU","ser":"9000","ch":"64","poe":"Não","sv":"2xHDMI e 1xVGA"},"4950860":{"lin":"iNVU","ser":"7000","ch":"48","poe":"Não","sv":"2xHDMI e 1xVGA"},"4950861":{"lin":"iNVU","ser":"7000","ch":"48","poe":"Não","sv":"2xHDMI e 1xVGA"},"4950864":{"lin":"iNVU","ser":"9000","ch":"64","poe":"Não","sv":"2xHDMI e 1xVGA"},"4950867":{"lin":"iNVU","ser":"9000","ch":"128","poe":"Não","sv":"4xHDMI e 1xVGA"},"4950868":{"lin":"iNVU","ser":"9000","ch":"128","poe":"Não","sv":"4xHDMI e 1xVGA"},"4581250":{"lin":"MHDX","ser":"1000","ch":"4","poe":"Não","sv":"1xHDMI e 1xVGA","ipa":"1"},"4900022":{"lin":"MHDX","ser":"1000","ch":"32","poe":"Não","sv":"1xHDMI, 1xVGA e 1xBNC","ipa":"0"},"4581072":{"lin":"NVD","ser":"3000","ch":"16","poe":"Não","sv":"1xHDMI e 1xVGA"},"4581206":{"lin":"iNVD","ser":"3000","ch":"8","poe":"PoE","sv":"1xHDMI e 1xVGA"},"4760061":{"poe":"PoE","lay":"L2+","ger":"Sim","cap":"GIGA"},"4760064":{"poe":"PoE","lay":"L2+","ger":"Sim","cap":"GIGA"},"4760102":{"poe":"PoE","lay":"L3","ger":"Sim","cap":"GIGA"},"4760105":{"poe":"Não","lay":"L3","ger":"Sim","cap":"GIGA"},"4760106":{"poe":"Não","lay":"L2","ger":"Sim","cap":"GIGA"},"4760107":{"poe":"PoE","lay":"L3","ger":"Sim","cap":"GIGA"},"4760108":{"poe":"PoE","lay":"L3","ger":"Sim","cap":"GIGA"},"4760111":{"poe":"PoE","lay":"L3","ger":"Sim","cap":"GIGA"},"4760112":{"poe":"Não","lay":"L3","ger":"Sim","cap":"GIGA"},"4760104":{"poe":"Não","lay":"L2+","ger":"Sim","cap":"GIGA"},"4760110":{"poe":"Não","lay":"L3","ger":"Sim","cap":"GIGA"},"4760113":{"poe":"PoE","lay":"L3","ger":"Sim","cap":"GIGA"},"4950167":{"poe":"PoE","lay":"L3","ger":"Sim","cap":"GIGA"},"4950171":{"poe":"PoE","lay":"L3","ger":"Sim","cap":"GIGA"},"4950174":{"poe":"PoE","lay":"L3","ger":"Sim","cap":"MULTIGIGA"},"4950175":{"poe":"PoE","lay":"L3","ger":"Sim","cap":"GIGA"},"4950176":{"poe":"PoE","lay":"L3","ger":"Sim","cap":"GIGA"},"4950180":{"poe":"PoE","lay":"L3","ger":"Sim","cap":"MULTIGIGA"},"4950181":{"poe":"PoE","lay":"L3","ger":"Sim","cap":"MULTIGIGA"},"4950182":{"poe":"PoE","lay":"L3","ger":"Sim","cap":"MULTIGIGA"},"4950184":{"poe":"PoE","lay":"L3","ger":"Sim","cap":"GIGA"},"4950185":{"poe":"PoE","lay":"L3","ger":"Sim","cap":"GIGA"},"4950333":{"poe":"PoE","lay":"L3","ger":"Sim","cap":"MULTIGIGA"},"4950755":{"poe":"PoE","lay":"L3","ger":"Sim","cap":"MULTIGIGA"},"4950756":{"poe":"PoE","lay":"L3","ger":"Sim","cap":"MULTIGIGA"},"4950758":{"poe":"PoE","lay":"L3","ger":"Sim","cap":"GIGA"},"4950761":{"poe":"PoE","lay":"L3","ger":"Sim","cap":"GIGA"},"4950199":{"poe":"PoE","lay":"L2","ger":"Sim","cap":"GIGA"},"4760101":{"poe":"Não","lay":"L3","ger":"Sim","cap":"GIGA"},"4760103":{"poe":"Não","lay":"L3","ger":"Sim","cap":"GIGA"},"4950169":{"poe":"Não","lay":"L3","ger":"Sim","cap":"GIGA"},"4950170":{"poe":"Não","lay":"L3","ger":"Sim","cap":"MULTIGIGA"},"4950177":{"poe":"Não","lay":"L3","ger":"Sim","cap":"GIGA"},"4950178":{"poe":"Não","lay":"L3","ger":"Sim","cap":"GIGA"},"4950183":{"poe":"Não","lay":"L3","ger":"Sim","cap":"GIGA"},"4950187":{"poe":"Não","lay":"L3","ger":"Sim","cap":"GIGA"},"4950188":{"poe":"Não","lay":"L3","ger":"Sim","cap":"GIGA"},"4950192":{"poe":"Não","lay":"L3","ger":"Sim","cap":"MULTIGIGA"},"4950193":{"poe":"Não","lay":"L3","ger":"Sim","cap":"MULTIGIGA"},"4950194":{"poe":"Não","lay":"L3","ger":"Sim","cap":"MULTIGIGA"},"4950195":{"poe":"Não","lay":"L3","ger":"Sim","cap":"MULTIGIGA"},"4950196":{"poe":"Não","lay":"L3","ger":"Sim","cap":"MULTIGIGA"},"4950197":{"poe":"Não","lay":"L3","ger":"Sim","cap":"MULTIGIGA"},"4950198":{"poe":"Não","lay":"L3","ger":"Sim","cap":"MULTIGIGA"},"4950204":{"poe":"Não","lay":"L2","ger":"Sim","cap":"GIGA"},"4950331":{"poe":"Não","lay":"L3","ger":"Sim","cap":"MULTIGIGA"},"4950757":{"poe":"Não","lay":"L3","ger":"Sim","cap":"GIGA"},"4950759":{"poe":"Não","lay":"L3","ger":"Sim","cap":"GIGA"},"4950760":{"poe":"Não","lay":"L3","ger":"Sim","cap":"GIGA"},"4950762":{"poe":"Não","lay":"L3","ger":"Sim","cap":"GIGA"},"4760120":{"poe":"PoE","ger":"Não","cap":"GIGA"},"4760114":{"poe":"Não","ger":"Não","cap":"GIGA"},"4760131":{"poe":"PoE","ger":"Não","cap":"GIGA"},"4760115":{"poe":"Não","ger":"Não","cap":"GIGA"},"4760127":{"poe":"PoE","ger":"Não","cap":"GIGA"},"4760070":{"poe":"PoE","ger":"Não","cap":"FAST"},"4760069":{"poe":"PoE","ger":"Não","cap":"FAST"},"4760116":{"poe":"PoE","ger":"Não","cap":"FAST"},"4760118":{"poe":"PoE","ger":"Não","cap":"FAST"},"4760128":{"poe":"PoE","ger":"Não","cap":"FAST"},"4760129":{"poe":"PoE","ger":"Não","cap":"FAST"},"4760130":{"poe":"PoE","ger":"Não","cap":"GIGA"},"4760132":{"poe":"Não","ger":"Não","cap":"FAST"},"4760125":{"poe":"PoE","ger":"Não","cap":"FAST"},"4822056":{"pot":"10kVA","top":"Online (Dupla Conv.)","fmt":"Torre","ten":"220V"},"4822021":{"pot":"1500VA","top":"Interativo","fmt":"Compacto/Torre","ten":"220V"},"4301793":{"cas":"Speed Dome Dual","ir":"100m"},"4900867":{"ir":"30m","cas":"Bullet","fc":"Super Color"},"4822055":{"pot":"10kVA","top":"Online (Dupla Conv.)","fmt":"Torre","ten":"220V"},"4822050":{"pot":"6kVA","top":"Online (Dupla Conv.)","fmt":"Torre","ten":"220V"},"4760134":{"por":"10P","ger":"Sim","poe":"PoE+ / Hi-PoE","lay":"L2","vel":"Gigabit"},"4301792":{"cas":"Speed Dome Dual","ir":"100m"},"4822213":{"pot":"1200VA","top":"Interativo","fmt":"Compacto/Torre","ten":"Bivolt"},"4900870":{"ir":"30m","cas":"Dome","fc":"Super Color"},"4900876":{"ir":"50m","cas":"Dome","fc":"Full Color+"},"4300889":{"cas":"Dual Lens"},"4301374":{"ir":"30m","cas":"Bullet","fc":"Full Color+"},"4300929":{"ser":"7000","ir":"Sem IR","lin":"VPH","cas":"Pinhole"},"4301768":{"ir":"30m","cas":"Dome","fc":"Super Color"},"4301721":{"cas":"Speed Panorâmica","ir":"100m"},"4300743":{"ir":"50m","cas":"Mini Speed Dome","fc":"Full Color+"},"4300859":{"por":"6P","ger":"Sim","poe":"PoE+ / Hi-PoE","lay":"L2","vel":"Gigabit"},"4301396":{"ser":"7000","cas":"Multissensor"},"4000708":{"pot":"10kVA","top":"Online (Dupla Conv.)","fmt":"Torre","ten":"220V"},"4760133":{"por":"28P","ger":"Sim","poe":"PoE+ / Hi-PoE","lay":"L2","vel":"Gigabit"},"4760135":{"por":"20P","ger":"Sim","poe":"PoE+ / Hi-PoE","lay":"L2","vel":"Gigabit"},"4822018":{"pot":"1000VA","top":"Interativo","fmt":"Compacto/Torre","ten":"120V"},"4822206":{"pot":"600VA","top":"Interativo","fmt":"Compacto/Torre","ten":"Bivolt"},"4300928":{"ser":"7000","ir":"Sem IR","lin":"VPH","cas":"Pinhole"},"4822051":{"pot":"6kVA","top":"Online (Dupla Conv.)","fmt":"Torre","ten":"220V"},"4301716":{"cas":"Mini Speed Dome","ir":"Sem IR / Starlight"},"1950507":{"cas":"Multissensor","ir":"20m"},"4822020":{"pot":"1500VA","top":"Interativo","fmt":"Compacto/Torre","ten":"120V"},"4822044":{"pot":"1500VA","top":"Senoidal","fmt":"Compacto/Torre","ten":"Bivolt"},"4301901":{"cas":"Bullet","ir":"60m"},"4570057":{"cas":"Mini","ir":"10m"},"4900838":{"ir":"30m","cas":"Bullet","fc":"Full Color+"},"4822019":{"pot":"1000VA","top":"Interativo","fmt":"Compacto/Torre","ten":"220V"},"4300927":{"usr":"3 mil","rec":["Facial","Cartão RFID","Wi-Fi"],"amb":"Interno","dsp":"4,3\""},"4550003":{"ten":"21.000 V","en":"1,2 J","per":"7.000 m","rec":["1 setor sem fio","4 saídas"]},"4950298":{"usr":"100 mil","rec":["Facial","Cartão RFID","QR Code","Wi-Fi"],"amb":"Interno e Externo","dsp":"8\""},"4540055":{"zcf":"12 com fio","rec":["Monitorada","Sem fio","Receptor embutido"],"zsf":"24 sem fio","prt":"1 partição"},"4680261":{"usr":"50 mil","rec":["Facial","Cartão RFID","QR Code","Wi-Fi"],"amb":"Interno e Externo","dsp":"7\""},"4390179":{"zcf":"24 com fio","rec":["Monitorada","Sem fio","Teclado incluso"],"zsf":"24 sem fio","prt":"2 partições"},"4543578":{"zcf":"24 com fio","rec":["Monitorada","Sem fio","Teclado incluso","Receptor embutido"],"zsf":"24 sem fio","prt":"2 partições"},"4900017":{"usr":"10 mil","rec":["Facial","Biometria digital","Cartão RFID","QR Code"],"amb":"Interno e Externo","dsp":"4,3\""},"4950301":{"usr":"100 mil","rec":["Facial","Cartão RFID","QR Code","Wi-Fi","Medição de temperatura"],"amb":"Interno","dsp":"8\""},"4543512":{"zcf":"4 com fio","rec":["Sem fio","Receptor embutido"],"zsf":"20 sem fio","prt":"1 partição"},"4390176":{"zcf":"24 com fio","rec":["Monitorada","Sem fio","Teclado incluso"],"zsf":"24 sem fio","prt":"2 partições"},"4550013":{"ten":"20.000 V","en":"0,7 J","per":"7.000 m","rec":["1 setor sem fio","4 saídas"]},"4950297":{"usr":"100 mil","rec":["Facial","Biometria digital","Cartão RFID","QR Code","Wi-Fi"],"amb":"Interno e Externo","dsp":"8\""},"4542300":{"zcf":"64 com fio","rec":["Monitorada","Sem fio","Teclado incluso"],"zsf":"48 sem fio","prt":"4 partições"},"4543589":{"zcf":"Sem zona c/ fio","rec":["Monitorada","Sem fio","Receptor embutido","Sirene integrada"],"zsf":"64 sem fio","prt":"16 partições"},"4900020":{"usr":"10 mil","rec":["Facial","Cartão RFID","QR Code"],"amb":"Interno e Externo","dsp":"4,3\""},"4550018":{"ten":"18.000 V","en":"0,7 J","per":"7.000 m","rec":["7 setores sem fio","PGM","4 saídas"]},"4900019":{"usr":"6 mil","rec":["Facial","Cartão RFID","QR Code"],"amb":"Interno","dsp":"4,3\""},"4680301":{"usr":"10 mil","rec":["Facial","Biometria digital","Cartão RFID","QR Code","Wi-Fi"],"amb":"Interno e Externo","dsp":"4,3\""},"4680258":{"usr":"10 mil","rec":["Facial","Biometria digital","Cartão RFID","QR Code","Wi-Fi","PoE"],"amb":"Interno e Externo","dsp":"4,3\""},"4680260":{"usr":"50 mil","rec":["Facial","Biometria digital","Cartão RFID","QR Code","Wi-Fi"],"amb":"Interno e Externo","dsp":"7\""},"4680321":{"usr":"6 mil","rec":["Facial","Biometria digital","Cartão RFID","QR Code"],"amb":"Interno","dsp":"4,3\""},"4550002":{"ten":"20.000 V","en":"0,7 J","per":"5.000 m","rec":["1 setor sem fio","4 saídas"]},"4550004":{"ten":"20.000 V","en":"0,7 J","per":"1.600 m","rec":["2 saídas"]},"4543516":{"zcf":"Sem zona c/ fio","rec":["Monitorada","Sem fio","Receptor embutido"],"zsf":"64 sem fio","prt":"16 partições"},"4900016":{"usr":"6 mil","rec":["Facial","Biometria digital","Cartão RFID","QR Code"],"amb":"Interno","dsp":"4,3\""},"4680052":{"usr":"3 mil","rec":["Facial","Cartão RFID","QR Code","Wi-Fi"],"amb":"Interno","dsp":"4,3\""},"4950328":{"usr":"50 mil","rec":["Facial","Cartão RFID","QR Code","Wi-Fi","Medição de temperatura"],"amb":"Interno","dsp":"7\""},"4950189":{"usr":"100 mil","rec":["Facial","Cartão RFID","QR Code","Wi-Fi"],"amb":"Interno","dsp":"8\""},"4900018":{"usr":"50 mil","rec":["Facial","Cartão RFID","QR Code"],"amb":"Interno e Externo","dsp":"7\""},"4300792":{"usr":"50 mil","rec":["Facial","Cartão RFID","QR Code","Wi-Fi"],"amb":"Interno e Externo","dsp":"7\""},"4543590":{"zcf":"Sem zona c/ fio","rec":["Monitorada","Sem fio","Receptor embutido","Sirene integrada"],"zsf":"64 sem fio","prt":"16 partições"},"4950707":{"usr":"100 mil","rec":["Facial","Cartão RFID","QR Code","Wi-Fi","Leitura da palma"],"amb":"Interno e Externo","dsp":"8\""},"4680058":{"usr":"3 mil","rec":["Facial","Biometria digital","Cartão RFID","QR Code","Wi-Fi"],"amb":"Interno","dsp":"4,3\""},"4550006":{"ten":"12.000 V","en":"0,7 J","per":"3.000 m","rec":["1 setor sem fio","4 saídas"]},"4550014":{"ten":"18.000 V","en":"0,7 J","per":"7.000 m","rec":["Conexão em nuvem","7 setores sem fio","PGM","4 saídas"]},"4550005":{"ten":"12.000 V","en":"0,7 J","per":"1.600 m","rec":["1 setor sem fio","1 saída"]},"4300797":{"usr":"10 mil","rec":["Facial","Cartão RFID","QR Code","Wi-Fi","PoE"],"amb":"Interno e Externo","dsp":"4,3\""}};
 
-  const TECH_SCHEMAS = {
-    'Câmeras IP': {
-      icon: '&#128249;',
-      fields: [
-        { key: 'resolucao',  label: 'Resolução' },
-        { key: 'case',       label: 'Case / Formato' },
-        { key: 'lente',      label: 'Tipo de Lente' },
-        { key: 'irFaixa',    label: 'Alcance IR / LED' },
-        { key: 'tecnologia', label: 'Tecnologia Noturna / Especial', multi: true },
-        { key: 'recursos',   label: 'Recursos', multi: true },
-        { key: 'ivs',        label: 'Inteligências de Vídeo (IVS)', multi: true },
-        { key: 'zoom',       label: 'Zoom Óptico' },
-        { key: 'serie',      label: 'Série' },
-        { key: 'linha',      label: 'Linha' },
-      ],
-    },
+  /* =========================================================================
+     FILTROS TÉCNICOS — PADRÃO HUB SOLUÇÕES INTELBRAS
+     Grupos, opções e classificação por código copiados dos comparativos do
+     Hub Soluções (engenharia-aplicacao.intelbras.com.br/hub), coletados em 12/2026.
+     Cada produto: { código: [índices de opts] }. Grupos com all:true exigem
+     TODAS as opções marcadas (como as caixas de Recursos/IVS do Hub); os demais
+     aceitam QUALQUER opção marcada.
+     ========================================================================= */
+  const HUB_CATALOG = {"Térmicas":{"icon":"&#127777;","groups":[{"key":"lente_termica","label":"Lente térmica","all":false},{"key":"alcance_ir_visual","label":"Alcance IR visual","all":false},{"key":"recursos_termicos","label":"Recursos térmicos","all":true},{"key":"recursos","label":"Recursos","all":true},{"key":"deteccao_de_fogo_alcance","label":"Detecção de fogo (alcance)","all":false,"ficha":true},{"key":"cartao_sd","label":"Cartão SD","all":false,"ficha":true},{"key":"grau_de_protecao","label":"Grau de proteção","all":false,"ficha":true},{"key":"alimentacao","label":"Alimentação","all":false,"ficha":true}],"opts":[[0,"2 mm"],[0,"3,5 mm"],[0,"7 mm"],[0,"10 mm"],[1,"30 m"],[1,"35 m"],[1,"50 m"],[2,"Medição de temperatura"],[2,"Detecção de fogo"],[2,"Ponto quente/frio"],[2,"Detecção de fumaça"],[3,"Certificado de registro"],[3,"Áudio"],[3,"Alarme"],[4,"25 m"],[4,"45 m"],[4,"86 m"],[4,"123 m"],[5,"Até 256 GB"],[5,"Até 512 GB"],[6,"IP66"],[6,"IP67"],[7,"Fonte (sem PoE)"],[7,"PoE"]],"items":{"4300490":[1,4,8,9,10,12,13,15,18,21,23],"4950283":[1,5,7,8,9,10,12,13,15,18,20,23],"4950305":[2,6,7,8,9,10,12,13,16,18,20,23],"4950306":[0,4,7,8,9,10,12,13,14,18,21,23],"4950307":[1,4,7,8,9,10,12,13,15,18,21,23],"4950308":[1,4,8,9,10,12,13,15,18,21,23],"4950309":[3,4,7,8,9,10,11,12,13,17,18,21,23],"4950310":[1,4,7,8,9,10,12,13,15,18,21,23],"4950311":[3,4,8,9,10,11,12,13,17,19,21,22],"4950312":[0,4,8,9,10,12,13,14,18,21,23],"4950313":[2,4,8,9,10,12,13,16,18,21,23],"4950314":[2,4,7,8,9,10,12,13,16,18,21,23],"4950315":[2,4,7,8,9,10,12,13,16,18,21,23],"4950316":[2,4,8,9,10,12,13,16,19,21,22]}},"Speed Domes":{"icon":"&#127909;","groups":[{"key":"resolucao","label":"Resolução","all":false},{"key":"alcance_ir","label":"Alcance IR","all":false},{"key":"zoom_optico","label":"Zoom óptico","all":false},{"key":"recursos","label":"Recursos","all":true},{"key":"cartao_sd","label":"Cartão SD","all":false,"ficha":true},{"key":"grau_de_protecao","label":"Grau de proteção","all":false,"ficha":true},{"key":"compensacao_de_luz_wdr","label":"Compensação de luz (WDR)","all":false,"ficha":true},{"key":"alimentacao","label":"Alimentação","all":false,"ficha":true},{"key":"entradas_de_alarme","label":"Entradas de alarme","all":false,"ficha":true}],"opts":[[0,"2 MP"],[0,"3 MP"],[0,"4 MP"],[0,"8 MP"],[1,"30 m"],[1,"35 m"],[1,"50 m"],[1,"100 m"],[1,"150 m"],[1,"250 m"],[1,"450 m"],[1,"500 m"],[1,"550 m"],[2,"16x"],[2,"25x"],[2,"30x"],[2,"32x"],[2,"40x"],[2,"45x"],[2,"60x"],[3,"Detecção de face"],[3,"Reconhecimento facial"],[3,"Áudio"],[3,"Alarme"],[3,"Leitura de placas"],[4,"Até 256 GB"],[4,"Até 512 GB"],[5,"NEMA 4X"],[5,"IK10"],[5,"IP66"],[5,"IP67"],[5,"IP68"],[6,"WDR real (120 dB)"],[6,"DWDR (digital)"],[6,"WDR real"],[7,"Fonte (sem PoE)"],[7,"Hi-PoE"],[7,"PoE"],[8,"2 entradas"],[8,"7 entradas"]],"items":{"1950220":[0,7,15,22,23,25,31,32,35,38],"1950416":[0,10,19,20,22,23,25,30,32,36,39],"1950418":[3,11,17,20,21,22,23,26,30,32,36,39],"4300071":[2,4,22,25,29,33,37],"4570009":[0,7,13,20,22,23,26,29,34,37,38],"4570016":[0,7,14,20,22,23,26,29,32,37,38],"4570021":[0,8,14,20,22,23,26,30,28,32,37,38],"4570024":[0,16,20,22,23,25,30,28,32,37,38],"4570028":[1,4,22,25,29,34,35],"4570029":[1,4,22,25,29,32,37],"4950103":[0,16,20,22,23,25,28,32,37,38],"4950160":[0,9,18,20,22,23,26,30,28,32,37,39],"4950162":[2,9,18,20,22,23,25,30,28,32,37,39],"4950255":[2,12,18,20,22,23,25,30,32,36,39],"4950332":[0,13,20,22,23,25,29,32,37,38],"4950727":[2,16,20,22,23,26,30,28,27,32,37,39],"4950780":[2,8,16,20,22,23,26,30,28,32,37,38],"4950801":[2,7,14,22,23,26,29,32,37,38],"4950805":[2,7,14,22,23,26,29,32,37,38]}},"Câmeras Fixas":{"icon":"&#128249;","groups":[{"key":"recursos","label":"Recursos","all":true},{"key":"tipo_do_case","label":"Tipo do Case","all":false},{"key":"resolucao","label":"Resolução","all":false},{"key":"tipo_de_lente","label":"Tipo de lente","all":false},{"key":"alcance_ir","label":"Alcance IR","all":false},{"key":"inteligencias_de_video_ivs","label":"Inteligências de vídeo (IVS)","all":true},{"key":"distancia_focal","label":"Distância focal","all":false,"ficha":true},{"key":"cartao_sd","label":"Cartão SD","all":false,"ficha":true},{"key":"grau_de_protecao","label":"Grau de proteção","all":false,"ficha":true},{"key":"compensacao_de_luz_wdr","label":"Compensação de luz (WDR)","all":false,"ficha":true},{"key":"material_do_case","label":"Material do case","all":false,"ficha":true},{"key":"entradas_de_alarme","label":"Entradas de alarme","all":false,"ficha":true}],"opts":[[0,"Alarme"],[0,"Áudio"],[0,"IAX"],[0,"IK10"],[0,"Leitura de placas"],[0,"NEMA 4X"],[0,"PoE"],[0,"Wi-Fi"],[1,"Bullet"],[1,"Dome"],[2,"HD"],[2,"2 MP"],[2,"4 MP"],[2,"5 MP"],[2,"8 MP"],[2,"12 MP"],[2,"16 MP"],[3,"Fixa"],[3,"Fisheye"],[3,"Motorizada"],[3,"Varifocal"],[5,"Análise comportamental"],[5,"Detecção de face"],[5,"Reconhecimento facial"],[5,"Linha virtual"],[5,"Cerca virtual"],[5,"Objeto abandonado/retirado"],[5,"Detecção de ronda"],[5,"Aglomeração"],[5,"Contagem de pessoa"],[5,"Detecção de estacionamento"],[5,"Mapa de calor"],[5,"Detecção de áudio"],[5,"Atitude suspeita"],[5,"Detecção de EPI"],[4,"10 m"],[4,"15 m"],[4,"20 m"],[4,"30 m"],[4,"40 m"],[4,"50 m"],[4,"60 m"],[4,"100 m"],[4,"120 m"],[4,"400 m"],[6,"1.4 mm"],[6,"1.68 mm"],[6,"1.85 mm"],[6,"2.1 mm"],[6,"2.5 mm"],[6,"2.7–12 mm"],[6,"2.7–13.5 mm"],[6,"2.8 mm"],[6,"2.8–12 mm"],[6,"3.6 mm"],[6,"4.5–135 mm"],[6,"5.4–135 mm"],[6,"5.5–220 mm"],[6,"8–32 mm"],[6,"10–50 mm"],[6,"16–40 mm"],[7,"Até 1 TB"],[7,"Até 2.5 TB"],[7,"Até 128 GB"],[7,"Até 256 GB"],[7,"Até 512 GB"],[7,"Sem slot"],[8,"NEMA 4X"],[8,"C5-H"],[8,"IK10"],[8,"IP54"],[8,"IP66"],[8,"IP67"],[8,"IP68"],[9,"WDR real (120 dB)"],[9,"DWDR (digital)"],[9,"WDR real"],[10,"Alumínio"],[10,"Aço inox"],[10,"Metal"],[10,"Metal e plástico"],[10,"Plástico"],[11,"1 entrada(s)"],[11,"2 entrada(s)"],[11,"3 entrada(s)"],[11,"4 entrada(s)"],[11,"7 entrada(s)"]],"items":{"1950404":[0,1,3,6,15,17,24,25,29,31,35,47,64,72,69,75,79,83],"1950516":[0,1,3,6,15,30,47,64,72,69,75,80,83],"1950575":[0,1,3,6,8,16,17,24,25,26,38,52,64,72,69,74,80,83],"4300020":[1,6,9,12,17,24,25,52,64,72,74,80],"4300032":[1,6,8,12,17,24,25,54,64,72,74,79],"4300041":[0,1,8,14,22,24,25,26,28,29,30,31,33,41,50,65,72,74,80,84],"4300208":[0,1,3,6,24,25,29,31,36,46,65,72,69,74,80,82],"4300356":[0,1,3,4,5,6,8,12,19,22,23,24,25,26,28,30,33,34,41,50,65,72,69,67,74,77,84],"4300478":[0,1,3,6,8,12,17,24,25,28,29,30,33,35,49,64,72,69,74,79,82],"4300492":[0,1,6,8,12,17,24,25,37,48,64,72,74,79,82],"4300696":[0,1,6,8,12,17,22,24,25,32,38,54,65,72,74,80,82],"4300697":[0,1,6,9,12,17,22,24,25,38,52,65,72,74,79,82],"4300889":[0,1,3,6,8,12,24,25,38,52,64,72,69,74,79,82],"4301392":[0,1,2,3,6,9,14,21,22,24,25,28,29,30,31,33,41,50,61,72,69,76,79,82],"4301393":[0,1,2,3,6,9,21,22,24,25,28,29,30,31,33,41,50,61,72,69,76,79,82],"4301394":[0,1,2,3,6,8,14,21,22,24,25,28,29,30,31,33,41,50,61,72,69,76,79,83],"4301395":[0,1,2,3,6,8,21,22,24,25,28,29,30,31,33,41,50,61,72,69,76,79,83],"4301396":[0,1,2,3,6,8,11,17,24,25,43,54,61,72,69,75,79,83],"4301768":[0,1,2,6,9,12,17,22,24,25,33,38,52,65,72,67,68,74,79,82],"4301770":[0,1,2,6,8,12,17,22,24,25,33,41,54,65,72,67,74,80,82],"4301771":[0,1,2,6,8,12,22,24,25,33,41,50,65,72,67,68,74,80,82],"4564036":[6,8,12,17,38,54,66,72,74,80],"4564037":[6,9,12,17,38,52,66,72,74,80],"4564045":[0,1,3,6,13,18,24,25,31,45,64,72,69,74,79,82],"4564058":[6,8,11,17,38,54,66,72,75,80],"4564059":[6,9,11,17,38,52,66,72,75,80],"4564068":[6,8,11,17,24,25,38,52,64,72,75,79],"4564069":[1,6,9,11,17,24,25,32,38,52,64,72,75,80],"4564214":[6,8,11,19,39,53,63,72,75,80],"4564215":[3,6,9,11,19,39,53,63,72,69,75,79],"4564216":[6,8,14,17,24,25,38,52,64,72,74,79],"4570001":[6,9,11,17,52,66,72,75,80],"4570002":[6,8,11,17,54,66,72,75,80],"4570004":[1,6,8,11,17,24,25,39,54,64,72,74,79],"4570005":[0,1,6,8,12,19,22,24,25,41,51,64,72,74,79,82],"4570006":[1,3,6,9,11,17,24,25,39,52,64,72,69,74,79],"4570007":[0,1,3,6,9,12,19,22,24,25,39,51,64,72,69,74,79,82],"4570017":[1,6,8,12,17,24,25,32,38,54,64,72,74,79],"4570018":[1,6,9,12,17,24,25,32,38,52,64,72,74,80],"4570019":[1,6,8,11,19,24,25,41,51,64,72,74,79],"4570020":[0,1,6,8,11,17,24,25,40,54,64,72,76,79,82],"4570023":[1,6,8,14,17,24,25,32,38,54,64,72,74,79],"4570027":[0,1,3,6,9,12,17,22,24,25,32,39,52,64,72,69,74,80,82],"4570032":[0,1,6,8,12,17,22,24,25,32,39,54,64,72,74,80,82],"4570034":[1,7,9,11,17,37,52,64,72,76,80],"4570036":[1,7,9,11,17,37,52,64,72,76,80],"4570037":[1,7,8,12,17,32,38,54,64,72,76,81],"4570038":[7,9,12,17,38,52,64,72,76,80],"4570041":[6,8,11,17,38,52,66,72,75,81],"4570042":[6,9,11,17,38,52,66,72,75,81],"4570043":[6,9,12,17,38,52,66,72,75,81],"4570044":[6,8,11,17,38,52,66,72,75,81],"4570045":[1,6,8,11,17,32,38,54,66,72,76,80],"4570046":[1,6,9,11,17,38,52,66,72,76,80],"4570048":[0,1,3,4,6,8,12,19,33,38,50,64,72,69,74,80,83],"4570049":[1,7,9,11,17,32,38,52,64,72,75,80],"4570050":[1,7,8,11,17,32,38,52,64,72,75,80],"4570051":[1,6,8,12,17,32,38,54,66,72,76,77],"4570052":[1,6,9,12,17,32,38,52,66,72,76,77],"4570056":[1,6,9,12,17,32,38,52,66,72,76,80],"4570057":[1,7,8,12,17,35,54,64,76,81],"4570058":[1,6,8,12,17,32,38,54,66,72,76,80],"4570059":[1,7,8,11,17,35,52,64,76,81],"4570066":[1,6,8,11,17,24,25,32,38,54,64,72,74,79],"4570067":[1,6,9,11,17,24,25,32,38,52,64,72,74,80],"4570070":[6,8,11,17,37,52,66,72,76,81],"4570071":[6,9,11,17,37,52,66,72,76,81],"4570072":[1,6,9,11,17,24,25,32,52,64,72,74,80],"4900002":[1,6,8,11,17,24,25,32,54,64,72,74,79],"4900011":[1,6,8,11,17,24,25,32,38,54,64,72,74,79],"4900014":[1,6,9,11,17,32,38,52,66,72,76,80],"4900015":[1,6,9,11,17,24,25,32,38,52,64,72,74,80],"4900027":[1,6,8,11,17,32,38,54,66,72,76,80],"4900373":[0,1,3,6,9,12,17,22,24,25,32,39,52,65,72,69,74,80,82],"4900456":[1,6,9,11,17,32,38,52,66,72,76,80],"4900461":[1,6,8,11,17,32,38,54,66,72,76,80],"4900503":[0,1,6,8,12,17,22,24,25,32,39,54,65,72,74,80,82],"4950034":[0,1,3,4,6,8,12,38,59,64,72,69,74,77,84],"4950036":[0,1,8,16,22,23,24,25,28,29,30,33,44,57,65,71,74,80,86],"4950040":[0,1,8,16,22,24,25,30,33,42,56,65,72,80,84],"4950066":[0,1,3,6,12,17,22,24,25,28,29,30,33,37,52,65,72,69,74,79,83],"4950079":[0,1,3,4,6,8,12,19,22,23,24,25,26,28,29,30,33,34,41,50,62,72,69,67,74,80,84],"4950088":[0,1,3,4,5,6,9,12,19,22,23,24,25,26,28,29,30,33,34,39,50,64,72,69,67,74,80,84],"4950117":[0,1,6,8,14,19,24,25,41,51,64,72,74,79,82],"4950118":[0,1,3,6,9,14,24,25,39,51,64,72,69,74,79,82],"4950119":[0,1,6,8,14,17,24,25,26,29,39,54,65,72,74,80,82],"4950122":[0,1,3,6,8,13,19,22,24,25,26,28,29,30,31,33,40,51,65,72,69,74,79,83],"4950124":[0,1,3,6,9,13,19,22,24,25,26,28,29,30,31,33,40,51,65,72,69,74,79,83],"4950161":[0,1,3,9,12,17,40,52,64,72,69,74,80,83],"4950168":[0,1,3,4,8,19,38,60,64,71,69,74,79,85],"4950241":[0,1,3,6,9,11,17,22,24,25,26,28,30,31,33,40,52,64,72,69,74,79,82],"4950242":[0,1,3,6,8,11,17,22,24,25,26,28,29,30,31,33,40,52,64,72,69,74,79,82],"4950256":[0,1,6,8,12,19,24,25,41,51,64,72,74,79,82],"4950261":[0,1,3,4,6,8,12,19,33,41,58,64,72,69,74,83],"4950279":[0,1,3,6,9,14,17,24,25,38,52,64,72,69,74,79,82],"4950280":[0,1,3,5,6,8,15,19,22,23,24,25,26,28,29,30,33,34,41,50,64,72,69,67,74,80,84],"4950661":[0,1,3,4,5,6,8,12,22,23,24,25,26,28,29,30,33,34,43,58,65,72,69,67,74,80,84],"4950668":[0,1,6,8,12,19,24,25,40,51,65,72,74,80,82],"4950684":[0,1,3,6,8,12,17,21,22,24,25,26,28,30,33,37,52,65,72,69,75,79,83],"4950718":[0,1,3,6,9,12,17,22,24,25,26,28,29,30,31,33,40,52,65,70,69,74,79,82],"4950817":[0,1,3,6,8,11,17,24,25,42,54,61,72,69,75,79,83]}},"DVR":{"icon":"&#128190;","groups":[{"key":"canais","label":"Canais","all":false},{"key":"linha","label":"Linha","all":false},{"key":"resolucao","label":"Resolução","all":false},{"key":"recursos","label":"Recursos","all":true},{"key":"canais_ip_adicionais","label":"Canais IP adicionais","all":false,"ficha":true},{"key":"modo_nvr_so_ip","label":"Modo NVR (só IP)","all":false,"ficha":true},{"key":"baias_de_hd","label":"Baias de HD","all":false,"ficha":true},{"key":"saidas_de_video","label":"Saídas de vídeo","all":false,"ficha":true},{"key":"porta_de_rede","label":"Porta de rede","all":false,"ficha":true},{"key":"capacidade_por_hd","label":"Capacidade por HD","all":false,"ficha":true},{"key":"mais_recursos","label":"Mais recursos","all":true,"ficha":true}],"opts":[[0,"4 canais"],[0,"8 canais"],[0,"16 canais"],[0,"32 canais"],[1,"Linha MHDX"],[1,"Linha IMHDX"],[2,"Até 1080p"],[2,"Até 5MP"],[2,"Até 6MP"],[2,"Até 4K"],[3,"Detecção inteligente"],[3,"IVS"],[3,"SSD compatível"],[3,"Gigabit"],[3,"Multi-box"],[4,"+1 IP"],[4,"+2 IP"],[4,"+4 IP"],[4,"+8 IP"],[4,"+16 IP"],[5,"Até 5 canais IP"],[5,"Até 6 canais IP"],[5,"Até 10 canais IP"],[5,"Até 12 canais IP"],[5,"Até 16 canais IP"],[5,"Até 18 canais IP"],[5,"Até 24 canais IP"],[5,"Até 32 canais IP"],[5,"Até 40 canais IP"],[6,"1 HD"],[6,"2 HDs"],[7,"HDMI + VGA"],[7,"HDMI + VGA + BNC"],[8,"Fast Ethernet"],[8,"Gigabit"],[9,"14 TB"],[9,"18 TB"],[9,"22 TB"],[9,"24 TB"],[10,"Detecção de face"],[10,"Função POS"],[10,"Linha/cerca virtual"],[10,"Reconhecimento facial"],[10,"Tela secundária"]],"items":{"4580120":[2,4,7,8,10,11,13,18,26,37,29,31,34,41,40],"4580467":[3,5,7,8,10,11,13,14,18,28,38,30,32,34,42,39,41,40],"4580642":[1,5,7,8,10,11,14,17,23,29,32,33,42,39,41,40],"4580645":[0,4,7,8,10,11,12,16,21,35,29,31,33,41,40],"4580649":[2,5,9,10,11,13,14,19,27,36,30,32,34,42,39,41,40,43],"4580716":[2,4,6,8,10,16,25,35,29,31,33],"4580718":[1,4,7,8,10,11,12,17,23,29,31,33,41,40],"4580760":[3,4,8,10,13,14,19,24,37,30,32,34],"4580778":[2,5,7,8,10,11,13,14,18,26,38,29,32,34,42,39,41,40,43],"4580862":[1,5,9,10,11,13,14,18,24,36,29,32,34,42,39,41,40,43],"4581037":[0,4,6,10,12,15,20,35,29,31,33],"4581042":[1,5,7,8,10,11,14,17,23,29,32,33,42,39,41,40],"4581051":[0,4,6,10,12,14,15,20,35,29,32,33],"4581091":[1,4,8,10,12,14,16,22,35,29,32,33],"4581097":[2,4,8,10,12,14,16,25,35,29,32,33],"4581250":[0,4,6,10,12,15,20,29,31,33],"4581253":[1,4,8,10,12,16,22,29,31,33],"4581257":[1,4,8,10,11,12,16,22,29,31,33],"4900022":[3,4,8,10,13,14,27,30,32,34],"4900452":[2,4,8,10,11,12,16,25,29,31,33],"4900560":[2,4,7,8,10,11,13,18,26,29,31,34,41,40]}},"NVR":{"icon":"&#128191;","groups":[{"key":"canais","label":"Canais","all":false},{"key":"armazenamento","label":"Armazenamento","all":false},{"key":"recursos","label":"Recursos","all":true},{"key":"portas_poe","label":"Portas PoE","all":false,"ficha":true},{"key":"capacidade_por_hd","label":"Capacidade por HD","all":false,"ficha":true},{"key":"saidas_de_video","label":"Saídas de vídeo","all":false,"ficha":true},{"key":"saida_hdmi_max","label":"Saída HDMI máx.","all":false,"ficha":true},{"key":"protocolo_onvif","label":"Protocolo ONVIF","all":false,"ficha":true},{"key":"porta_de_rede","label":"Porta de rede","all":false,"ficha":true},{"key":"potencia_poe_total","label":"Potência PoE total","all":false,"ficha":true},{"key":"mais_recursos","label":"Mais recursos","all":true,"ficha":true}],"opts":[[0,"4 canais"],[0,"8 canais"],[0,"16 canais"],[0,"32 canais"],[0,"64 canais"],[1,"1 HD"],[1,"2 HDs"],[1,"4 HDs"],[1,"8 HDs"],[2,"Detecção inteligente"],[2,"IVS"],[2,"Portas PoE"],[2,"Gravação 16 MP"],[2,"Planificação"],[3,"4 portas PoE"],[3,"8 portas PoE"],[3,"16 portas PoE"],[3,"24 portas PoE"],[3,"Sem PoE"],[4,"14 TB"],[4,"18 TB"],[4,"20 TB"],[4,"22 TB"],[4,"24 TB"],[5,"2 HDMI e 2 VGA"],[5,"4 HDMI e 2 VGA"],[5,"HDMI e VGA"],[6,"4K"],[6,"8K"],[6,"1080p"],[7,"Perfil S"],[7,"Perfis S, T e G"],[7,"Perfis S, T, G e M"],[8,"2 portas 2,5 Gigabit"],[8,"2 portas Gigabit"],[8,"Fast Ethernet"],[8,"Gigabit"],[9,"36 W"],[9,"72 W"],[9,"117 W"],[9,"130 W"],[9,"até 130 W"],[9,"200 W"],[9,"até 200 W"],[10,"Contagem de pessoas"],[10,"Leitura de placas"],[10,"Linha/cerca virtual"],[10,"Reconhecimento facial"]],"items":{"4300806":[2,6,9,10,11,12,13,16,41,21,26,27,32,36,47,44,45,46],"4300807":[2,6,9,10,11,12,13,16,40,26,27,31,36,47,44,45,46],"4300897":[3,7,9,10,12,13,18,23,24,28,32,34,47,44,45,46],"4300898":[4,8,9,10,12,13,18,23,24,28,32,34,47,44,45,46],"4300901":[3,7,9,10,11,12,13,16,42,23,24,28,32,36,47,44,45,46],"4301273":[2,6,9,10,11,12,13,16,43,21,26,28,31,36,47,44,45,46],"4301274":[3,7,9,10,12,13,18,21,24,28,31,34,47,44,45,46],"4301280":[4,8,9,10,12,13,18,21,24,28,31,34,47,44,45,46],"4580641":[0,5,11,14,37,19,26,29,30,35],"4580785":[3,6,18,23,26,27,30,36],"4580788":[1,5,11,15,38,19,26,29,30,35],"4580934":[2,6,9,10,11,16,39,22,26,27,30,36,47,44,45,46],"4580964":[1,5,9,10,11,15,38,22,26,27,30,35,47,44,45,46],"4581005":[2,5,9,10,18,19,26,29,30,36,47,46],"4581013":[1,5,18,19,26,29,30,35],"4581062":[0,5,18,19,26,29,30,35],"4581072":[2,6,9,10,18,22,26,27,30,36,47,44,45,46],"4581104":[3,8,9,10,12,18,23,26,27,31,34,47,44,45,46],"4581117":[3,7,9,10,11,12,16,40,23,26,27,31,36,47,44,45,46],"4581164":[3,6,9,10,12,18,23,26,27,31,36,47,44,45,46],"4581176":[2,6,9,10,12,18,23,26,27,31,36,47,44,45,46],"4581195":[2,6,9,10,11,12,16,40,23,26,27,31,36,47,44,45,46],"4581206":[1,5,9,10,11,12,15,40,26,27,31,36,47,44,45,46],"4581218":[2,5,9,10,18,22,26,29,31,36,46],"4581230":[2,6,9,10,11,16,40,20,26,29,31,36,46],"4900043":[3,6,9,10,18,23,26,27,31,36,46],"4950089":[3,7,9,10,11,12,13,16,21,24,27,31,36,47,44,45,46],"4950106":[8,9,10,12,13,18,21,25,28,31,33,47,44,45,46],"4950108":[4,8,9,10,12,13,18,21,24,27,31,34,47,44,45,46],"4950253":[1,6,9,10,12,13,18,21,26,27,31,36,47,44,45,46],"4950335":[7,9,10,11,12,13,17,21,24,27,31,36,47,44,45,46],"4950336":[2,6,9,10,11,12,13,16,43,23,26,27,31,36,47,44,45,46],"4950337":[3,7,9,10,11,12,13,16,21,24,27,31,36,47,44,45,46],"4950345":[4,8,9,10,12,13,18,21,24,27,31,34,47,44,45,46],"4950865":[4,8,9,10,12,13,18,21,25,28,32,33,47,44,45,46],"4950866":[3,8,9,10,12,13,18,21,25,28,32,33,47,44,45,46]}},"Centrais de Alarme":{"icon":"&#128680;","groups":[{"key":"zonas_com_fio","label":"Zonas com fio","all":false},{"key":"zonas_sem_fio","label":"Zonas sem fio","all":false},{"key":"particoes","label":"Partições","all":false},{"key":"usuarios","label":"Usuários","all":false},{"key":"recursos","label":"Recursos","all":true},{"key":"frequencia_sem_fio","label":"Frequência sem fio","all":false,"ficha":true},{"key":"comunicacao_de_fabrica","label":"Comunicação de fábrica","all":false,"ficha":true},{"key":"modulos_opcionais","label":"Módulos opcionais","all":false,"ficha":true},{"key":"teclados_suportados","label":"Teclados suportados","all":false,"ficha":true},{"key":"saidas_pgm","label":"Saídas PGM","all":false,"ficha":true},{"key":"mais_recursos","label":"Mais recursos","all":true,"ficha":true}],"opts":[[0,"Sem zona com fio"],[0,"4 com fio"],[0,"12 com fio"],[0,"24 com fio"],[0,"64 com fio"],[1,"20 sem fio"],[1,"24 sem fio"],[1,"48 sem fio"],[1,"64 sem fio"],[2,"1 partição"],[2,"2 partições"],[2,"4 partições"],[2,"16 partições"],[3,"30 usuários"],[3,"64 usuários"],[3,"98 usuários"],[4,"Monitorada (Contact ID)"],[4,"Teclado incluso"],[4,"Receptor embutido"],[4,"Controle remoto"],[4,"Sirene integrada"],[5,"433,92 MHz"],[5,"915 a 928 MHz"],[6,"Ethernet"],[6,"Ethernet + GPRS"],[6,"Ethernet + Wi-Fi"],[6,"Linha telefônica"],[7,"3G"],[7,"4G"],[7,"GPRS"],[7,"Linha telefônica"],[8,"Até 2 teclados"],[8,"Até 4 teclados"],[8,"Até 16 teclados"],[9,"1"],[9,"2"],[9,"Até 16"],[9,"Até 19"],[10,"Aceita expansor de zonas"],[10,"Aceita receptores adicionais"],[10,"Acesso remoto via linha"],[10,"Discagem para telefones"]],"items":{"4390176":[3,6,10,14,16,17,21,24,27,30,32,35,40,41,39],"4390179":[3,6,10,14,16,17,21,23,29,27,30,32,35,40,41,39],"4540055":[2,6,9,14,16,18,21,23,29,27,28,31,35,41,39],"4542300":[4,7,11,14,16,17,21,26,29,27,30,32,37,40,41,39,38],"4543512":[1,5,9,13,18,21,23,34],"4543516":[0,8,12,15,16,18,22,25,29,27,30,33,36,40,41],"4543578":[3,6,10,14,16,17,18,21,23,29,27,28,30,32,35,40,41,39],"4543589":[0,8,12,15,16,18,20,22,25,29,27,28,30,33,36,41],"4543590":[0,8,12,15,16,18,20,22,23,29,27,28,33,36,41]}},"Eletrificadores":{"icon":"&#9889;","groups":[{"key":"tensao","label":"Tensão","all":false},{"key":"energia","label":"Energia","all":false},{"key":"perimetro","label":"Perímetro","all":false},{"key":"saidas","label":"Saídas","all":false},{"key":"setores_sem_fio","label":"Setores sem fio","all":false},{"key":"recursos","label":"Recursos","all":true},{"key":"zonas_com_fio","label":"Zonas com fio","all":false,"ficha":true},{"key":"saidas_pgm","label":"Saídas PGM","all":false,"ficha":true},{"key":"dispositivos_sem_fio","label":"Dispositivos sem fio","all":false,"ficha":true},{"key":"tempo_de_sirene","label":"Tempo de sirene","all":false,"ficha":true}],"opts":[[0,"12.000 V"],[0,"18.000 V"],[0,"20.000 V"],[0,"21.000 V"],[1,"0,7 J"],[1,"1,2 J"],[2,"1.600 m"],[2,"3.000 m"],[2,"5.000 m"],[2,"7.000 m"],[3,"1 saída"],[3,"2 saídas"],[3,"4 saídas"],[4,"1 setor sem fio"],[4,"7 setores sem fio"],[5,"Conexão em nuvem"],[6,"1 zona com fio"],[6,"Sem zona com fio"],[7,"2 PGM"],[7,"Sem PGM"],[8,"28 dispositivos"],[8,"30 dispositivos"],[9,"Até 99 s"],[9,"Até 240 s"]],"items":{"4550002":[2,4,8,12,13,16,19,21,22],"4550003":[3,5,9,12,13,16,19,21,22],"4550004":[2,4,6,11,17,19],"4550005":[0,4,6,10,13,16,19,21,22],"4550006":[0,4,7,12,13,16,19,21,22],"4550013":[2,4,9,12,13,16,19,21,22],"4550014":[1,4,9,12,14,15,16,18,20,23]}},"Faciais":{"icon":"&#128100;","groups":[{"key":"capacidade","label":"Capacidade","all":false},{"key":"display","label":"Display","all":false},{"key":"recursos","label":"Recursos","all":true},{"key":"ambiente","label":"Ambiente","all":false,"ficha":true},{"key":"grau_de_protecao","label":"Grau de proteção","all":false,"ficha":true},{"key":"distancia_de_leitura","label":"Distância de leitura","all":false,"ficha":true},{"key":"cartoes_qr_capacidade","label":"Cartões/QR (capacidade)","all":false,"ficha":true},{"key":"porta_de_rede","label":"Porta de rede","all":false,"ficha":true},{"key":"mais_recursos","label":"Mais recursos","all":true,"ficha":true},{"key":"biometria_digital_capacidade","label":"Biometria digital (capacidade)","all":false,"ficha":true}],"opts":[[0,"3 mil usuários"],[0,"6 mil usuários"],[0,"10 mil usuários"],[0,"50 mil usuários"],[0,"100 mil usuários"],[1,"4,3 polegadas"],[1,"7 polegadas"],[1,"8 polegadas"],[2,"Biometria digital"],[2,"Cartão RFID"],[2,"QR Code"],[2,"Wi-Fi"],[2,"PoE"],[2,"Leitura da palma"],[2,"Medição de temperatura"],[3,"Interno"],[3,"Interno e externo"],[4,"IP55"],[5,"0,3 a 1,5 m"],[5,"0,3 a 1,8 m"],[5,"0,3 a 3 m"],[5,"0,5 a 2 m"],[6,"5 mil cartões"],[6,"10 mil cartões"],[6,"20 mil cartões"],[6,"100 mil cartões"],[6,"500 mil cartões"],[7,"Fast Ethernet"],[7,"Gigabit"],[8,"Anti-passback"],[8,"Detecção de máscara"],[8,"Entrada de alarme"],[8,"Interfone SIP"],[8,"Publicidade na tela"],[9,"5 mil digitais"],[9,"6 mil digitais"],[9,"10 mil digitais"]],"items":{"4300797":[2,5,9,10,11,12,16,17,18,24,27,32,29,33,31],"4680052":[0,5,9,10,11,15,18,22,27,32,29],"4680058":[0,5,8,9,10,11,15,18,34,22,27,32,29],"4680258":[2,5,8,9,10,11,12,16,17,18,24,27,32,29,31],"4680260":[3,6,8,9,10,11,16,17,19,36,25,27,32,29,33,31],"4680261":[3,6,9,10,11,16,17,19,25,27,32,29,33,31],"4680301":[2,5,8,9,10,11,16,17,18,36,24,27,32,29,30,31],"4680321":[1,5,8,9,10,15,21,35,23,27,32,29,31],"4900018":[3,6,9,10,16,17,21,25,27,29,33,30,31],"4900020":[2,5,9,10,16,17,18,24,27,32,29,30,31],"4950189":[4,7,9,10,11,15,20,26,28,31],"4950297":[4,7,8,9,10,11,16,20,36,26,27,32,29,33,31],"4950298":[4,7,9,10,11,16,20,26,27,32,29,33,31],"4950301":[4,7,9,10,11,14,15,20,26,27,32,29,30,31],"4950328":[3,6,9,10,11,14,15,19,25,27,32,29,30,31],"4950707":[4,7,9,10,11,13,16,20,26,28,32,29,31]}},"Nobreaks":{"icon":"&#128267;","groups":[{"key":"linha","label":"Linha","all":false},{"key":"topologia","label":"Topologia","all":false},{"key":"potencia_aparente","label":"Potência aparente","all":false},{"key":"forma_de_onda","label":"Forma de onda","all":false},{"key":"bateria_externa","label":"Bateria externa","all":false,"ficha":true},{"key":"baterias_internas","label":"Baterias internas","all":false,"ficha":true},{"key":"capacidade_da_bateria","label":"Capacidade da bateria","all":false,"ficha":true},{"key":"tensao_do_banco_de_baterias","label":"Tensão do banco de baterias","all":false,"ficha":true},{"key":"modulo_de_bateria_compativel","label":"Módulo de bateria compatível","all":false,"ficha":true},{"key":"modulos_externos_max","label":"Módulos externos (máx.)","all":false,"ficha":true},{"key":"tomadas","label":"Tomadas","all":false,"ficha":true},{"key":"saida_por_bornes","label":"Saída por bornes","all":false,"ficha":true},{"key":"tempo_de_transferencia","label":"Tempo de transferência","all":false,"ficha":true},{"key":"gerenciamento_remoto","label":"Gerenciamento remoto","all":false,"ficha":true}],"opts":[[0,"ATTIV"],[0,"DNB"],[0,"SNB"],[0,"GNB Senoidal"],[0,"Monofásico 120 V"],[0,"Monofásico 220 V"],[0,"Monofásico ISO"],[1,"Interativo"],[1,"Online dupla conversão"],[2,"600 VA"],[2,"700 VA"],[2,"1.000 VA"],[2,"1.200 VA"],[2,"1.500 VA"],[2,"3.000 VA"],[2,"6 kVA"],[2,"10 kVA"],[3,"Senoidal"],[3,"Semissenoidal"],[4,"Interna + banco externo (conector SB 50)"],[4,"Interna + módulo externo"],[4,"Somente banco externo (SB)"],[4,"Somente bateria interna"],[5,"1 bateria"],[5,"2 baterias"],[5,"3 baterias"],[5,"4 baterias"],[5,"6 baterias"],[5,"16 baterias"],[5,"20 baterias"],[5,"Sem bateria interna"],[6,"7 Ah"],[6,"9 Ah"],[7,"12 V"],[7,"24 V"],[7,"36 V"],[7,"48 V"],[7,"72 V"],[7,"192 V"],[7,"240 V"],[10,"1 tomada 20 A"],[10,"2 tomadas 10 A"],[10,"2 tomadas 20 A"],[10,"3 tomadas 10 A"],[10,"4 tomadas 10 A"],[10,"6 tomadas 10 A"],[10,"8 tomadas 10 A"],[12,"0 ms (online)"],[12,"< 8 ms"],[12,"< 10 ms"],[13,"Placa SNMP (PGR 801)"],[13,"Sem gerenciamento remoto"],[13,"mini-SNMP"],[8,"MB 0145 12V"],[8,"MB 0245 24V"],[8,"MB 0445 48V"],[8,"MB 0609 36V RT"],[8,"MB 0609 36V TW"],[8,"MB 0809 48V RT"],[8,"MB 1209 72V RT"],[8,"MB 1209 72V TW"],[8,"MB 1607 192V RT"],[8,"MB 1607 192V TW"],[8,"MB 2009 240V RT"],[8,"MB 2009 240V TW"],[9,"Até 1 módulo"],[9,"Até 4 módulos"],[9,"Até 5 módulos"],[11,"Com bornes (35 A)"],[11,"Com bornes (60 A)"],[11,"Com bornes"]],"items":{"4820060":[0,7,10,17,22,23,31,33,44,48,51],"4820083":[0,7,11,17,22,24,31,34,46,48,51],"4820112":[1,8,14,17,20,27,32,37,60,66,45,42,70,47,50],"4820113":[1,8,13,17,20,25,32,35,56,66,45,47,50],"4820114":[1,8,14,17,20,27,32,37,59,66,41,42,70,47,50],"4820115":[1,8,13,17,20,25,32,35,57,66,43,47,50],"4820148":[4,8,13,17,20,25,32,35,56,66,45,47,52],"4820149":[1,8,14,17,20,27,32,37,60,66,45,42,70,47,50],"4820150":[1,8,14,17,20,27,32,37,59,66,41,42,70,47,50],"4820151":[4,8,13,17,20,25,32,35,57,66,45,47,52],"4820153":[0,7,17,20,24,32,34,54,65,45,42,48,50],"4820154":[0,7,17,20,24,32,34,54,65,45,42,48,50],"4820158":[0,7,17,20,24,32,34,54,65,46,48,51],"4822015":[2,7,17,20,26,31,36,55,65,45,40,49,51],"4822019":[11,18],"4822020":[3,7,13,17,19],"4822021":[7,13,18],"4822022":[1,8,13,17,20,25,32,35,56,66,45,47,50],"4822024":[4,8,14,17,20,27,32,37,56,66,41,42,70,47,52],"4822026":[1,8,13,17,20,25,32,35,57,66,43,47,50],"4822028":[4,8,14,17,20,27,32,37,56,66,41,42,70,47,52],"4822039":[2,7,14,17,20,26,32,36,55,65,45,42,49,51],"4822041":[2,7,14,17,20,26,32,36,58,66,45,40,49,50],"4822042":[2,7,14,17,20,26,32,36,58,66,45,40,49,50],"4822047":[1,8,15,17,21,30,38,61,67,41,42,70,47,50],"4822048":[1,8,15,17,20,28,31,38,62,67,45,42,70,47,50],"4822049":[5,8,15,17,21,30,38,62,45,42,68,47,50],"4822050":[1,8,15,17,20,28,31,38,62,67,45,42,70,47,50],"4822051":[6,8,15,17,21,30,47],"4822052":[1,8,16,17,21,30,39,63,67,70,47,50],"4822053":[1,8,16,17,20,29,32,39,64,67,70,47,50],"4822054":[5,8,16,17,21,30,32,39,64,69,47,50],"4822055":[1,8,16,17,20,29,32,39,64,67,70,47,50],"4822056":[6,8,16,17,21,30,47],"4822200":[0,7,9,18,22,23,31,33,44,48,51],"4822201":[0,7,9,18,22,23,31,33,44,48,51],"4822202":[0,7,9,18,22,23,31,33,44,48,51],"4822203":[0,7,10,18,22,23,31,33,44,48,51],"4822204":[0,7,10,18,22,23,31,33,44,48,51],"4822205":[0,7,10,18,22,23,31,33,44,48,51],"4822206":[0,7,9,18,20,23,31,33,53,65,44,48,51],"4822207":[0,7,12,18,22,24,31,34,46,48,51],"4822208":[0,7,12,18,22,24,31,34,46,48,51],"4822209":[0,7,12,18,22,24,31,34,46,48,51],"4822210":[0,7,13,18,22,24,31,34,46,48,51],"4822211":[0,7,13,18,22,24,31,34,46,48,51],"4822212":[0,7,13,18,22,24,31,34,46,48,51],"4822213":[0,7,12,18,20,24,31,34,53,65,46,48,51]}},"Nobreaks Trifásicos":{"icon":"&#128268;","groups":[{"key":"potencia_aparente","label":"Potência aparente","all":false},{"key":"fases","label":"Fases","all":false},{"key":"tensao_de_entrada","label":"Tensão de entrada","all":false},{"key":"tensao_de_saida","label":"Tensão de saída","all":false},{"key":"tipo_de_bateria","label":"Tipo de bateria","all":false},{"key":"bypass_de_manutencao","label":"Bypass de manutenção","all":false},{"key":"baterias_internas","label":"Baterias internas","all":false,"ficha":true},{"key":"modulo_de_bateria_compativel","label":"Módulo de bateria compatível","all":false,"ficha":true},{"key":"modulos_externos_max","label":"Módulos externos (máx.)","all":false,"ficha":true},{"key":"paralelismo","label":"Paralelismo","all":false,"ficha":true},{"key":"gerenciamento","label":"Gerenciamento","all":false,"ficha":true}],"opts":[[0,"10 kVA"],[0,"20 kVA"],[0,"30 kVA"],[0,"40 kVA"],[0,"50 kVA"],[0,"60 kVA"],[0,"80 kVA"],[0,"100 kVA"],[0,"120 kVA"],[0,"160 kVA"],[0,"200 kVA"],[1,"Somente 3:3"],[1,"3:3 + 3:1"],[1,"3:3 + 3:1 + 1:1"],[2,"220 V (3F+N+T)"],[2,"220 V (3F+N+T) ou 127 V (F+N+T)"],[2,"380 V (3F+N+T)"],[2,"380 V (3F+N+T) ou 220 V (F+N+T)"],[3,"220 V (3F+N+T)"],[3,"220 V (3F+N+T) ou 127 V (F+N+T)"],[3,"380 V (3F+N+T)"],[3,"380 V (3F+N+T) ou 220 V (F+N+T)"],[4,"Bateria externa"],[4,"Bateria interna"],[4,"Sem bateria incluída"],[5,"Incluso"],[5,"Vendido separadamente"],[6,"16 baterias 12V 9Ah"],[6,"20 baterias 12V 9Ah"],[6,"32 baterias 12V 9Ah"],[6,"40 baterias 12V 9Ah"],[6,"60 baterias 12V 9Ah"],[6,"64 baterias 12V 9Ah"],[6,"Espaço interno, baterias não inclusas"],[6,"Sem espaço interno (banco externo)"],[7,"MB TRI 1609 192V RT"],[7,"MB TRI 6409 384V TW 126A"],[7,"MB TRI 6409 384V TW 63A"],[7,"GB 8009 TW 126A"],[7,"Banco customizado conforme autonomia"],[9,"Paralelismo até 4 nobreaks"],[10,"RS-485"],[10,"RS-485 + RS-232/MODBUS"],[10,"SNMP (PGR 502S)"],[8,"Até 5 módulos"],[8,"Até 10 módulos"]],"items":{"4820130":[3,12,16,21,24,25,33,36,44,40,41,43],"4820131":[1,13,17,21,22,26,34,35,45,40,41,43],"4820132":[1,13,17,21,23,25,29,37,44,40,41,43],"4820133":[1,13,17,21,24,25,33,37,44,40,41,43],"4820134":[3,12,16,21,23,25,32,36,44,40,41,43],"4820163":[1,11,14,18,23,25,30,38,44,40,41,43],"4820164":[0,13,17,21,23,25,27,38,44,40,41,43],"4820165":[0,11,14,18,23,25,28,38,44,40,41,43],"4820166":[1,12,14,19,22,26,34,35,45,40,41,43],"4820167":[0,13,15,19,22,26,34,35,44,40,41,43],"4820168":[7,11,14,18,22,25,34,39,40,42,43],"4820169":[7,11,16,20,22,25,34,39,40,42,43],"4820170":[6,11,16,20,22,25,34,39,40,42,43],"4820171":[5,11,16,20,22,25,34,39,40,42,43],"4820172":[5,11,14,18,22,25,34,39,40,42,43],"4820173":[3,11,14,18,22,25,34,39,40,42,43],"4820174":[6,11,14,18,22,25,34,39,40,42,43],"4820177":[0,13,17,21,24,25,33,38,44,40,41,43],"4820178":[0,11,14,18,24,25,33,38,44,40,41,43],"4820179":[1,11,14,18,24,25,33,38,44,40,41,43],"4820180":[0,13,17,21,22,26,34,35,44,40,41,43],"4820182":[3,12,16,21,22,26,34,35,45,40,41,43],"4820183":[2,12,16,21,22,26,34,35,45,40,41,43],"4820186":[2,11,14,18,23,25,31,38,44,40,41,43],"4820188":[2,11,14,18,24,25,33,38,44,40,41,43],"4820195":[2,12,16,21,23,25,32,36,44,40,41,43],"4820198":[2,12,16,21,24,25,33,36,44,40,41,43],"4820199":[4,11,14,18,22,25,34,39,40,42,43],"4820217":[8,11,16,20,22,25,34,39,40,42,43],"4820218":[8,11,14,18,22,25,34,39,40,42,43],"4820219":[9,11,16,20,22,25,34,39,40,42,43],"4820221":[10,11,16,20,22,25,34,39,40,42,43]}}};
+  // Térmicas entram nas abas de câmeras (Fixas / Speed Domes) com o filtro "Câmera térmica"
+  (function mergeTermicas(C) {
+    const T = C['Térmicas']; if (!T) return; delete C['Térmicas'];
+    const SD_TERM = ['4950283', '4950305']; // VIP 7200 SD TM (speed domes térmicas)
+    const MAP = { 'Lente térmica': ['Lente térmica', false, false], 'Alcance IR visual': ['Alcance IR', false, false], 'Recursos térmicos': ['Recursos térmicos', true, false], 'Recursos': ['Recursos', true, false] };
+    const slug = s => s.normalize('NFKD').replace(/[^\x00-\x7f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+    const grp = (cat, label, all, ficha) => { let i = cat.groups.findIndex(g => g.label === label); if (i >= 0) return i; const g = { key: slug(label), label, all: !!all }; if (ficha) g.ficha = true; cat.groups.push(g); return cat.groups.length - 1; };
+    const opt = (cat, gi, label) => { let i = cat.opts.findIndex(o => o[0] === gi && o[1] === label); if (i >= 0) return i; cat.opts.push([gi, label]); return cat.opts.length - 1; };
+    for (const code of Object.keys(T.items)) {
+      const cat = C[SD_TERM.includes(code) || code in C['Speed Domes'].items ? 'Speed Domes' : 'Câmeras Fixas'];
+      const list = cat.items[code] || (cat.items[code] = []);
+      list.push(opt(cat, grp(cat, 'Câmera térmica'), 'Térmica'));
+      for (const oi of T.items[code]) {
+        const [tgi, label] = T.opts[oi], tg = T.groups[tgi];
+        const m = MAP[tg.label] || [tg.label, tg.all, tg.ficha];
+        const n = opt(cat, grp(cat, m[0], m[1], m[2]), label);
+        if (!list.includes(n)) list.push(n);
+      }
+      if (SD_TERM.includes(code)) for (const [g, l] of [['Resolução', '4 MP'], ['Zoom óptico', '16x'], ['Compensação de luz (WDR)', 'DWDR (digital)'], ['Entradas de alarme', '2 entradas']]) {
+        const n = opt(cat, grp(cat, g), l); if (!list.includes(n)) list.push(n);
+      }
+    }
+    for (const name of ['Câmeras Fixas', 'Speed Domes']) {
+      const cat = C[name], old = cat.groups;
+      const perm = old.map((g, i) => i).sort((a, b) => {
+        const r = g => g.label === 'Câmera térmica' ? 0 : g.ficha ? 2 : 1;
+        return r(old[a]) - r(old[b]) || a - b;
+      });
+      const inv = {}; perm.forEach((o, n) => { inv[o] = n; });
+      cat.groups = perm.map(i => old[i]);
+      cat.opts = cat.opts.map(([gi, l]) => [inv[gi], l]);
+    }
+  })(HUB_CATALOG);
+  // Campos extras lidos das fichas técnicas (datasheets) baixadas do site da Intelbras, 12/2026
+  const FICHA_EXTRA = {"Speed Domes":{"g":["Iluminação","Baixa luminosidade","Tamanho do sensor","Microfone embutido","Compressão de vídeo"],"v":[[0,"Infravermelho (IR)"],[0,"Luz branca (Full Color)"],[1,"Starlight"],[2,"1/1.8\""],[2,"1/2.7\""],[2,"1/2.8\""],[3,"Sim"],[4,"H.265"],[4,"H.265+"]],"i":{"1950220":[8,0,5,2],"1950416":[8,0,3,2],"1950418":[8,0,3,2],"4300071":[8,1,0,3],"4570009":[7,0,3,2],"4570016":[8,1,0,6,5],"4570021":[8,0,5,2],"4570024":[7,5,2],"4570028":[8,1,0,6,5],"4570029":[8,1,0,6,5],"4950103":[8,0,5,2],"4950160":[7,0,5,2],"4950162":[8,0,5,2],"4950255":[8,0,5,2],"4950283":[7,0,4],"4950332":[8,0,5],"4950780":[8,0,5,2],"4950801":[8,1,0],"4950805":[8,1,0,6,5]}},"Câmeras Fixas":{"g":["Iluminação","Baixa luminosidade","Tamanho do sensor","Microfone embutido","Compressão de vídeo"],"v":[[0,"Infravermelho (IR)"],[0,"Luz branca (Full Color)"],[1,"Starlight"],[2,"1/1.7\""],[2,"1/1.8\""],[2,"1/2.5\""],[2,"1/2.7\""],[2,"1/2.8\""],[2,"1/2.9\""],[2,"1/3\""],[2,"1/3.2\""],[3,"Sim"],[4,"H.265"],[4,"H.265+"]],"i":{"1950404":[13,0,3],"1950575":[13,0,4],"4300020":[13,1,4],"4300032":[13,1,4],"4300041":[12,1,0,4],"4300208":[13,0,5],"4300356":[13,0,4],"4300490":[12,1,0,6],"4300492":[13,0,11,6],"4300696":[13,1,0,11,6],"4300697":[13,1,0,11,6],"4300889":[13,1,0,11,6],"4301392":[13,1,0,11,4],"4301393":[13,1,0,11,4],"4301394":[13,1,0,11,4],"4301395":[13,1,0,11,4],"4301396":[12,0,7],"4301768":[13,1,0,11,4],"4301770":[13,1,0,11,4],"4301771":[13,1,0,11,4],"4564036":[12,0,9],"4564037":[12,0,9],"4564045":[13,11,6],"4564068":[13,0,7,2],"4564069":[13,0,11,7,2],"4564214":[12,0,7],"4564215":[12,0,7],"4564216":[13,0,6,2],"4570001":[12,1,7],"4570002":[12,1,7],"4570004":[13,0,7,2],"4570005":[13,0,11,9,2],"4570006":[13,0,7,2],"4570007":[13,0,11,9,2],"4570017":[13,0,11,8,2],"4570018":[13,0,11,8,2],"4570019":[13,0,11,7,2],"4570020":[13,0,11,7],"4570023":[13,0,11,6],"4570027":[13,1,0,11,8,2],"4570032":[13,1,0,11,8,2],"4570034":[13,1,0,11,9],"4570036":[13,1,0,11,9],"4570037":[12,0,11,9],"4570038":[12,0,9],"4570041":[13,0,10],"4570042":[13,0,10],"4570043":[13,0,9],"4570044":[13,0,9],"4570045":[13,0,11,7],"4570046":[13,0,11,7],"4570048":[12,0,11,4],"4570049":[12,0,11,9],"4570050":[12,0,11,9],"4570051":[13,0,11,8],"4570052":[13,0,11,8],"4570056":[13,1,0,11,8],"4570057":[12,0,11,9],"4570058":[13,1,0,11,8],"4570059":[12,0,11,10],"4570066":[13,1,0,11,7],"4570067":[13,1,0,11,7],"4570070":[13,1,0,7],"4570071":[13,1,0,7],"4570072":[13,1,11,8],"4900002":[13,1,11,8],"4900011":[13,1,0,11,7],"4900014":[12,1,0,11,7],"4900015":[13,1,0,11,7],"4900027":[12,1,0,11,7],"4900373":[13,1,0,11,8,2],"4900456":[12,1,0,11,7],"4900461":[12,1,0,11,7],"4900503":[13,1,0,11,8,2],"4950034":[12,0,4],"4950036":[13,0,4],"4950040":[13,0,4],"4950066":[12,0,11,7,2],"4950079":[13,0,4],"4950088":[13,0,4],"4950119":[13,0,4],"4950122":[13,0,11,6],"4950124":[13,0,11,6],"4950161":[13,0],"4950168":[12,0],"4950241":[13,0,7,2],"4950242":[12,0,7,2],"4950261":[12,0,11,4],"4950279":[13,0,6,2],"4950280":[12,0,3],"4950307":[12,0,6],"4950308":[12,0,6],"4950309":[12,0,6],"4950310":[12,0,6],"4950311":[12,0,6],"4950313":[12,0,6],"4950314":[12,0,6],"4950315":[12,0,6],"4950316":[12,0,6],"4950661":[13,0,4],"4950668":[13,0,6,2],"4950684":[13,0,11,7,2],"4950817":[12,0,7]}},"NVR":{"g":["Compressão de vídeo","Câmera IP até","Banda de entrada","Áudio"],"v":[[0,"H.265+"],[1,"8 MP"],[1,"12 MP"],[1,"16 MP"],[1,"32 MP"],[2,"80 Mbps"],[2,"128 Mbps"],[2,"320 Mbps"],[2,"384 Mbps"],[2,"448 Mbps"],[2,"512 Mbps"],[2,"640 Mbps"],[3,"Bidirecional"]],"i":{"4300806":[0,4,7,12],"4300807":[0,4,12],"4300897":[0,4,9,12],"4300898":[0,4,9,12],"4300901":[0,4,9,12],"4301273":[0,4,10,12],"4301274":[0,4,10,12],"4301280":[0,4,10,12],"4580641":[0,1,5,12],"4580788":[0,1,5,12],"4580964":[0,5,12],"4581005":[0,2,12],"4581013":[0,1,5,12],"4581062":[0,1,5,12],"4581072":[0,6,12],"4581104":[0,3,12],"4581117":[0,3,12],"4581164":[0,3,12],"4581176":[0,3,12],"4581195":[0,3,12],"4581206":[0,3,12],"4581218":[0,2,12],"4581230":[0,2,12],"4900043":[0,2,12],"4950089":[0,4,8,12],"4950106":[0,4,11,12],"4950108":[0,4,8,12],"4950335":[0,4,8,12],"4950336":[0,4,10,12],"4950337":[0,4,10,12],"4950345":[0,4,10,12],"4950865":[0,4,11,12],"4950866":[0,4,11,12]}},"DVR":{"g":["Compressão de vídeo","Áudio"],"v":[[0,"H.264"],[0,"H.265+"],[1,"Bidirecional"]],"i":{"4580120":[1,2],"4580467":[1,2],"4580642":[1,2],"4580645":[1,2],"4580649":[1,2],"4580716":[1,2],"4580718":[0],"4580760":[1,2],"4580862":[1,2],"4581042":[1,2],"4581051":[1,2],"4581091":[1,2],"4581097":[1,2],"4581250":[0],"4581253":[1,2],"4900022":[1,2],"4900452":[1,2],"4900560":[1,2]}},"Nobreaks":{"g":["Potência ativa","Tensão de entrada","Display","Comunicação","Níveis de proteção"],"v":[[0,"180 W"],[0,"300 W"],[0,"350 W"],[0,"360 W"],[0,"450 W"],[0,"500 W"],[0,"600 W"],[0,"750 W"],[0,"1 kW"],[0,"1,26 kW"],[0,"1,35 kW"],[0,"1,4 kW"],[0,"1,68 kW"],[0,"2,1 kW"],[0,"2,24 kW"],[0,"2,7 kW"],[0,"6 kW"],[0,"10 kW"],[1,"Bivolt automático"],[1,"Monovolt"],[2,"LCD"],[3,"RS-232"],[3,"USB"],[4,"8 níveis"],[4,"9 níveis"]],"i":{"4820060":[2,18,24],"4820083":[5,18,24],"4820112":[15,19,22,21,20],"4820113":[10,19,22,21,20],"4820114":[15,19,22,21,20],"4820115":[10,19,22,21,20],"4820148":[10,19,22,21,20],"4820151":[10,19,22,21,20],"4820153":[12,18,22],"4820154":[14,18,22],"4820158":[9,18,22],"4822015":[11,18,22,23],"4822019":[4,19],"4822020":[8,19],"4822021":[8,19],"4822022":[10,19,22,21,20],"4822024":[15,19,22,21,20],"4822026":[10,19,22,21,20],"4822028":[15,19,22,21,20],"4822039":[13,18,22,21,20,23],"4822041":[13,19,22,21,20,23],"4822042":[13,18,22,21,20,23],"4822048":[16,19,22,21,20],"4822049":[16,19,22,21,20],"4822050":[16,22,21,20],"4822051":[16,22,21,20],"4822052":[17,19,22,21,20],"4822053":[17,19,22,21,20],"4822054":[17,19,22,21,20],"4822055":[17,22,21,20],"4822056":[17,22,21,20],"4822200":[1,19,24],"4822201":[1,19,24],"4822202":[1,18,24],"4822203":[2,19,24],"4822204":[2,19,24],"4822205":[2,18,24],"4822206":[0,18,24],"4822207":[6,19,24],"4822208":[6,19,24],"4822209":[6,18,24],"4822210":[7,19,24],"4822211":[7,19,24],"4822212":[7,18,24],"4822213":[3,18,24]}}};
+  (function mergeFichaExtra(C, X) {
+    const slug = s => s.normalize('NFKD').replace(/[^\x00-\x7f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+    for (const [name, x] of Object.entries(X)) {
+      const cat = C[name]; if (!cat) continue;
+      const gmap = x.g.map(label => {
+        let i = cat.groups.findIndex(g => g.label === label);
+        if (i < 0) { cat.groups.push({ key: slug(label), label, all: false, ficha: true }); i = cat.groups.length - 1; }
+        return i;
+      });
+      const vmap = x.v.map(([gi, label]) => {
+        const g = gmap[gi]; let i = cat.opts.findIndex(o => o[0] === g && o[1] === label);
+        if (i < 0) { cat.opts.push([g, label]); i = cat.opts.length - 1; }
+        return i;
+      });
+      for (const [code, list] of Object.entries(x.i)) {
+        const it = cat.items[code]; if (!it) continue;
+        for (const v of list) if (!it.includes(vmap[v])) it.push(vmap[v]);
+      }
+    }
+  })(HUB_CATALOG, FICHA_EXTRA);
+
+  // Linhas sem comparativo aberto no Hub (mantidas com classificação automática)
+  const LEGACY_SCHEMAS = {
     'Câmeras Analógicas': {
       icon: '&#127909;',
       fields: [
@@ -1444,21 +1675,6 @@ tr.detail-row td {
         { key: 'linha',      label: 'Linha' },
       ],
     },
-    'Gravadores': {
-      icon: '&#128190;',
-      fields: [
-        { key: 'tipo',       label: 'Tipo (NVR / DVR)' },
-        { key: 'canais',     label: 'Canais' },
-        { key: 'resMax',     label: 'Resolução Máx.' },
-        { key: 'baiasHd',    label: 'Armazenamento (HDs)' },
-        { key: 'poe',        label: 'Portas PoE' },
-        { key: 'hd',         label: 'Com HD' },
-        { key: 'ia',         label: 'Inteligência Artificial (IA)' },
-        { key: 'serie',      label: 'Série' },
-        { key: 'linha',      label: 'Linha' },
-        { key: 'saidas',     label: 'Saídas de Vídeo' },
-      ],
-    },
     'Switches': {
       icon: '&#128268;',
       fields: [
@@ -1469,46 +1685,31 @@ tr.detail-row td {
         { key: 'layer',       label: 'Layer' },
       ],
     },
-    'Nobreaks': {
-      icon: '&#128267;',
-      fields: [
-        { key: 'linha',      label: 'Linha' },
-        { key: 'topologia',  label: 'Topologia' },
-        { key: 'onda',       label: 'Forma de Onda' },
-        { key: 'fases',      label: 'Fases' },
-        { key: 'potencia',   label: 'Potência (VA / kVA)' },
-        { key: 'tensao',     label: 'Tensão' },
-        { key: 'formato',    label: 'Formato' },
-      ],
-    },
-    'Faciais': {
-      icon: '&#128100;',
-      fields: [
-        { key: 'usuarios',   label: 'Capacidade de Usuários' },
-        { key: 'display',    label: 'Display' },
-        { key: 'ambiente',   label: 'Ambiente' },
-        { key: 'recursos',   label: 'Recursos', multi: true },
-      ],
-    },
-    'Centrais de Alarme': {
-      icon: '&#128680;',
-      fields: [
-        { key: 'zonasFio',    label: 'Zonas com Fio' },
-        { key: 'zonasSemFio', label: 'Zonas sem Fio' },
-        { key: 'particoes',   label: 'Partições' },
-        { key: 'recursos',    label: 'Recursos', multi: true },
-      ],
-    },
-    'Eletrificadores': {
-      icon: '&#9889;',
-      fields: [
-        { key: 'tensao',     label: 'Tensão' },
-        { key: 'energia',    label: 'Energia' },
-        { key: 'perimetro',  label: 'Perímetro Linear' },
-        { key: 'recursos',   label: 'Recursos', multi: true },
-      ],
-    },
   };
+
+  const HUB_INDEX = new Map();
+  const TECH_SCHEMAS = {};
+  (function buildHubSchemas() {
+    const order = ['Câmeras Fixas', 'Speed Domes', 'Câmeras Analógicas', 'DVR', 'NVR',
+      'Centrais de Alarme', 'Eletrificadores', 'Faciais', 'Nobreaks', 'Nobreaks Trifásicos', 'Switches'];
+    for (const name of order) {
+      if (LEGACY_SCHEMAS[name]) { TECH_SCHEMAS[name] = LEGACY_SCHEMAS[name]; continue; }
+      const h = HUB_CATALOG[name];
+      if (!h) continue;
+      const fields = h.groups.map(g => ({ key: g.key, label: g.label, multi: true, all: !!g.all, ficha: !!g.ficha, options: [] }));
+      for (const [gi, label] of h.opts) fields[gi].options.push(label);
+      TECH_SCHEMAS[name] = { icon: h.icon, hub: true, fields };
+      for (const [code, idxs] of Object.entries(h.items)) {
+        const t = {};
+        for (const i of idxs) {
+          const [gi, label] = h.opts[i];
+          const k = h.groups[gi].key;
+          (t[k] = t[k] || []).push(label);
+        }
+        HUB_INDEX.set(code, { cat: name, tech: t });
+      }
+    }
+  })();
 
   const TECH_CAT_ORDER = Object.keys(TECH_SCHEMAS);
 
@@ -1602,9 +1803,19 @@ tr.detail-row td {
     return s;
   }
 
+  // Converte número vindo do Excel: "1234.5" (célula numérica), "1.234,56" ou "R$ 1.234,56" (texto pt-BR).
+  function parseNumBR(val) {
+    if (val === null || val === undefined) return NaN;
+    if (typeof val === 'number') return val;
+    let t = String(val).replace(/R\$|%|\s/g, '');
+    if (!t) return NaN;
+    if (t.includes(',')) t = t.replace(/\./g, '').replace(',', '.');
+    return Number(t);
+  }
+
   function parsePrice(val) {
     if (val === null || val === undefined || val === '') return null;
-    const n = typeof val === 'number' ? val : parseFloat(String(val).replace(',', '.'));
+    const n = parseNumBR(val);
     if (!Number.isFinite(n) || n <= 0) return null;
     return Math.round(n * 100) / 100;
   }
@@ -1616,9 +1827,11 @@ tr.detail-row td {
 
   function parsePct(val) {
     if (val === null || val === undefined || val === '' || val === '-') return null;
-    const n = parseFloat(String(val).replace(',', '.'));
+    const isPctText = /%/.test(String(val));
+    const n = parseNumBR(val);
     if (!Number.isFinite(n)) return null;
-    return Math.round(n * 10000) / 100;
+    // "18%" em texto já vem em pontos percentuais; célula numérica vem como fração (0,18).
+    return isPctText ? Math.round(n * 100) / 100 : Math.round(n * 10000) / 100;
   }
 
   function excelSerialToDate(val) {
@@ -1863,6 +2076,41 @@ tr.detail-row td {
     return strings;
   }
 
+  // Cabeçalhos: ignora acentos, pontuação, espaços e quebras de linha ("Qtd. Múltipla" = "qtd multipla").
+  function normHeader(val) {
+    return normSearch(cleanText(val)).replace(/[^a-z0-9]/g, '');
+  }
+  const HEADER_ALIASES = {
+    'codigo produto': ['codigo do produto', 'cod produto', 'cod. produto'],
+    'codigo produto intelbras': ['codigo intelbras', 'cod produto intelbras'],
+    'preco referencia': ['preco de referencia', 'preco ref', 'preco ref.'],
+    'produto/resumo': ['produto resumo', 'resumo', 'produto'],
+    'descricao do produto': ['descricao produto', 'descricao'],
+    'qtd. multipla': ['qtd multipla', 'quantidade multipla', 'qtde multipla'],
+    'segm. portfolio': ['segmento portfolio', 'segm portfolio'],
+    'observacoes': ['observacao', 'obs'],
+  };
+  function buildHeaderMap(cells) {
+    const m = new Map();
+    for (const [ci, v] of cells.entries()) {
+      const k = normHeader(v);
+      if (k && !m.has(k)) m.set(k, ci);
+    }
+    return m;
+  }
+  function headerCol(hm, key) {
+    let ci = hm.get(normHeader(key));
+    if (ci) return ci;
+    for (const alt of (HEADER_ALIASES[key] || [])) {
+      ci = hm.get(normHeader(alt));
+      if (ci) return ci;
+    }
+    return 0;
+  }
+  function missingHeaders(hm, keys) {
+    return keys.filter(k => !headerCol(hm, k));
+  }
+
   function parseWorkbookMap(wbXml, relsXml) {
     const relMap = new Map();
     const relRe = /<Relationship\b[^>]*>/g;
@@ -1897,6 +2145,7 @@ tr.detail-row td {
   function parseRowCells(rowInnerXml, sharedStrings) {
     const cells = new Map();
     let pos = 0;
+    let lastCol = 0;
     const len = rowInnerXml.length;
 
     while (pos < len) {
@@ -1904,14 +2153,19 @@ tr.detail-row td {
       if (cs === -1) break;
       const cTagEnd = rowInnerXml.indexOf('>', cs);
       if (cTagEnd === -1) break;
-      if (rowInnerXml[cTagEnd - 1] === '/') { pos = cTagEnd + 1; continue; }
+      if (rowInnerXml[cTagEnd - 1] === '/') {
+        const rE = /\br="([A-Za-z]+)\d+"/.exec(rowInnerXml.slice(cs, cTagEnd));
+        lastCol = rE ? colLettersToIndex(rE[1]) : lastCol + 1;
+        pos = cTagEnd + 1; continue;
+      }
       const cEnd = rowInnerXml.indexOf('</c>', cTagEnd);
       if (cEnd === -1) break;
 
       const openTag = rowInnerXml.slice(cs, cTagEnd);
       const rM = /\br="([A-Za-z]+)\d+"/.exec(openTag);
-      if (rM) {
-        const colIdx = colLettersToIndex(rM[1]);
+      {
+        const colIdx = rM ? colLettersToIndex(rM[1]) : lastCol + 1;
+        lastCol = colIdx;
         const tM = /\bt="([^"]+)"/.exec(openTag);
         const cType = tM ? tM[1] : '';
         const inner = rowInnerXml.slice(cTagEnd + 1, cEnd);
@@ -2058,8 +2312,11 @@ tr.detail-row td {
         sharedStrings = parseSharedStrings(ssXml);
       }
 
-      const peIdx = sharedStrings.findIndex(s => s.trim().toUpperCase() === 'PE');
-      const peTagToken = peIdx >= 0 ? `<v>${peIdx}</v>` : null;
+      // Pré-filtro rápido de linhas PE: considera todas as entradas "PE" do dicionário
+      // (ex.: "PE" e "PE "). Se a planilha gravar PE de outra forma, o pré-filtro é desligado.
+      const peTagTokens = [];
+      sharedStrings.forEach((s, i) => { if (s.trim().toUpperCase() === 'PE') peTagTokens.push(`<v>${i}</v>`); });
+      const importWarnings = [];
 
       let monthLabel = '';
       if (sheetOrient && entries.has(sheetOrient.path)) {
@@ -2082,9 +2339,10 @@ tr.detail-row td {
       const productMap = new Map();
 
       const fastCheckPE = (inner) => {
-        if (!hMap) return true;
-        if (peTagToken && inner.indexOf(peTagToken) === -1) return false;
-        return true;
+        if (!hMap || !peTagTokens.length) return true;
+        if (inner.indexOf('inlineStr') !== -1 || inner.indexOf('t="str"') !== -1) return true;
+        for (let i = 0; i < peTagTokens.length; i++) if (inner.indexOf(peTagTokens[i]) !== -1) return true;
+        return false;
       };
 
       await streamWorksheetRows(
@@ -2093,17 +2351,18 @@ tr.detail-row td {
         sharedStrings,
         (rn, cells) => {
           if (!hMap) {
-            const vals = Array.from(cells.values()).map(v => normSearch(cleanText(v)));
-            if (vals.includes('tabela') && (vals.includes('codigo produto') || vals.includes('uf destino'))) {
-              hMap = new Map();
+            const hm = buildHeaderMap(cells);
+            if (hm.has('tabela') && (headerCol(hm, 'codigo produto') || hm.has('ufdestino'))) {
+              hMap = hm;
               headerRow = rn;
-              for (const [colIdx, val] of cells.entries()) hMap.set(normSearch(cleanText(val)), colIdx);
+              const miss = missingHeaders(hm, ['codigo produto', 'uf destino', 'pp', 'psd', 'pscf', 'preco referencia', 'produto/resumo']);
+              if (miss.length) importWarnings.push('Tabela sem coluna(s): ' + miss.join(', '));
             }
             return;
           }
           if (rn <= headerRow) return;
 
-          const get = (key) => { const ci = hMap.get(key); return ci ? (cells.get(ci) || '') : ''; };
+          const get = (key) => { const ci = headerCol(hMap, key); return ci ? (cells.get(ci) || '') : ''; };
           if (cleanText(get('uf destino')).toUpperCase() !== 'PE') return;
 
           const codigo = cleanText(get('codigo produto'));
@@ -2161,7 +2420,9 @@ tr.detail-row td {
         fastCheckPE
       );
 
+      if (!hMap) throw new Error('Cabeçalho da aba "Tabela" não reconhecido (esperado: Tabela, Código Produto, UF Destino...).');
       const products = Array.from(productMap.values());
+      if (!products.length) throw new Error('Nenhum produto com UF Destino = PE encontrado na aba "Tabela".');
 
       // Khomp
       const khomp = [];
@@ -2171,16 +2432,15 @@ tr.detail-row td {
         let kMap = null, kHeader = 0;
         await streamWorksheetRows(file, entries.get(sheetKhomp.path), sharedStrings, (rn, cells) => {
           if (!kMap) {
-            const vals = Array.from(cells.values()).map(v => normSearch(cleanText(v)));
-            if (vals.includes('uf destino') && vals.includes('codigo produto')) {
-              kMap = new Map();
+            const hm = buildHeaderMap(cells);
+            if (hm.has('ufdestino') && headerCol(hm, 'codigo produto')) {
+              kMap = hm;
               kHeader = rn;
-              for (const [ci, v] of cells.entries()) kMap.set(normSearch(cleanText(v)), ci);
             }
             return;
           }
           if (rn <= kHeader) return;
-          const get = (k) => { const ci = kMap.get(k); return ci ? (cells.get(ci) || '') : ''; };
+          const get = (k) => { const ci = headerCol(kMap, k); return ci ? (cells.get(ci) || '') : ''; };
           if (cleanText(get('uf destino')).toUpperCase() !== 'PE') return;
 
           const codKhomp = cleanText(get('codigo produto'));
@@ -2225,16 +2485,15 @@ tr.detail-row td {
         let eMap = null, eHeader = 0;
         await streamWorksheetRows(file, entries.get(sheetEnc.path), sharedStrings, (rn, cells) => {
           if (!eMap) {
-            const vals = Array.from(cells.values()).map(v => normSearch(cleanText(v)));
-            if (vals.includes('codigo produto') && (vals.includes('substituto direto') || vals.includes('data'))) {
-              eMap = new Map();
+            const hm = buildHeaderMap(cells);
+            if (headerCol(hm, 'codigo produto') && (hm.has('substitutodireto') || hm.has('data'))) {
+              eMap = hm;
               eHeader = rn;
-              for (const [ci, v] of cells.entries()) eMap.set(normSearch(cleanText(v)), ci);
             }
             return;
           }
           if (rn <= eHeader) return;
-          const get = (k) => { const ci = eMap.get(k); return ci ? (cells.get(ci) || '') : ''; };
+          const get = (k) => { const ci = headerCol(eMap, k); return ci ? (cells.get(ci) || '') : ''; };
           const codigo = cleanText(get('codigo produto'));
           if (!codigo) return;
 
@@ -2276,6 +2535,7 @@ tr.detail-row td {
           monthLabel: monthLabel || file.name.replace(/\.xlsx$/i, ''),
           importedAt: new Date().toLocaleString('pt-BR'),
           counts: { pe: products.length, khomp: khomp.length, encerrados: encerrados.length },
+          warnings: importWarnings,
         },
         products,
         khomp,
@@ -2295,6 +2555,10 @@ tr.detail-row td {
       await new Promise(r => setTimeout(r, 250));
       modal.classList.remove('visible');
       showToast(`Tabela carregada em ${elapsed}s (${products.length.toLocaleString('pt-BR')} PE · ${khomp.length} Khomp · ${encerrados.length.toLocaleString('pt-BR')} Encerrados).`, 'ok');
+      if (importWarnings.length) {
+        console.warn('Avisos da importação:', importWarnings);
+        setTimeout(() => showToast('Atenção: ' + importWarnings.join(' · ') + '. Confira se a Intelbras mudou o layout da planilha.', 'err'), 3200);
+      }
     } catch (err) {
       console.error(err);
       modal.classList.remove('visible');
@@ -2373,6 +2637,147 @@ tr.detail-row td {
   }
 
   function enrichProductTech(r, recModelIdx) {
+    const hub = HUB_INDEX.get(String(r.codigo || '').trim());
+    if (hub) {
+      r.techCat = hub.cat;
+      r.tech = hub.tech;
+      r.techSrc = 'hub';
+    } else {
+      enrichProductTechLegacy(r, recModelIdx);
+      if (r.tech) legacyToHub(r);
+      r.techSrc = r.tech ? 'auto' : '';
+    }
+    if (r.tech) {
+      const flat = [];
+      for (const v of Object.values(r.tech)) {
+        if (Array.isArray(v)) flat.push(...v);
+        else if (v) flat.push(v);
+      }
+      r._s = normSearch(`${r.codigo} ${r.resumo} ${r.descricao} ${r.segmento} ${r.familia} ${r.techCat} ${flat.join(' ')}`);
+    }
+  }
+
+  // Converte a classificação automática (produtos fora do Hub) para os grupos/rótulos do Hub
+  function legacyToHub(r) {
+    const t = r.tech || {};
+    const out = {};
+    const add = (k, v) => { if (!v) return; const a = (out[k] = out[k] || []); if (!a.includes(v)) a.push(v); };
+    const arr = (v) => Array.isArray(v) ? v : (v ? [v] : []);
+    const mp = (s) => { const m = /(\d+)\s*MP/i.exec(s || ''); return m ? (+m[1]) + ' MP' : (/\bHD\b/i.test(s || '') ? 'HD' : ''); };
+    const irM = (s) => { const m = /(\d+)\s*m\b/i.exec(s || ''); return (m && +m[1] > 0) ? (+m[1]) + ' m' : ''; };
+    const fmtVA = (s) => {
+      const m = /(\d+(?:[.,]\d+)?)\s*(kva|va)\b/i.exec(s || '');
+      if (!m) return '';
+      const n = parseFloat(m[1].replace(',', '.'));
+      return m[2].toLowerCase() === 'kva' ? `${String(n).replace('.', ',')} kVA` : `${n.toLocaleString('pt-BR')} VA`;
+    };
+    const IVS = {
+      'Linha / Cerca Virtual': ['Linha virtual', 'Cerca virtual'],
+      'Reconhecimento Facial': ['Reconhecimento facial'],
+      'Detecção Facial': ['Detecção de face'],
+      'Contagem de Pessoas': ['Contagem de pessoa'],
+      'Mapa de Calor': ['Mapa de calor'],
+      'Objeto Abandonado': ['Objeto abandonado/retirado'],
+    };
+    switch (r.techCat) {
+      case 'Câmeras IP': {
+        const recs = arr(t.recursos);
+        if (arr(t.tecnologia).includes('Térmica')) {
+          // Térmicas ficam dentro das abas de câmeras, com o filtro "Câmera térmica"
+          r.techCat = /speed|ptz/i.test(t.case || '') ? 'Speed Domes' : 'Câmeras Fixas';
+          add('camera_termica', 'Térmica');
+          if (recs.includes('Medição de temperatura')) add('recursos_termicos', 'Medição de temperatura');
+          for (const x of recs) if (x === 'Áudio' || x === 'Alarme') add('recursos', x);
+          if (r.techCat === 'Câmeras Fixas' && (t.case === 'Bullet' || t.case === 'Dome')) add('tipo_do_case', t.case);
+        } else if (/speed|ptz/i.test(t.case || '')) {
+          r.techCat = 'Speed Domes';
+          add('resolucao', mp(t.resolucao));
+          add('alcance_ir', irM(t.ir));
+          add('zoom_optico', t.zoom);
+          for (const x of recs) if (['Áudio', 'Alarme', 'Leitura de placas'].includes(x)) add('recursos', x);
+          for (const x of arr(t.ivs)) if (x === 'Detecção Facial') add('recursos', 'Detecção de face'); else if (x === 'Reconhecimento Facial') add('recursos', 'Reconhecimento facial');
+        } else {
+          r.techCat = 'Câmeras Fixas';
+          for (const x of recs) if (['Alarme', 'Áudio', 'IAX', 'IK10', 'Leitura de placas', 'PoE', 'Wi-Fi'].includes(x)) add('recursos', x);
+          if (t.case === 'Bullet' || t.case === 'Dome') add('tipo_do_case', t.case);
+          add('resolucao', mp(t.resolucao));
+          if (t.lente === 'Fixa' || t.lente === 'Fisheye') add('tipo_de_lente', t.lente);
+          else if (t.lente === 'Varifocal / Motorizada') add('tipo_de_lente', 'Motorizada');
+          add('alcance_ir', irM(t.ir));
+          for (const x of arr(t.ivs)) for (const y of (IVS[x] || [])) add('inteligencias_de_video_ivs', y);
+        }
+        break;
+      }
+      case 'Gravadores': {
+        const n = parseInt(t.canais, 10);
+        if (/^NVR/.test(t.tipo || '')) {
+          r.techCat = 'NVR';
+          if (n) add('canais', n + ' canais');
+          const hd = parseInt(t.baiasHd, 10);
+          if (hd) add('armazenamento', hd === 1 ? '1 HD' : `${hd} HDs`);
+          if (t.ia === 'Sim') add('recursos', 'Detecção inteligente');
+          if (t.poe === 'Sim') add('recursos', 'Portas PoE');
+        } else {
+          r.techCat = 'DVR';
+          if (n) add('canais', n + ' canais');
+          if (/^imhdx$/i.test(t.linha || '')) add('linha', 'Linha IMHDX');
+          else if (/^mhdx$/i.test(t.linha || '')) add('linha', 'Linha MHDX');
+          const rm = t.resMax || '';
+          if (/1080p/.test(rm)) add('resolucao', 'Até 1080p');
+          else if (/5MP/.test(rm)) add('resolucao', 'Até 5MP');
+          else if (/4K/.test(rm)) add('resolucao', 'Até 4K');
+          if (t.ia === 'Sim') add('recursos', 'Detecção inteligente');
+        }
+        break;
+      }
+      case 'Nobreaks': {
+        if (t.fases === 'Trifásico') {
+          r.techCat = 'Nobreaks Trifásicos';
+          add('potencia_aparente', fmtVA(t.potencia));
+        } else {
+          const lin = t.linha === 'GNB' ? 'GNB Senoidal' : t.linha;
+          if (['ATTIV', 'DNB', 'SNB', 'GNB Senoidal'].includes(lin)) add('linha', lin);
+          if (/online/i.test(t.topologia || '')) add('topologia', 'Online dupla conversão');
+          else if (/interativo/i.test(t.topologia || '')) add('topologia', 'Interativo');
+          add('potencia_aparente', fmtVA(t.potencia));
+          add('forma_de_onda', t.onda);
+        }
+        break;
+      }
+      case 'Faciais': {
+        if (t.usuarios) add('capacidade', `${t.usuarios} usuários`);
+        if (t.display) add('display', String(t.display).replace(/"$/, '') + ' polegadas');
+        for (const x of arr(t.recursos)) if (x !== 'Facial') add('recursos', x);
+        break;
+      }
+      case 'Centrais de Alarme': {
+        add('zonas_com_fio', t.zonasFio === 'Sem zona c/ fio' ? 'Sem zona com fio' : t.zonasFio);
+        add('zonas_sem_fio', t.zonasSemFio);
+        add('particoes', t.particoes);
+        for (const x of arr(t.recursos)) {
+          if (x === 'Monitorada') add('recursos', 'Monitorada (Contact ID)');
+          else if (['Teclado incluso', 'Receptor embutido', 'Controle remoto', 'Sirene integrada'].includes(x)) add('recursos', x);
+        }
+        break;
+      }
+      case 'Eletrificadores': {
+        add('tensao', t.tensao);
+        add('energia', t.energia);
+        add('perimetro', t.perimetro);
+        for (const x of arr(t.recursos)) {
+          if (/saídas?$/.test(x)) add('saidas', x);
+          else if (/setor/.test(x)) add('setores_sem_fio', x);
+          else if (x === 'Conexão em nuvem') add('recursos', x);
+        }
+        break;
+      }
+      default:
+        return; // Câmeras Analógicas e Switches seguem com a classificação própria
+    }
+    r.tech = out;
+  }
+
+  function enrichProductTechLegacy(r, recModelIdx) {
     const fam = normSearch(r.familia || '');
     const seg = normSearch(r.segmento || '');
     const raw = (r.resumo || '') + ' ' + (r.descricao || '');
@@ -2772,10 +3177,15 @@ tr.detail-row td {
     // Filtros técnicos (Linha Técnica + Características)
     if (state.techCat && tabKey !== 'Khomp' && tabKey !== 'Encerrados') {
       if (rec.techCat !== state.techCat || !rec.tech) return false;
+      const schemaFields = (TECH_SCHEMAS[state.techCat] && TECH_SCHEMAS[state.techCat].fields) || [];
       for (const [tk, set] of Object.entries(state.techFilters)) {
         if (!set || set.size === 0) continue;
         const val = rec.tech[tk];
-        if (Array.isArray(val)) {
+        const fd = schemaFields.find(x => x.key === tk);
+        if (fd && fd.all) {
+          if (!Array.isArray(val)) return false;
+          for (const s of set) if (!val.includes(s)) return false;
+        } else if (Array.isArray(val)) {
           let any = false;
           for (const item of val) { if (set.has(item)) { any = true; break; } }
           if (!any) return false;
@@ -3058,7 +3468,7 @@ tr.detail-row td {
       if (availCats.length > 0) {
         parts.push(`<div class="tech-section">
           <div class="tech-section-title">
-            <span>&#9889; Linha Técnica</span>
+            <span title="Filtros no padrão dos comparativos do Hub Soluções Intelbras">&#9889; Linha Técnica · padrão Hub</span>
             ${state.techCat ? '<button type="button" class="link-btn" data-tech-cat="" style="font-size:10.5px">Todas</button>' : ''}
           </div>
           <div class="tech-line-grid">
@@ -3080,17 +3490,26 @@ tr.detail-row td {
             if (!m) return 9999999;
             return parseFloat(m[1]) * (m[2].toLowerCase() === 'kva' ? 1000 : 1);
           };
+          let fichaHeaderDone = false;
           for (const field of TECH_SCHEMAS[state.techCat].fields) {
             let vals = uniqSorted(techItems, r => r.tech[field.key]);
             if (vals.length === 0) continue;
-            if (field.key === 'irFaixa') {
+            if (field.options && field.options.length) {
+              const ord = field.options;
+              const pos = (v) => { const i = ord.indexOf(v); return i < 0 ? 9999 : i; };
+              vals.sort((a, b) => (pos(a) - pos(b)) || a.localeCompare(b, 'pt-BR', { numeric: true }));
+            } else if (field.key === 'irFaixa') {
               vals.sort((a, b) => (IR_ORDER.indexOf(a) + 1 || 99) - (IR_ORDER.indexOf(b) + 1 || 99));
             } else if (field.key === 'potencia') {
               vals.sort((a, b) => potToVA(a) - potToVA(b));
             }
             const activeSet = state.techFilters[field.key] || new Set();
+            if (field.ficha && !fichaHeaderDone) {
+              fichaHeaderDone = true;
+              parts.push(`<div class="filter-group-label" style="margin:14px 0 8px;color:var(--accent);border-top:1px solid var(--border-light, rgba(255,255,255,.1));padding-top:10px" title="Dados das fichas técnicas dos produtos no Hub Soluções Intelbras">&#128196; Ficha técnica</div>`);
+            }
             parts.push(`<div class="filter-group">
-              <div class="filter-group-label">${esc(field.label)} <span>${vals.length}</span></div>
+              <div class="filter-group-label"${field.all ? ' title="Mostra os produtos que têm TODOS os itens marcados (igual ao Hub Soluções)"' : ''}>${esc(field.label)} <span>${vals.length}</span></div>
               <div class="chips">${vals.map(v =>
                 `<button type="button" class="chip tech-chip${activeSet.has(v) ? ' active' : ''}" data-tech-key="${esc(field.key)}" data-tech-val="${esc(v)}">${esc(v)}</button>`
               ).join('')}</div>
@@ -3319,7 +3738,17 @@ tr.detail-row td {
           if (state.techCat && r.tech && TECH_SCHEMAS[r.techCat]) {
             const highlights = [];
             const t = r.tech;
-            if (r.techCat === 'Câmeras IP' || r.techCat === 'Câmeras Analógicas') {
+            if (TECH_SCHEMAS[r.techCat].hub) {
+              const later = [];
+              for (const fd of TECH_SCHEMAS[r.techCat].fields) {
+                if (fd.key === 'inteligencias_de_video_ivs' || fd.key === 'mais_recursos') continue;
+                if (fd.ficha && !['bateria_externa', 'baterias_internas', 'capacidade_da_bateria'].includes(fd.key)) continue;
+                const v = t[fd.key];
+                if (!Array.isArray(v)) continue;
+                if (fd.key === 'recursos') later.push(...v); else highlights.push(...v);
+              }
+              highlights.push(...later);
+            } else if (r.techCat === 'Câmeras IP' || r.techCat === 'Câmeras Analógicas') {
               if (t.resolucao) highlights.push(t.resolucao);
               if (t.case) highlights.push(t.case);
               if (t.ir) highlights.push(t.ir);
@@ -3740,6 +4169,58 @@ tr.detail-row td {
       renderAll();
     }
   })();
+})();
+</script>
+<!-- MOBILE: rótulos dos cartões e gaveta de filtros (só afeta telas pequenas) -->
+<script>
+(function () {
+  'use strict';
+  var mq = window.matchMedia('(max-width: 760px)');
+  var table = document.getElementById('dataTable');
+  var thead = document.getElementById('tableHead');
+  var tbody = document.getElementById('tableBody');
+  var panel = document.getElementById('filterPanel');
+  if (!table || !thead || !tbody || !panel) return;
+
+  function labelCells() {
+    var ths = thead.querySelectorAll('th');
+    var labels = [];
+    for (var i = 0; i < ths.length; i++) {
+      var th = ths[i];
+      var txt = '';
+      for (var n = th.firstChild; n; n = n.nextSibling) if (n.nodeType === 3) txt += n.nodeValue;
+      var clean = txt.replace(/\s*\(.*\)\s*$/, '').trim();
+      labels.push(clean);
+      if (mq.matches && clean !== txt.trim()) {
+        for (var t = th.firstChild; t; t = t.nextSibling) if (t.nodeType === 3) { t.nodeValue = clean; break; }
+      }
+    }
+    var rows = tbody.querySelectorAll('tr.data-row');
+    for (var r = 0; r < rows.length; r++) {
+      var tds = rows[r].children;
+      for (var c = 0; c < tds.length; c++) {
+        var td = tds[c];
+        if (labels[c]) td.setAttribute('data-label', labels[c]);
+        if (!td.className) td.className = 'td-plain';
+      }
+    }
+  }
+  new MutationObserver(labelCells).observe(tbody, { childList: true });
+  labelCells();
+
+  var backdrop = document.createElement('div');
+  backdrop.className = 'mobile-backdrop';
+  document.body.appendChild(backdrop);
+  function syncBackdrop() {
+    backdrop.classList.toggle('visible', mq.matches && !panel.classList.contains('collapsed'));
+  }
+  new MutationObserver(syncBackdrop).observe(panel, { attributes: true, attributeFilter: ['class'] });
+  if (mq.addEventListener) mq.addEventListener('change', syncBackdrop);
+  backdrop.addEventListener('click', function () {
+    var btn = document.getElementById('closeFilterBtn');
+    if (btn) btn.click();
+  });
+  syncBackdrop();
 })();
 </script>
 </body>
