@@ -2482,6 +2482,8 @@ tr.detail-row td {
   /* =========================================================================
      ESTADO GLOBAL DA APLICAÇÃO
      ========================================================================= */
+  let productFilterUndo = null;   // filtros que existiam antes do primeiro auto-filtro
+  let productFilterFrom = '';     // código do produto que gerou os filtros atuais
   const state = {
     meta: null,
     products: [],
@@ -4122,6 +4124,8 @@ tr.detail-row td {
   }
 
   function resetFilters(rerender = true) {
+    productFilterUndo = null;
+    productFilterFrom = '';
     state.techCat = '';
     state.techFilters = {};
     state.filters.precoRef.clear();
@@ -4477,6 +4481,70 @@ tr.detail-row td {
       : '<div style="font-size:12px;color:var(--text-dim);font-style:italic">Nenhum filtro adicional disponível nesta aba.</div>';
   }
 
+  /* =========================================================================
+     AUTO-FILTRO: ao abrir um produto, marca os filtros técnicos dele
+     ========================================================================= */
+
+  function buildProductTechFilters(rec) {
+    const cat = getRecordTechCat(rec);
+    const schema = cat && rec && rec.tech ? getActiveSchemas()[cat] : null;
+    if (!schema) return null;
+    const all = {};
+    for (const fd of schema.fields) {
+      const val = E2C.getFieldVal(rec, fd.key);
+      if (E2.isEmpty(val)) continue;
+      const vals = (Array.isArray(val) ? val : [val]).filter(v => v !== null && v !== undefined && v !== '');
+      if (vals.length) all[fd.key] = new Set(vals.map(String));
+    }
+    // respeita filtros condicionais (showIf): só mantém os que ficam visíveis
+    let tf = all;
+    for (let i = 0; i < 5; i++) {
+      const next = {};
+      for (const fd of schema.fields) {
+        if (!all[fd.key]) continue;
+        if (fd.showIf && !fd.showIf(tf)) continue;
+        next[fd.key] = all[fd.key];
+      }
+      const same = Object.keys(next).length === Object.keys(tf).length;
+      tf = next;
+      if (same) break;
+    }
+    return { cat, tf };
+  }
+
+  function applyProductFilters(rec) {
+    if (state.currentTab === 'Khomp' || state.currentTab === 'Encerrados') return false;
+    const built = buildProductTechFilters(rec);
+    if (!built || Object.keys(built.tf).length === 0) return false;
+    if (!productFilterUndo) {
+      const copy = {};
+      for (const [k, set] of Object.entries(state.techFilters)) copy[k] = new Set(set);
+      productFilterUndo = {
+        techCat: state.techCat, techFilters: copy,
+        segmento: state.filters.segmento, familia: state.filters.familia, page: state.page,
+      };
+    }
+    state.techCat = built.cat;
+    state.techFilters = built.tf;
+    state.filters.segmento = '';
+    state.filters.familia = '';
+    state.page = 1;
+    productFilterFrom = rec.codigo || '';
+    return true;
+  }
+
+  function undoProductFilters() {
+    if (!productFilterUndo) return;
+    const u = productFilterUndo;
+    state.techCat = u.techCat;
+    state.techFilters = u.techFilters;
+    state.filters.segmento = u.segmento;
+    state.filters.familia = u.familia;
+    state.page = 1;
+    productFilterUndo = null;
+    productFilterFrom = '';
+  }
+
   function renderActivePills() {
     const bar = document.getElementById('activeBar');
     const pills = [];
@@ -4502,7 +4570,7 @@ tr.detail-row td {
     for (const v of f.portfolio) pills.push({ label: `Portfólio: ${v}`, key: 'portfolio', val: v });
     for (const v of f.bu) pills.push({ label: `BU: ${v}`, key: 'bu', val: v });
 
-    if (pills.length === 0) {
+    if (pills.length === 0 && !productFilterUndo) {
       bar.classList.remove('visible');
       bar.innerHTML = '';
       return;
@@ -4510,6 +4578,7 @@ tr.detail-row td {
     bar.classList.add('visible');
     bar.innerHTML = `<span style="color:var(--text-dim)">Filtros ativos:</span>` +
       pills.map(p => `<span class="active-pill">${esc(p.label)} <button type="button" data-remove-key="${esc(p.key)}" data-remove-val="${esc(p.val)}" title="Remover">&times;</button></span>`).join('') +
+      (productFilterUndo ? `<button type="button" class="link-btn" id="activeBarUndoProd" title="Volta aos filtros que estavam marcados antes de abrir o produto">&#8617; Desfazer filtros do produto${productFilterFrom ? ' ' + esc(productFilterFrom) : ''}</button>` : '') +
       `<button type="button" class="link-btn" id="activeBarClear">Limpar tudo</button>`;
   }
 
@@ -4825,9 +4894,23 @@ tr.detail-row td {
     const toggleCell = e.target.closest('[data-toggle-detail]');
     if (toggleCell) {
       const id = toggleCell.getAttribute('data-toggle-detail');
-      if (state.expandedIds.has(id)) state.expandedIds.delete(id);
-      else state.expandedIds.add(id);
-      renderTable();
+      if (state.expandedIds.has(id)) {
+        state.expandedIds.delete(id);
+        renderTable();
+      } else {
+        state.expandedIds.add(id);
+        const rec = state.products.find(r => r.id === id);
+        if (rec && applyProductFilters(rec)) {
+          renderFilterSidebar();
+          renderActivePills();
+          renderTable();
+          showToast(`Filtros de ${rec.codigo || 'produto'} marcados. Desmarque o que não importa para ver similares.`);
+          const row = document.querySelector(`[data-toggle-detail="${CSS.escape(id)}"]`);
+          if (row) row.scrollIntoView({ block: 'nearest' });
+        } else {
+          renderTable();
+        }
+      }
     }
   });
 
@@ -4889,7 +4972,14 @@ tr.detail-row td {
   });
 
   document.getElementById('activeBar').addEventListener('click', (e) => {
+    if (e.target.closest('#activeBarUndoProd')) {
+      undoProductFilters();
+      renderAll();
+      return;
+    }
     if (e.target.id === 'activeBarClear') {
+      productFilterUndo = null;
+      productFilterFrom = '';
       state.hideNoPrice = false;
       if (E2 && E2.resetGlobals) E2.resetGlobals();
       resetFilters(true);
