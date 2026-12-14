@@ -1,0 +1,15 @@
+# Arquivos pesados / auxiliares locais (datasheets PDF, extrações e backups)
+fichas/
+
+# Demonstrações temporárias
+demo2.html
+demo_etapa2.html
+
+# Planilhas comerciais locais (nunca subir tabelas de preço no repositório)
+*.xlsx
+*.xls
+
+# Configurações de editor / sistema
+.vscode/
+.DS_Store
+Thumbs.db
